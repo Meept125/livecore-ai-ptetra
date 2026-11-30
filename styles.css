@@ -620,3 +620,62 @@ body:has(.auth) .wrap::before{display:none}
 .pageTitle{padding-top:4px}
 .tile b,.tile .mono,.pprice b,.ring text{font-family:var(--font)!important;font-feature-settings:"tnum"}
 .banner a,.banner .linkbtn,.banner button:not(.btn){color:#fff!important;text-decoration:underline;text-underline-offset:3px;opacity:.9}
+
+/* =====================================================================
+   TRANG ĐĂNG NHẬP — điểm nhấn trưng bày
+   Dải gradient xiên kiểu Stripe chuyển động rất chậm; tiêu đề trắng lớn;
+   thẻ "đang live" minh họa đúng việc sản phẩm làm: nghe → gạch chân → cảnh báo.
+   ===================================================================== */
+body:has(.auth){overflow-x:hidden}
+body:has(.auth)::before{content:'';position:absolute;inset:-160px 0 auto 0;height:720px;z-index:-1;opacity:1;
+  -webkit-mask-image:none;mask-image:none;transform:skewY(-8deg);transform-origin:0 0;
+  background:linear-gradient(115deg,#1B1554 0%,#4B2BC2 22%,#635BFF 42%,#2E8CF0 66%,#3DC1F3 82%,#9FE7FF 100%);
+  background-size:180% 180%}
+@media (prefers-reduced-motion:no-preference){body:has(.auth)::before{animation:lc-flow 18s ease-in-out infinite alternate}}
+@keyframes lc-flow{from{background-position:0% 40%}to{background-position:100% 60%}}
+.auth{max-width:1160px;padding:56px 32px 64px;gap:64px;grid-template-columns:minmax(0,1.15fr) minmax(0,420px);align-items:start}
+.auth-pitch{color:#fff;padding-top:8px}
+.auth-pitch .brand b{color:#fff}.auth-pitch .brand span{color:rgba(255,255,255,.72)}
+.auth-pitch .brand-logo{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.auth-pitch h1{color:#fff!important;-webkit-text-fill-color:#fff;background:none;font-size:clamp(34px,4.4vw,54px);line-height:1.06;letter-spacing:-.035em;font-weight:700;margin:44px 0 16px;max-width:14ch}
+.heroSub{color:rgba(255,255,255,.86);font-size:17px;line-height:1.55;max-width:46ch;margin:0 0 28px}
+#authCard{margin-top:40px;position:relative}
+
+/* thẻ minh họa đang live */
+.demo{position:relative;max-width:540px;padding:16px 18px 18px;border-radius:16px;color:#E8ECF6;
+  background:linear-gradient(180deg,rgba(13,16,40,.86),rgba(13,16,40,.94));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 30px 60px -20px rgba(10,10,50,.6),0 18px 36px -18px rgba(0,0,0,.5)}
+.demoHead{display:flex;align-items:center;gap:10px;font:500 12px var(--font);color:rgba(232,236,246,.65);margin-bottom:12px}
+.demoLive{display:inline-flex;align-items:center;gap:6px;background:#E5224B;color:#fff;font-weight:700;letter-spacing:.06em;font-size:10.5px;padding:3px 8px;border-radius:99px}
+.demoLive::before{content:'';width:6px;height:6px;border-radius:50%;background:#fff}
+.demoTime{font-variant-numeric:tabular-nums}
+.demoTag{margin-left:auto;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.08)}
+.demoLine{margin:0;min-height:3.1em;font:500 17px/1.55 var(--font);color:#fff;letter-spacing:-.005em}
+.demoLine mark{background:rgba(255,77,109,.18);color:#FF8FA5;border-radius:4px;padding:1px 3px;box-shadow:inset 0 -2px 0 #FF4D6D}
+.demoLine .caret{display:inline-block;width:2px;height:1.05em;vertical-align:-.15em;margin-left:2px;background:#8C86FF;animation:lc-blink .8s steps(2) infinite}
+.demoAlert{margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.06);box-shadow:inset 3px 0 0 #FF4D6D,inset 0 0 0 1px rgba(255,255,255,.08);
+  opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease}
+.demoAlert.on{opacity:1;transform:none}
+.demoAlertTop{display:flex;align-items:center;gap:8px}
+.demoAlertTop b{color:#fff;font-size:14px}
+.demoSev{background:#FF4D6D;color:#fff;font:700 10.5px var(--font);padding:3px 7px;border-radius:99px}
+.demoAlert p{margin:6px 0 0;font-size:13px;color:rgba(232,236,246,.78)}
+.demoFix span:first-child{color:#7EE2B8;font-weight:600}
+.demoFix #demoFix{color:#fff}
+
+/* số liệu chứng minh */
+.proof{display:flex;gap:36px;margin:28px 0 8px;flex-wrap:wrap}
+.proof div{display:flex;flex-direction:column}
+.proof b{font-size:30px;font-weight:700;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.proof span{font-size:12.5px;color:var(--muted)}
+.auth-pitch #howBox{margin-top:22px!important;color:var(--ink-2)}
+.auth-pitch #howBox b{color:var(--ink)}
+@media (max-width:900px){
+  body:has(.auth)::before{height:640px}
+  .auth{grid-template-columns:minmax(0,1fr);gap:28px;padding:32px 18px}
+  .auth-pitch h1{margin-top:28px}
+  #authCard{margin-top:0}
+  .proof{gap:24px}
+}
+#authCard a{color:var(--accent-strong);font-weight:600;text-decoration:none}
+#authCard a:hover{text-decoration:underline}

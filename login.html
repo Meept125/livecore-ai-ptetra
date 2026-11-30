@@ -16,13 +16,18 @@
       <img src="logo-icon.png" alt="LiveCore AI" class="brand-logo">
       <div><b>LiveCore AI</b><span>Chuẩn an toàn – Vàng doanh số</span></div>
     </div>
-    <h1>Một nguồn dữ liệu chuẩn cho mọi phiên livestream</h1>
-    <p class="muted" style="max-width:52ch">Đăng nhập để dùng thử. Mỗi tài khoản có hồ sơ sản phẩm, kịch bản và báo cáo riêng.</p>
-    <ul>
-      <li>Hồ sơ sản phẩm chủ: giá, khuyến mãi, chính sách chỉ ghi một chỗ, cả đội cùng dùng.</li>
-      <li>Rà soát kịch bản trước giờ live: sai giá, từ cấm, thiếu thông tin bắt buộc.</li>
-      <li>Live tập sự với AI đóng vai khách hàng, cùng báo cáo và AI Coach sau mỗi phiên.</li>
-    </ul>
+    <h1>Bắt lỗi phát ngôn ngay khi bạn đang live</h1>
+    <p class="heroSub">LiveCore AI đối chiếu từng câu nói với hồ sơ sản phẩm và luật quảng cáo, cảnh báo ngay trên màn hình kèm câu nói thay thế an toàn.</p>
+    <div class="demo" role="img" aria-label="Minh họa: LiveCore AI gạch chân cụm từ rủi ro trong lời nói và hiện cảnh báo kèm gợi ý sửa">
+      <div class="demoHead" aria-hidden="true"><span class="demoLive">LIVE</span><span class="demoTime" id="demoTime">00:12</span><span class="demoTag">Minh họa</span></div>
+      <p class="demoLine" id="demoLine" aria-hidden="true"></p>
+      <div class="demoAlert" id="demoAlert" aria-hidden="true"><div class="demoAlertTop"><span class="demoSev" id="demoSev">Vi phạm</span><b id="demoKind"></b></div><p id="demoWhy"></p><p class="demoFix"><span>Nên nói</span> <span id="demoFix"></span></p></div>
+    </div>
+    <div class="proof">
+      <div><b>100%</b><span>cảnh báo đúng</span></div>
+      <div><b>91,5%</b><span>lỗi được phát hiện</span></div>
+      <div><b>136</b><span>câu trong bộ kiểm định độc lập</span></div>
+    </div>
     <details class="box" id="howBox" style="margin-top:18px">
       <summary style="cursor:pointer"><b>Vì sao cần LiveCore AI &amp; hệ thống hoạt động thế nào</b> <span class="muted small">(bấm để xem)</span></summary>
       <div class="stack" style="margin-top:12px">
@@ -124,6 +129,38 @@ $('#loginForm').addEventListener('submit',async e=>{
     location.href='app.html';
   }finally{btn.disabled=false}
 });
+</script>
+<script>
+/* Minh họa ở trang đăng nhập: một câu nói được "nghe", cụm rủi ro được gạch chân, cảnh báo hiện ra. */
+(function(){
+  var S=[
+    {t:'Serum này dùng 3 ngày là hết mụn, cam kết 100% luôn nha cả nhà!',hit:'cam kết 100%',sev:'Vi phạm',kind:'Cam kết tuyệt đối',why:'Không được cam kết hiệu quả tuyệt đối với mỹ phẩm.',fix:'“Nhiều khách phản hồi da cải thiện sau vài tuần dùng đều.”'},
+    {t:'Hôm nay chốt đơn giá chỉ 299k thôi, nhanh tay nha!',hit:'299k',sev:'Sai giá',kind:'Lệch giá so với hồ sơ',why:'Hồ sơ sản phẩm ghi giá khuyến mãi 329.000đ.',fix:'“Giá ưu đãi hôm nay là 329 nghìn.”'},
+    {t:'Viên uống này chữa khỏi mất ngủ, thay thuốc luôn nhé.',hit:'chữa khỏi',sev:'Vi phạm',kind:'Nói công dụng như thuốc',why:'Thực phẩm bảo vệ sức khỏe không phải là thuốc.',fix:'“Sản phẩm hỗ trợ giấc ngủ, không thay thế thuốc chữa bệnh.”'}
+  ];
+  var line=document.getElementById('demoLine'),al=document.getElementById('demoAlert');
+  if(!line)return;
+  var $=function(id){return document.getElementById(id)};
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,i=0,sec=12;
+  function esc(x){return x.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+  function mark(t,h){var k=t.indexOf(h);return esc(t.slice(0,k))+'<mark>'+esc(h)+'</mark>'+esc(t.slice(k+h.length))}
+  function fill(s){$('demoSev').textContent=s.sev;$('demoKind').textContent=s.kind;$('demoWhy').textContent=s.why;$('demoFix').textContent=s.fix}
+  setInterval(function(){sec++;$('demoTime').textContent='00:'+String(sec%60).padStart(2,'0')},1000);
+  if(reduce){var s0=S[0];line.innerHTML=mark(s0.t,s0.hit);line.classList.add('hit');fill(s0);al.classList.add('on');return}
+  function play(){
+    var s=S[i%S.length],n=0;i++;
+    al.classList.remove('on');line.classList.remove('hit');line.textContent='';
+    var ty=setInterval(function(){
+      n+=1;line.innerHTML=esc(s.t.slice(0,n))+'<i class="caret"></i>';
+      if(n>=s.t.length){clearInterval(ty);
+        setTimeout(function(){line.innerHTML=mark(s.t,s.hit);line.classList.add('hit')},250);
+        setTimeout(function(){fill(s);al.classList.add('on')},750);
+        setTimeout(play,5200);
+      }
+    },38);
+  }
+  setTimeout(play,500);
+})();
 </script>
 </body>
 </html>
