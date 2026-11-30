@@ -679,3 +679,107 @@ body:has(.auth)::before{content:'';position:absolute;inset:-160px 0 auto 0;heigh
 }
 #authCard a{color:var(--accent-strong);font-weight:600;text-decoration:none}
 #authCard a:hover{text-decoration:underline}
+
+/* =====================================================================
+   TRONG APP — mảng màu thương hiệu (nối tiếp trang đăng nhập)
+   Thanh bên mực tím đậm · header gradient · dải hero xiên sau tiêu đề trang,
+   thẻ trắng nổi lên trên dải màu. Màu trạng thái vẫn chỉ dùng cho rủi ro.
+   ===================================================================== */
+:root{--brand-grad:linear-gradient(115deg,#1B1554 0%,#4B2BC2 24%,#635BFF 48%,#2E8CF0 74%,#3DC1F3 100%)}
+
+/* thanh bên tối */
+.side{background:linear-gradient(180deg,#0F0C2E 0%,#17134A 60%,#1E1860 100%);border-right:0;box-shadow:1px 0 0 rgba(255,255,255,.04)}
+.side .brand b{color:#fff}.side .brand span{color:rgba(255,255,255,.55)}
+.brand-logo{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.side .tab{color:rgba(255,255,255,.7)}
+.side .tab .ico{color:rgba(255,255,255,.5)}
+.side .tab:hover{background:rgba(255,255,255,.06);color:#fff}
+.side .tab:hover .ico{color:#fff}
+.side .tab[aria-selected="true"]{color:#fff;background:linear-gradient(90deg,rgba(99,91,255,.55),rgba(99,91,255,.12));box-shadow:inset 2px 0 0 #A5A0FF}
+.side .tab[aria-selected="true"] .ico{color:#fff}
+.side .tabs #t-account::before{background:rgba(255,255,255,.1)}
+.sideToggle{color:rgba(255,255,255,.55)}.sideToggle:hover{background:rgba(255,255,255,.06);color:#fff}
+.tab:focus-visible,.sideToggle:focus-visible{outline-color:#fff}
+
+/* header trên nền gradient */
+.top{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;color:#fff;position:relative;z-index:5}
+.crumb span{color:rgba(255,255,255,.7)}.crumb span::after{color:rgba(255,255,255,.4)}
+.crumb b{color:#fff}
+.top .tag,#aiState{color:rgba(255,255,255,.9)}
+.top .tag.ok{color:#fff}
+.top .tag.ok::before{background:#5BF0B1;box-shadow:0 0 0 3px rgba(91,240,177,.25)}
+#viewAsWrap select{background-color:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+#viewAsWrap select option{color:#0A2540}
+.iconBtn{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.iconBtn:hover{background:rgba(255,255,255,.24);color:#fff}
+.userBox{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.top .userBox .tag{color:#fff}
+.avatarSm{background:#fff;color:#635BFF}
+#logoutBtn{color:rgba(255,255,255,.8)}#logoutBtn:hover{background:rgba(255,255,255,.12);color:#fff}
+.top :focus-visible{outline-color:#fff}
+
+/* dải hero xiên phía sau header + tiêu đề trang */
+.wrap::before{position:absolute;left:0;right:0;top:0;height:300px;z-index:0;opacity:1;-webkit-mask-image:none;mask-image:none;
+  background:var(--brand-grad);background-size:180% 180%;clip-path:polygon(0 0,100% 0,100% 62%,0 100%)}
+:root[data-theme="dark"] .wrap::before{opacity:1;filter:brightness(.8)}
+@media (prefers-reduced-motion:no-preference){.wrap::before{animation:lc-flow 18s ease-in-out infinite alternate}}
+.wrap>*:not(.side){position:relative;z-index:1}
+.wrap>.top{z-index:5}
+.pageTitle{color:#fff;text-shadow:0 1px 12px rgba(20,10,80,.25)}
+.infoBtn{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+:root[data-theme="dark"] .infoBtn{background:rgba(255,255,255,.12)}
+.infoBtn:hover,.infoBtn[aria-expanded="true"]{background:#fff;color:#4B2BC2}
+.panel>.row:first-child{margin-bottom:22px!important}
+.box{box-shadow:0 0 0 1px rgba(10,37,64,.04),0 4px 10px -2px rgba(30,20,100,.08),0 18px 36px -18px rgba(30,20,100,.25)}
+#acctBody .acct-nav button{background:var(--surface);box-shadow:var(--sh-1)}
+#acctBody .acct-nav button[aria-current="page"]{background:var(--brand-grad);color:#fff}
+
+/* mảng màu trong nội dung */
+.box>h3:first-child,.box>.row:first-child>h3{display:flex;align-items:center;gap:10px}
+.panel .box>h3:first-child::before,.panel .box>.row:first-child>h3:first-child::before{content:'';width:8px;height:8px;border-radius:3px;background:var(--brand-grad);box-shadow:0 0 0 3px rgba(99,91,255,.14)}
+.pitem[aria-current="true"]{background:linear-gradient(120deg,#4B2BC2,#635BFF 55%,#2E8CF0);color:#fff;box-shadow:0 10px 24px -10px rgba(75,43,194,.7)}
+.pitem[aria-current="true"] b,.pitem[aria-current="true"] strong{color:#fff}
+.pitem[aria-current="true"] span,.pitem[aria-current="true"] .muted,.pitem[aria-current="true"] .small{color:rgba(255,255,255,.82)}
+#pBanner .find.bad{background:linear-gradient(90deg,#FFF0F3,var(--surface) 70%)}
+#pBanner .find.warn{background:linear-gradient(90deg,#FFF5EA,var(--surface) 70%)}
+:root[data-theme="dark"] #pBanner .find.bad{background:linear-gradient(90deg,var(--bad-soft),var(--surface) 70%)}
+:root[data-theme="dark"] #pBanner .find.warn{background:linear-gradient(90deg,var(--warn-soft),var(--surface) 70%)}
+.find.bad{background:linear-gradient(90deg,color-mix(in srgb,var(--bad) 6%,var(--surface)),var(--surface) 60%)}
+.find.warn{background:linear-gradient(90deg,color-mix(in srgb,var(--warn) 7%,var(--surface)),var(--surface) 60%)}
+
+/* khối điểm rà soát = mảng màu theo kết luận */
+.box:has(>.score){color:#fff;background:var(--brand-grad)}
+.box:has(>.score):has(.tag.bad){background:linear-gradient(125deg,#B3123A,#E5224B 50%,#FF7A45)}
+.box:has(>.score):has(.tag.warn){background:linear-gradient(125deg,#B45309,#F08A24 55%,#FBBF24)}
+.box:has(>.score):has(.tag.ok){background:linear-gradient(125deg,#047857,#0E9F6E 50%,#2DD4BF)}
+.box:has(>.score) .muted,.box:has(>.score) p,.box:has(>.score) .small{color:rgba(255,255,255,.88)}
+.box:has(>.score) .score .tag{background:#fff;color:#0A2540}
+.box:has(>.score) .ring circle:first-of-type{stroke:rgba(255,255,255,.25)}
+.box:has(>.score) .ring circle:nth-of-type(2){stroke:#fff!important}
+.box:has(>.score) .ring text{fill:#fff}
+
+/* thẻ số liệu = mảng màu thương hiệu (cùng một họ màu, không cầu vồng) */
+.ktiles .tile{color:#fff;background:linear-gradient(135deg,#4B2BC2,#635BFF);box-shadow:0 12px 26px -12px rgba(75,43,194,.7)}
+.ktiles .tile:nth-child(2){background:linear-gradient(135deg,#635BFF,#2E8CF0)}
+.ktiles .tile:nth-child(3){background:linear-gradient(135deg,#2E8CF0,#3DC1F3)}
+.ktiles .tile:nth-child(4){background:linear-gradient(135deg,#1B1554,#4B2BC2)}
+.ktiles .tile b{color:#fff}
+.ktiles .tile .muted,.ktiles .tile .small,.ktiles .tile div{color:rgba(255,255,255,.85)}
+.auth-pitch .ktiles .tile{background:var(--surface);color:var(--ink-2);box-shadow:var(--sh-1)}
+.auth-pitch .ktiles .tile b{color:var(--ink)}.auth-pitch .ktiles .tile div{color:var(--muted)}
+.bar .t i{background:linear-gradient(90deg,#635BFF,#2E8CF0)}
+
+/* nút chính = gradient thương hiệu */
+.btn.primary,#acctBody .btn.primary,.pcta.up{background:linear-gradient(115deg,#4B2BC2,#635BFF 55%,#4F8DF5);color:#fff;
+  box-shadow:0 1px 1px rgba(0,0,0,.08),0 6px 16px -6px rgba(99,91,255,.7),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn.primary:hover{background:linear-gradient(115deg,#3F22AE,#5550F5 55%,#3F7FEE)}
+.banner{background:var(--brand-grad)}
+@media (max-width:900px){.wrap::before{height:260px}}
+@media print{.wrap::before{display:none}.top,.pageTitle{color:#000!important}}
+@media (max-width:900px){.wrap>.side{position:sticky;z-index:60}}
+.wrap:has(#tab-account:not([hidden]))::before{height:178px}
+@media (max-width:900px){.wrap::before{height:310px;clip-path:polygon(0 0,100% 0,100% 86%,0 100%)}.wrap:has(#tab-account:not([hidden]))::before{height:250px}}
+#histBody,#kolBody{background:var(--surface);border-radius:var(--rad-lg);padding:24px;box-shadow:0 0 0 1px rgba(10,37,64,.04),0 4px 10px -2px rgba(30,20,100,.08),0 18px 36px -18px rgba(30,20,100,.25)}
+#histBody .phead h2,#kolBody .phead h2{font-size:18px}
+#histBody .box,#kolBody .box{box-shadow:var(--sh-1)}
+#tab-policy>:not(.box):not(details) label{color:rgba(255,255,255,.9)}
