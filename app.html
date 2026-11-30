@@ -6,35 +6,41 @@
 <title>LiveCore AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="styles.css">
+<script>try{const t=localStorage.getItem("lc_theme");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("lc_side_min")==="1")document.documentElement.classList.add("side-min")}catch(e){}</script>
 </head>
 <body>
 <div class="wrap" id="app" hidden>
   <div class="printonly" id="printHead"></div>
-  <header class="top">
+  <aside class="side" aria-label="Điều hướng chính">
     <div class="brand">
-      <img src="logo-icon.png" alt="LiveCore AI" class="brand-logo">
-      <div><b>LiveCore AI</b><span>Chuẩn an toàn – Vàng doanh số</span></div>
+      <img src="logo-icon.png" alt="" class="brand-logo">
+      <div class="lbl"><b>LiveCore AI</b><span>Chuẩn an toàn – Vàng doanh số</span></div>
     </div>
+    <div class="tabs" role="tablist" aria-label="Tính năng" aria-orientation="vertical">
+      <button class="tab" role="tab" id="t-profile" aria-selected="true" aria-controls="tab-profile" data-tip="Hồ sơ sản phẩm chủ"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg><span class="lbl">Hồ sơ sản phẩm chủ</span></button>
+      <button class="tab" role="tab" id="t-script" aria-selected="false" aria-controls="tab-script" data-tip="Rà soát kịch bản"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span class="lbl">Rà soát kịch bản</span></button>
+      <button class="tab" role="tab" id="t-live" aria-selected="false" aria-controls="tab-live" data-tip="Phòng live"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg><span class="lbl">Phòng live</span><span class="rdot" id="tabLiveDot" hidden></span></button>
+      <button class="tab" role="tab" id="t-history" aria-selected="false" aria-controls="tab-history" data-tip="Lịch sử"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span class="lbl">Lịch sử</span></button>
+      <button class="tab" role="tab" id="t-report" aria-selected="false" aria-controls="tab-report" data-tip="Báo cáo &amp; AI Coach"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg><span class="lbl">Báo cáo &amp; AI Coach</span><span class="n" id="badge" hidden>0</span></button>
+      <button class="tab" role="tab" id="t-kol" aria-selected="false" aria-controls="tab-kol" data-tip="KOC/KOL"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="lbl">KOC/KOL</span></button>
+      <button class="tab" role="tab" id="t-policy" aria-selected="false" aria-controls="tab-policy" data-tip="Chính sách TikTok Shop"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span class="lbl">Chính sách TikTok Shop</span></button>
+      <button class="tab" role="tab" id="t-account" aria-selected="false" aria-controls="tab-account" data-tip="Tài khoản &amp; gói"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">Tài khoản &amp; gói</span></button>
+    </div>
+    <button type="button" class="sideToggle" id="sideToggle" aria-pressed="false" data-tip="Mở rộng thanh bên"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg><span class="lbl">Thu gọn</span></button>
+  </aside>
+
+  <header class="top">
+    <nav class="crumb" aria-label="Vị trí hiện tại"><span>LiveCore AI</span><b id="crumbNow">Hồ sơ sản phẩm chủ</b></nav>
     <span class="tag warn">Bản demo · dữ liệu mẫu</span>
     <span class="tag" id="aiState">AI: đang kiểm tra…</span>
-    <span class="tag" id="planTag"></span>
     <button type="button" class="tag" id="syncTag" hidden style="border:0;cursor:pointer;font-family:inherit"></button>
     <label class="row small muted noprint" id="viewAsWrap" hidden style="gap:6px;flex-wrap:nowrap">Xem với vai trò<select id="viewAs" style="max-width:190px"></select></label>
-    <button class="btn primary" role="tab" id="t-account" aria-selected="false" aria-controls="tab-account" style="padding:4px 14px">Tài khoản</button>
-    <button class="btn" id="logoutBtn" style="padding:4px 12px">Đăng xuất</button>
+    <button type="button" class="iconBtn noprint" id="themeBtn" aria-label="Chuyển giao diện sáng/tối" title="Chuyển giao diện sáng/tối"><svg class="ico i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="ico i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+    <span class="tag user" id="planTag"></span>
+    <button class="btn" id="logoutBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span>Đăng xuất</span></button>
   </header>
-
-  <div class="tabs" role="tablist" aria-label="Tính năng">
-    <button class="tab" role="tab" id="t-profile" aria-selected="true" aria-controls="tab-profile">Hồ sơ sản phẩm chủ</button>
-    <button class="tab" role="tab" id="t-script" aria-selected="false" aria-controls="tab-script">Rà soát kịch bản</button>
-    <button class="tab" role="tab" id="t-live" aria-selected="false" aria-controls="tab-live">Phòng live<span class="rdot" id="tabLiveDot" hidden></span></button>
-    <button class="tab" role="tab" id="t-history" aria-selected="false" aria-controls="tab-history">Lịch sử</button>
-    <button class="tab" role="tab" id="t-report" aria-selected="false" aria-controls="tab-report">Báo cáo &amp; AI Coach<span class="n" id="badge" hidden>0</span></button>
-    <button class="tab" role="tab" id="t-kol" aria-selected="false" aria-controls="tab-kol">KOC/KOL</button>
-    <button class="tab" role="tab" id="t-policy" aria-selected="false" aria-controls="tab-policy">Chính sách TikTok Shop</button>
-  </div>
 
   <!-- 1. PROFILE -->
   <section class="panel" id="tab-profile" role="tabpanel" aria-labelledby="t-profile">
@@ -554,6 +560,7 @@ function showTab(id){
     $('#t-'+t).setAttribute('aria-selected',on);
     $('#tab-'+t).hidden=!on;
   });
+  {const cn=$('#crumbNow'),tb=$('#t-'+id);if(cn&&tb){const l=tb.querySelector('.lbl');cn.textContent=(l||tb).textContent}}
   if(id==='report'){renderReport();if(typeof onb==='function'&&entReady)onb('report')}
   if(id==='profile'&&entReady)renderOnb();
   if(id==='sim'){fillSimProducts();if(entReady)renderSimProgress();const g=$('#simGoHist');if(g)g.onclick=e=>{e.preventDefault();histFilter.type='sim';showTab('history')}}
@@ -566,8 +573,8 @@ TABS.forEach((t,i)=>{
   const b=$('#t-'+t);
   b.addEventListener('click',()=>showTab(t));
   b.addEventListener('keydown',e=>{
-    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
-      const n=TABS[(i+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length];
+    if(['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();
+      const n=TABS[(i+(e.key==='ArrowRight'||e.key==='ArrowDown'?1:TABS.length-1))%TABS.length];
       showTab(n);$('#t-'+n).focus();
     }
   });
@@ -5023,6 +5030,18 @@ function renderHistory(){
     return;
   }
   location.href='login.html';
+})();
+</script>
+<script>
+/* Giao diện sáng/tối + thu gọn thanh bên (lưu trên máy này) */
+(function(){
+  const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+  const isDark=()=>{const t=root.getAttribute('data-theme');return t?t==='dark':mq.matches};
+  const tb=document.getElementById('themeBtn');
+  if(tb)tb.addEventListener('click',()=>{const n=isDark()?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('lc_theme',n)}catch(e){}});
+  const sb=document.getElementById('sideToggle');
+  const sync=()=>{const m=root.classList.contains('side-min');sb.setAttribute('aria-pressed',m);sb.querySelector('.lbl').textContent=m?'Mở rộng':'Thu gọn'};
+  if(sb){sync();sb.addEventListener('click',()=>{root.classList.toggle('side-min');try{localStorage.setItem('lc_side_min',root.classList.contains('side-min')?'1':'0')}catch(e){}sync()})}
 })();
 </script>
 </body>
