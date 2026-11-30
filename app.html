@@ -6,7 +6,7 @@
 <title>LiveCore AI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="styles.css">
 <script>try{const t=localStorage.getItem("lc_theme");if(t)document.documentElement.setAttribute("data-theme",t);if(localStorage.getItem("lc_side_min")==="1")document.documentElement.classList.add("side-min")}catch(e){}</script>
 </head>
@@ -38,14 +38,15 @@
     <button type="button" class="tag" id="syncTag" hidden style="border:0;cursor:pointer;font-family:inherit"></button>
     <label class="row small muted noprint" id="viewAsWrap" hidden style="gap:6px;flex-wrap:nowrap">Xem với vai trò<select id="viewAs" style="max-width:190px"></select></label>
     <button type="button" class="iconBtn noprint" id="themeBtn" aria-label="Chuyển giao diện sáng/tối" title="Chuyển giao diện sáng/tối"><svg class="ico i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="ico i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
-    <span class="tag user" id="planTag"></span>
-    <button class="btn" id="logoutBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span>Đăng xuất</span></button>
+    <span class="userBox"><span class="avatarSm"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span><span class="tag user" id="planTag"></span></span>
+    <button class="btn ghost" id="logoutBtn" title="Đăng xuất"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span>Đăng xuất</span></button>
   </header>
 
   <!-- 1. PROFILE -->
   <section class="panel" id="tab-profile" role="tabpanel" aria-labelledby="t-profile">
     <div class="row" style="align-items:center;gap:8px;position:relative;margin-bottom:4px">
-      <button type="button" class="camIconBtn" id="profileInfoBtn" aria-expanded="false" aria-controls="profileInfoPop" title="Về Hồ sơ sản phẩm chủ" aria-label="Về Hồ sơ sản phẩm chủ">💡</button>
+      <h1 class="pageTitle">Hồ sơ sản phẩm chủ</h1>
+      <button type="button" class="camIconBtn infoBtn" id="profileInfoBtn" aria-expanded="false" aria-controls="profileInfoPop" title="Về Hồ sơ sản phẩm chủ" aria-label="Về Hồ sơ sản phẩm chủ"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>Giới thiệu</span></button>
       <div class="box popover" id="profileInfoPop" hidden role="dialog" aria-label="Về Hồ sơ sản phẩm chủ">
         <p class="lead" style="margin:0">Nguồn dữ liệu chuẩn duy nhất (Single Source of Truth). Mọi tính năng còn lại – rà soát, trợ lý bình luận, AI khách hàng, báo cáo – đều đọc từ đây. Thử sửa giá hoặc thêm từ cấm rồi sang tab khác để thấy kết quả đổi theo.</p>
         <p class="small howto-title">Cách dùng:</p>
@@ -79,7 +80,8 @@
   <!-- 2. SCRIPT -->
   <section class="panel" id="tab-script" role="tabpanel" aria-labelledby="t-script" hidden>
     <div class="row" style="align-items:center;gap:8px;position:relative;margin-bottom:4px">
-      <button type="button" class="camIconBtn" id="scriptInfoBtn" aria-expanded="false" aria-controls="scriptInfoPop" title="Về Rà soát kịch bản" aria-label="Về Rà soát kịch bản">💡</button>
+      <h1 class="pageTitle">Rà soát kịch bản</h1>
+      <button type="button" class="camIconBtn infoBtn" id="scriptInfoBtn" aria-expanded="false" aria-controls="scriptInfoPop" title="Về Rà soát kịch bản" aria-label="Về Rà soát kịch bản"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>Giới thiệu</span></button>
       <div class="box popover" id="scriptInfoPop" hidden role="dialog" aria-label="Về Rà soát kịch bản">
         <p class="lead" style="margin:0">Dán kịch bản livestream. Hệ thống đối chiếu với Hồ sơ sản phẩm chủ và bộ quy tắc phát ngôn: sai giá, hết hạn khuyến mãi, từ ngữ tuyệt đối hóa, cam kết y tế, thiếu thông tin bắt buộc. Mức <b>Nghiêm trọng</b> là cảnh báo tự động vì sai rõ ràng; mức <b>Cảnh báo</b> là gợi ý xem lại, quyết định cuối vẫn ở bạn.</p>
         <p class="small howto-title">Cách dùng:</p>
@@ -154,7 +156,8 @@
   <!-- 3. LIVE ROOM -->
   <section class="panel" id="tab-live" role="tabpanel" aria-labelledby="t-live" hidden>
     <div class="row" style="align-items:center;gap:8px;position:relative;margin-bottom:4px">
-      <button type="button" class="camIconBtn" id="liveInfoBtn" aria-expanded="false" aria-controls="liveInfoPop" title="Về Phòng live" aria-label="Về Phòng live">💡</button>
+      <h1 class="pageTitle">Phòng live</h1>
+      <button type="button" class="camIconBtn infoBtn" id="liveInfoBtn" aria-expanded="false" aria-controls="liveInfoPop" title="Về Phòng live" aria-label="Về Phòng live"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>Giới thiệu</span></button>
       <div class="box popover" id="liveInfoPop" hidden role="dialog" aria-label="Về Phòng live">
         <p class="lead" style="margin:0">Mô phỏng phiên live đang chạy: bình luận đổ về theo thời gian, trợ lý xếp ưu tiên và gợi ý câu trả lời lấy từ Hồ sơ sản phẩm; ô “Phát ngôn” cảnh báo ngay khi bạn nói sai giá hoặc vi phạm.</p>
         <p class="small howto-title">Cách dùng:</p>
@@ -357,7 +360,8 @@
   <!-- 5. REPORT -->
   <section class="panel" id="tab-report" role="tabpanel" aria-labelledby="t-report" hidden>
     <div class="row" style="align-items:center;gap:8px;position:relative;margin-bottom:4px">
-      <button type="button" class="camIconBtn" id="reportInfoBtn" aria-expanded="false" aria-controls="reportInfoPop" title="Về Báo cáo &amp; AI Coach" aria-label="Về Báo cáo &amp; AI Coach">💡</button>
+      <h1 class="pageTitle">Báo cáo &amp; AI Coach</h1>
+      <button type="button" class="camIconBtn infoBtn" id="reportInfoBtn" aria-expanded="false" aria-controls="reportInfoPop" title="Về Báo cáo &amp; AI Coach" aria-label="Về Báo cáo &amp; AI Coach"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>Giới thiệu</span></button>
       <div class="box popover" id="reportInfoPop" hidden role="dialog" aria-label="Về Báo cáo &amp; AI Coach">
         <p class="lead" style="margin:0">Báo cáo tổng hợp từ mọi thứ bạn vừa làm trong phiên này (rà soát, phòng live, live tập sự). AI Coach chỉ ra điểm cần cải thiện.</p>
         <p class="small howto-title">Cách dùng:</p>
@@ -386,7 +390,8 @@
   <!-- 5c. TIKTOK SHOP POLICY -->
   <section class="panel" id="tab-policy" role="tabpanel" aria-labelledby="t-policy" hidden>
     <div class="row" style="align-items:center;gap:8px;position:relative;margin-bottom:4px">
-      <button type="button" class="camIconBtn" id="policyInfoBtn" aria-expanded="false" aria-controls="policyInfoPop" title="Về Chính sách TikTok Shop" aria-label="Về Chính sách TikTok Shop">💡</button>
+      <h1 class="pageTitle">Chính sách TikTok Shop</h1>
+      <button type="button" class="camIconBtn infoBtn" id="policyInfoBtn" aria-expanded="false" aria-controls="policyInfoPop" title="Về Chính sách TikTok Shop" aria-label="Về Chính sách TikTok Shop"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>Giới thiệu</span></button>
       <div class="box popover" id="policyInfoPop" hidden role="dialog" aria-label="Về Chính sách TikTok Shop">
         <p class="lead" style="margin:0">Tóm tắt Chính sách Nội dung của TikTok Shop dành cho người bán/người sáng tạo, để bạn tra nhanh trước khi live. Đây là bản tóm tắt để đọc nhanh, không thay cho văn bản chính thức của TikTok Shop — bấm từng mục để xem chi tiết và ví dụ.</p>
         <p class="small howto-title">Cách dùng:</p>
