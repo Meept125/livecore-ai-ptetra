@@ -507,3 +507,94 @@ th,.ktable th{color:var(--muted);font-weight:600;font-size:12px;background:var(-
   .top{gap:8px}.top .tag{font-size:11px;padding:3px 8px}
   .tab{padding:10px 14px 11px}
 }
+
+/* =====================================================================
+   TINH GIẢN v2 — bớt viền, bớt khung; màu sắc làm điểm nhấn.
+   Thanh điều khiển chuyển sang xanh cobalt đậm; mặt làm việc trung tính,
+   chỉ màu tín hiệu (đỏ/vàng/xanh lá) và màu nhấn được phép nổi lên.
+   ===================================================================== */
+:root{--bar:#1F3BD6;--bar-2:#2A47E0;--bar-line:rgba(255,255,255,.22);--bar-ink:#FFFFFF;--bar-muted:rgba(255,255,255,.72);
+  --bg:#F1F3F7;--line:#E1E6EE;--accent:#1F3BD6;--accent-soft:#E7EBFC}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bar:#1A2FA8;--bar-2:#2339B8;--bg:#0D141F;--line:#1F2B3D}}
+:root[data-theme="dark"]{--bar:#1A2FA8;--bar-2:#2339B8;--bg:#0D141F;--line:#1F2B3D}
+
+/* header: thông tin phụ thành chữ nhỏ có chấm màu, không khung */
+.top{padding-block:16px 10px;gap:14px}
+.top .tag{border:0;padding:0;background:none;font-size:12px;font-weight:500;color:var(--bar-muted)}
+.top .tag::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.9}
+.top .tag.warn{color:#FFD27A}.top .tag.ok{color:#8CF0C4}.top .tag.bad{color:#FFB3AB}
+#aiState:not(.ok):not(.bad):not(.warn){color:var(--bar-muted)}
+.top select{background:rgba(255,255,255,.12);border-color:transparent;color:#fff}
+.top select option{color:#0E1726}
+.top .btn{border-color:rgba(255,255,255,.35)}
+.top .btn.primary{background:#fff;border-color:#fff;color:var(--bar)}
+.top .btn.primary:hover{background:#E7EBFC}
+.tabs{margin-bottom:26px}
+.tab{color:var(--bar-muted)}
+.tab[aria-selected="true"]::after{display:none}
+.tab .n{background:#fff;color:var(--bad)}
+
+/* mặt làm việc: khung trắng không viền, tách bằng khoảng trắng */
+.box{border:0;box-shadow:0 1px 2px rgba(14,23,38,.04);padding:18px 20px}
+.grid2,.grid-side,.watchGrid,.scanGrid{gap:18px}
+.stack{gap:11px}
+.box .box,.preview,.tp{border:0;background:var(--field)}
+.chk{border-bottom:0;padding:6px 0}
+.find{border:0;border-left:4px solid var(--line);padding:11px 14px}
+.find.bad{border-left-color:var(--bad);background:var(--bad-soft)}
+.find.warn{border-left-color:var(--warn);background:var(--warn-soft)}
+.find.ok{border-left-color:var(--ok);background:var(--ok-soft)}
+.find .ref{border-top:0;padding-top:0;margin-top:6px}
+.find .fix{color:var(--ink);opacity:.78}
+mark{box-shadow:none;padding:1px 4px}
+mark.bad{background:var(--bad);color:#fff}
+mark.warn{background:#FFD27A;color:#3D2600}
+
+/* điểm rà soát: cả khối đổi màu theo kết luận */
+.box:has(>.score){border:0;border-radius:var(--rad);background:var(--accent-soft)}
+.box:has(>.score):has(.tag.bad){background:var(--bad-soft)}
+.box:has(>.score):has(.tag.warn){background:var(--warn-soft)}
+.box:has(>.score):has(.tag.ok){background:var(--ok-soft)}
+.score .tag.bad{background:var(--bad);color:#fff}.score .tag.warn{background:var(--warn);color:#fff}.score .tag.ok{background:var(--ok);color:#fff}
+
+/* nút: chỉ nút chính có màu; nút phụ là chữ trên nền nhạt */
+.btn{border-color:transparent;background:var(--field)}
+.btn:hover{border-color:transparent;background:color-mix(in srgb,var(--accent) 10%,var(--field));color:var(--accent)}
+.btn.primary{clip-path:none;padding-right:14px;border-radius:var(--rad)}
+.btn.primary:hover{color:var(--accent-ink)}
+.btn.danger{background:var(--bad-soft);color:var(--bad)}
+input[type=text],input[type=email],input[type=url],input[type=password],input[type=number],input[type=search],select,textarea{border-color:transparent;background:var(--field)}
+.camIconBtn{border-color:transparent;background:var(--field)}
+.pitem,.cmt,.onbi,.plan{border-color:transparent;background:var(--surface)}
+.pitem[aria-current="true"]{background:var(--accent);color:#fff;box-shadow:none}
+.pitem[aria-current="true"] span{color:rgba(255,255,255,.8)}
+.empty{border:0;background:var(--field)}
+
+/* số liệu: con số mang màu, bỏ vạch trang trí */
+.tile{border:0;box-shadow:none;background:var(--surface)}
+.tile b{color:var(--accent)}
+.ktiles .tile:nth-child(3) b{color:var(--warn)}
+.bar .t{background:var(--field)}
+th,.ktable th{background:none;border-bottom-color:var(--line)}
+
+/* gói dịch vụ */
+.pcard{border:0}
+.pcard.featured{box-shadow:inset 0 4px 0 var(--accent)}
+.pcard.current{box-shadow:inset 0 4px 0 var(--gold)}
+.banner{border:0;box-shadow:none;background:var(--accent);color:#fff}
+.banner .muted,.banner p,.banner .chip{color:rgba(255,255,255,.85)}
+.banner .chip{background:rgba(255,255,255,.12)}.banner .chip svg{color:#fff}
+.banner .bico{background:rgba(255,255,255,.14);color:#fff}
+.banner .btn.primary,#acctBody .banner .btn.primary{background:#fff;color:var(--accent);border-color:#fff}
+
+/* đăng nhập: tấm xanh cobalt */
+.auth-pitch{background:var(--bar)}
+.auth-pitch .box{background:rgba(255,255,255,.1);border:0}
+.auth-pitch .tile{background:rgba(255,255,255,.08);box-shadow:none}
+.auth-pitch .tile b{color:#fff}
+.auth-pitch li::before{background:#fff}
+#authCard{border:0;box-shadow:none;clip-path:none}
+.hint{box-shadow:none;background:var(--field)}
+.hint .btn,.box .box .btn{background:var(--surface)}
+.top .btn:hover{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.6)}
+.top .btn.primary:hover{background:#E7EBFC;color:var(--bar);border-color:#E7EBFC}
