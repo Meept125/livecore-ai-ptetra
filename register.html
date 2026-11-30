@@ -13,7 +13,7 @@
 <div id="auth" class="auth">
   <div class="auth-pitch">
     <div class="brand">
-      <svg viewBox="0 0 40 40" aria-hidden="true" style="width:38px;height:38px"><circle cx="20" cy="20" r="17" fill="none" stroke="var(--accent)" stroke-width="2"/><circle cx="20" cy="20" r="6" fill="var(--accent)"/><circle cx="8" cy="14" r="2.5" fill="var(--accent)"/><circle cx="31" cy="9" r="2.5" fill="var(--accent)"/><circle cx="33" cy="27" r="2.5" fill="var(--accent)"/><path d="M20 20L8 14M20 20L31 9M20 20L33 27" stroke="var(--accent)" stroke-width="1.5"/></svg>
+      <img src="logo-icon.png" alt="LiveCore AI" class="brand-logo">
       <div><b>LiveCore AI</b><span>Chuẩn an toàn – Vàng doanh số</span></div>
     </div>
     <h1>Một nguồn dữ liệu chuẩn cho mọi phiên livestream</h1>
@@ -45,9 +45,8 @@
       <div class="fld"><label for="rg-pw">Mật khẩu (ít nhất 8 ký tự, có chữ và số)</label><div class="pw"><input type="password" id="rg-pw" autocomplete="new-password"><button type="button" class="pwt" data-for="rg-pw" aria-label="Hiện hoặc ẩn mật khẩu">Hiện</button></div></div>
       <div class="fld"><label for="rg-pw2">Nhập lại mật khẩu</label><input type="password" id="rg-pw2" autocomplete="new-password"></div>
       <fieldset class="plans" style="border:0;padding:0;margin:0"><legend class="small muted" style="padding:0;margin-bottom:6px;font-weight:500">Chọn gói dùng thử (bản demo, không thu phí)</legend>
-        <label class="plan" for="pl-basic"><input type="radio" name="plan" id="pl-basic" value="basic" checked><div><b>Cơ bản (Cá nhân) · 249.000đ/tháng</b><span>30 Hồ sơ Sản phẩm Chủ, 20 giờ giám sát, Live tập sự 20 phiên/6 dạng khách, Báo cáo 4 tiêu chí</span></div></label>
-        <label class="plan" for="pl-pro"><input type="radio" name="plan" id="pl-pro" value="pro"><div><b>Chuyên nghiệp (Cá nhân) · 699.000đ/tháng</b><span>200 Hồ sơ Sản phẩm Chủ, 80 giờ giám sát, Live tập sự 80 phiên/đủ 10 dạng khách, Báo cáo đủ 10 tiêu chí</span></div></label>
-        <label class="plan" for="pl-biz"><input type="radio" name="plan" id="pl-biz" value="business"><div><b>Doanh nghiệp · 2.999.000đ/tháng</b><span>1000 Hồ sơ Sản phẩm Chủ dùng chung, 1 Quản trị viên + 10 tài khoản phân quyền, Báo cáo tổng hợp theo đội ngũ</span></div></label>
+        <label class="plan" for="pl-pro"><input type="radio" name="plan" id="pl-pro" value="pro" checked><div><b>Pro (Cá nhân) · 899.000đ/tháng</b><span>100 Hồ sơ Sản phẩm Chủ, 20 giờ Live AI Compliance, AI Coach, 50 lượt rà soát kịch bản live</span></div></label>
+        <label class="plan" for="pl-biz"><input type="radio" name="plan" id="pl-biz" value="business"><div><b>Business (Doanh nghiệp) · 3.599.000đ/tháng</b><span>600 Hồ sơ Sản phẩm Chủ, 1 tài khoản quản trị + 5 tài khoản phân quyền, Báo cáo nâng cao</span></div></label>
       </fieldset>
       <div class="row small muted" style="gap:6px;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="rg-terms" style="margin-top:3px;flex:none"><label id="rg-terms-l" for="rg-terms">Mình hiểu đây là bản demo: tài khoản chỉ lưu trong trình duyệt này, không dùng mật khẩu thật của các dịch vụ khác.</label></div>
       <div class="err" id="rg-err" role="alert"></div><div class="okmsg" id="rg-ok" role="status"></div>
@@ -88,7 +87,7 @@ $('#regForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const err=m=>{$('#rg-err').textContent=m;$('#rg-ok').textContent=''};
   const name=$('#rg-name').value.trim(),email=$('#rg-email').value.trim().toLowerCase(),pw=$('#rg-pw').value,pw2=$('#rg-pw2').value;
-  const plan=(document.querySelector('input[name=plan]:checked')||{}).value||'basic';
+  const plan=(document.querySelector('input[name=plan]:checked')||{}).value||'pro';
   if(name.length<2)return err('Nhập họ và tên (ít nhất 2 ký tự).');
   if(!validEmail(email))return err('Email chưa đúng định dạng, ví dụ ten@email.com.');
   if(!validPw(pw))return err(PW_MSG);
@@ -124,3 +123,4 @@ $('#regForm').addEventListener('submit',async e=>{
 </script>
 </body>
 </html>
+

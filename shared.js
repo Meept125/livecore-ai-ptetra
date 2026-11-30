@@ -24,14 +24,12 @@ const raw={get(k,area){try{return JSON.parse((area==='session'?sessionStorage:lo
 /* ===== Tài khoản: gói dịch vụ, mật khẩu, người dùng (bản demo: lưu trong trình duyệt) ===== */
 const YEAR_DISC=0.10; /* giảm khi trả theo năm */
 const PLANS={
-  basic:{name:'Cơ bản',sub:'Cá nhân',price:249000,products:30,runs:20,personas:6,coach:true,hist:3,reportTier:'basic',badge:'Phổ biến nhất',icon:'user',
-    features:['1 tài khoản · 20 giờ giám sát mỗi tháng','30 sản phẩm trong "Hồ sơ Sản phẩm chủ"','Thư viện tài liệu 50 trang mỗi tháng','Live tập sự 20 phiên, 6 dạng khách hàng','Rà soát kịch bản đủ nhóm từ ngữ vi phạm, không giới hạn số lượt','Trợ lý bình luận, cảnh báo phát ngôn theo thời gian thực trong 20 giờ','Bảng nhắc lời, không giới hạn thời lượng','Báo cáo sau Livestream với 4 tiêu chí','Đề xuất cải thiện ở mức rút gọn','Lưu lịch sử 3 tháng']},
-  pro:{name:'Chuyên nghiệp',sub:'Cá nhân',price:699000,products:200,runs:80,personas:10,coach:true,hist:12,reportTier:'pro',icon:'users',
-    features:['1 tài khoản · 80 giờ giám sát mỗi tháng','Toàn bộ gói Cơ bản','200 sản phẩm trong "Hồ sơ Sản phẩm chủ"','Thư viện tài liệu 300 trang mỗi tháng','Live tập sự 80 phiên, đủ 10 dạng khách hàng','Rà soát kịch bản, đối chiếu lịch sử cảnh báo của chính người dùng','Trợ lý bình luận đầy đủ: tự động bám theo bình luận, lọc và xếp ưu tiên, cảnh báo phát ngôn theo thời gian thực trong 80 giờ','Bảng nhắc lời tự bám theo tiến độ phát ngôn','Báo cáo đủ 10 tiêu chí, so sánh giữa các phiên','Đề xuất cải thiện đầy đủ, thêm xu hướng, thẻ gắn và khung giờ','Lưu lịch sử 12 tháng']},
-  business:{name:'Doanh nghiệp',sub:'Doanh nghiệp',price:2999000,products:1000,runs:Infinity,personas:10,coach:true,hist:24,reportTier:'business',icon:'crown',
-    features:['1 Quản trị viên (miễn phí) + 10 tài khoản được phân quyền','Thêm tài khoản: 299.000đ/tài khoản/tháng, tối đa 10 tài khoản','Toàn bộ gói Chuyên nghiệp','Tài khoản tổ chức với 3 cấp phân quyền (Quản trị viên, Quản lý, Streamer)','1000 sản phẩm dùng chung toàn tổ chức','Thư viện tài liệu 2.000 trang mỗi tháng','80 giờ giám sát thời gian thực cho mỗi tài khoản/tháng','Phân bổ sản phẩm và tài liệu theo phạm vi quyền','Báo cáo tổng hợp theo đội ngũ, theo dõi kết quả luyện tập từng streamer','Lưu lịch sử 24 tháng']}
+  pro:{name:'Pro',sub:'Cá nhân',price:899000,products:100,runs:50,personas:6,coach:true,badge:'Phổ biến',icon:'users',
+    features:['100 Hồ sơ Sản phẩm Chủ','20 giờ Live AI Compliance','Speech-to-Text đa phương thức','10 giờ AI Coach (luyện tập) · 6 dạng khách hàng','50 lượt rà soát kịch bản live','150 trang tài liệu AI nạp vào','8 giờ Trợ lý lọc bình luận','Lịch sử phiên & Báo cáo','1 tài khoản cá nhân độc lập']},
+  business:{name:'Business',sub:'Doanh nghiệp',price:3599000,products:600,runs:400,personas:10,coach:true,icon:'crown',
+    features:['600 Hồ sơ Sản phẩm Chủ','225 giờ Live AI Compliance','1 tài khoản quản trị + 5 tài khoản phân quyền','25 giờ AI Coach (luyện tập)','400 lượt rà soát kịch bản live','600 trang tài liệu AI nạp vào','35 giờ Trợ lý lọc bình luận','Báo cáo nâng cao','Hỗ trợ ưu tiên 1:1 kỹ thuật']}
 };
-const PLAN_ORDER=['basic','pro','business'];
+const PLAN_ORDER=['pro','business'];
 const fmtN=n=>Math.round(n).toLocaleString('vi-VN');
 const capTxt=n=>n===Infinity?'∞':n;
 let ME=null;
@@ -74,7 +72,7 @@ async function ensureDemoUser(){
 
 /* ===== Đám mây (Supabase): các hàm nền tảng dùng chung cho đăng nhập/đăng ký và đồng bộ dữ liệu =====
    Chỉ dùng khóa anon/publishable (công khai). An toàn dữ liệu do Row Level Security ở phía Supabase (xem supabase-setup.sql). */
-const SB_DEFAULT={url:'',key:''}; /* Dán Project URL và khóa anon vào đây để mọi người dùng bản này tự động kết nối đám mây */
+const SB_DEFAULT={url:'https://jcjekhxiqqqehiflmxut.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpjamVraHhpcXFxZWhpZmxteHV0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAwNDg4MjEsImV4cCI6MjEwNTYyNDgyMX0.bZYk8cpmZBbnAk2-VTBJsrJhImYEtA1aVbli2nzoesY'}; /* Điền sẵn để mọi trình duyệt tự kết nối đám mây (đăng ký/đăng nhập tài khoản thật) mà không cần tự dán — AI qua ai-bridge giờ không bắt buộc đăng nhập nữa nên chỗ này chỉ còn phục vụ việc đăng ký tài khoản thật/đồng bộ dữ liệu */
 const sbCfg=()=>{
   const c=raw.get('lc_sbcfg')||{};
   const url=String(SB_DEFAULT.url||c.url||'').trim().replace(/\/+$/,''),key=String(SB_DEFAULT.key||c.key||'').trim();
@@ -134,7 +132,7 @@ async function sbProfile(sess){
   const id=sess.user.id;if(!isUuid(id))throw{code:'http',status:400,msg:'id không hợp lệ'};
   const rows=await sbAuthed(`/rest/v1/profiles?id=eq.${id}&select=name,plan,created_at`);
   if(rows&&rows[0])return rows[0];
-  const meta=sess.user.user_metadata||{},plan=PLANS[meta.plan]?meta.plan:'basic',name=(meta.name||sess.user.email||'').slice(0,60);
+  const meta=sess.user.user_metadata||{},plan=PLANS[meta.plan]?meta.plan:'pro',name=(meta.name||sess.user.email||'').slice(0,60);
   try{await sbAuthed('/rest/v1/profiles',{method:'POST',prefer:'resolution=merge-duplicates,return=minimal',body:{id,name,plan}})}catch(e){}
   return{name,plan,created_at:new Date().toISOString()};
 }
@@ -175,3 +173,4 @@ function wirePwToggles(){
     i.type=show?'text':'password';b.textContent=show?'Ẩn':'Hiện';
   });
 }
+

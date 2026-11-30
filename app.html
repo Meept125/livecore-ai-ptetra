@@ -14,7 +14,7 @@
   <div class="printonly" id="printHead"></div>
   <header class="top">
     <div class="brand">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="var(--accent)" stroke-width="2"/><circle cx="20" cy="20" r="6" fill="var(--accent)"/><circle cx="8" cy="14" r="2.5" fill="var(--accent)"/><circle cx="31" cy="9" r="2.5" fill="var(--accent)"/><circle cx="33" cy="27" r="2.5" fill="var(--accent)"/><path d="M20 20L8 14M20 20L31 9M20 20L33 27" stroke="var(--accent)" stroke-width="1.5"/></svg>
+      <img src="logo-icon.png" alt="LiveCore AI" class="brand-logo">
       <div><b>LiveCore AI</b><span>Chuẩn an toàn – Vàng doanh số</span></div>
     </div>
     <span class="tag warn">Bản demo · dữ liệu mẫu</span>
@@ -22,6 +22,7 @@
     <span class="tag" id="planTag"></span>
     <button type="button" class="tag" id="syncTag" hidden style="border:0;cursor:pointer;font-family:inherit"></button>
     <label class="row small muted noprint" id="viewAsWrap" hidden style="gap:6px;flex-wrap:nowrap">Xem với vai trò<select id="viewAs" style="max-width:190px"></select></label>
+    <button class="btn primary" role="tab" id="t-account" aria-selected="false" aria-controls="tab-account" style="padding:4px 14px">Tài khoản</button>
     <button class="btn" id="logoutBtn" style="padding:4px 12px">Đăng xuất</button>
   </header>
 
@@ -29,19 +30,29 @@
     <button class="tab" role="tab" id="t-profile" aria-selected="true" aria-controls="tab-profile">Hồ sơ sản phẩm chủ</button>
     <button class="tab" role="tab" id="t-script" aria-selected="false" aria-controls="tab-script">Rà soát kịch bản</button>
     <button class="tab" role="tab" id="t-live" aria-selected="false" aria-controls="tab-live">Phòng live<span class="rdot" id="tabLiveDot" hidden></span></button>
-    <button class="tab" role="tab" id="t-sim" aria-selected="false" aria-controls="tab-sim">Live tập sự</button>
     <button class="tab" role="tab" id="t-history" aria-selected="false" aria-controls="tab-history">Lịch sử</button>
     <button class="tab" role="tab" id="t-report" aria-selected="false" aria-controls="tab-report">Báo cáo &amp; AI Coach<span class="n" id="badge" hidden>0</span></button>
     <button class="tab" role="tab" id="t-kol" aria-selected="false" aria-controls="tab-kol">KOC/KOL</button>
     <button class="tab" role="tab" id="t-policy" aria-selected="false" aria-controls="tab-policy">Chính sách TikTok Shop</button>
-    <button class="tab" role="tab" id="t-account" aria-selected="false" aria-controls="tab-account">Tài khoản</button>
   </div>
 
   <!-- 1. PROFILE -->
   <section class="panel" id="tab-profile" role="tabpanel" aria-labelledby="t-profile">
-    <p class="lead">Nguồn dữ liệu chuẩn duy nhất (Single Source of Truth). Mọi tính năng còn lại – rà soát, trợ lý bình luận, AI khách hàng, báo cáo – đều đọc từ đây. Thử sửa giá hoặc thêm từ cấm rồi sang tab khác để thấy kết quả đổi theo.</p>
-    <div class="box stack" id="onb" hidden style="margin-bottom:14px"></div>
-    <div class="stack" id="pBanner" hidden style="margin-bottom:14px"></div>
+    <div class="row" style="align-items:center;gap:8px;position:relative;margin-bottom:4px">
+      <button type="button" class="camIconBtn" id="profileInfoBtn" aria-expanded="false" aria-controls="profileInfoPop" title="Về Hồ sơ sản phẩm chủ" aria-label="Về Hồ sơ sản phẩm chủ">💡</button>
+      <div class="box popover" id="profileInfoPop" hidden role="dialog" aria-label="Về Hồ sơ sản phẩm chủ">
+        <p class="lead" style="margin:0">Nguồn dữ liệu chuẩn duy nhất (Single Source of Truth). Mọi tính năng còn lại – rà soát, trợ lý bình luận, AI khách hàng, báo cáo – đều đọc từ đây. Thử sửa giá hoặc thêm từ cấm rồi sang tab khác để thấy kết quả đổi theo.</p>
+        <p class="small howto-title">Cách dùng:</p>
+        <ol class="small muted">
+          <li>Bấm “+ Thêm sản phẩm” để tạo sản phẩm mới, hoặc bấm vào một sản phẩm trong danh sách bên trái để sửa.</li>
+          <li>Điền đầy đủ giá, khuyến mãi, công dụng, từ cấm, chính sách đổi trả, FAQ cho từng sản phẩm — đây là dữ liệu AI sẽ dùng để kiểm tra ở các tab khác.</li>
+          <li>Dùng “Nhập / xuất CSV” nếu muốn chỉnh nhiều sản phẩm cùng lúc bằng Excel.</li>
+          <li>Mọi thay đổi ở đây lập tức ảnh hưởng tới Rà soát kịch bản, Phòng live, Live tập sự và Báo cáo.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="box stack" id="onb" hidden style="margin-bottom:10px"></div>
+    <div class="stack" id="pBanner" hidden style="margin-bottom:10px"></div>
     <div class="grid-side">
       <div class="stack">
         <div class="plist" id="plist"></div>
@@ -61,12 +72,25 @@
 
   <!-- 2. SCRIPT -->
   <section class="panel" id="tab-script" role="tabpanel" aria-labelledby="t-script" hidden>
-    <p class="lead">Dán kịch bản livestream. Hệ thống đối chiếu với Hồ sơ sản phẩm chủ và bộ quy tắc phát ngôn: sai giá, hết hạn khuyến mãi, từ ngữ tuyệt đối hóa, cam kết y tế, thiếu thông tin bắt buộc. Mức <b>Nghiêm trọng</b> là cảnh báo tự động vì sai rõ ràng; mức <b>Cảnh báo</b> là gợi ý xem lại, quyết định cuối vẫn ở bạn.</p>
-    <details class="box" id="vidBox" style="margin-bottom:14px">
-      <summary style="cursor:pointer"><b>Chuyển video/audio thành văn bản để rà soát (AI)</b> <span class="muted small">(cần đăng nhập tài khoản đám mây)</span></summary>
+    <div class="row" style="align-items:center;gap:8px;position:relative;margin-bottom:4px">
+      <button type="button" class="camIconBtn" id="scriptInfoBtn" aria-expanded="false" aria-controls="scriptInfoPop" title="Về Rà soát kịch bản" aria-label="Về Rà soát kịch bản">💡</button>
+      <div class="box popover" id="scriptInfoPop" hidden role="dialog" aria-label="Về Rà soát kịch bản">
+        <p class="lead" style="margin:0">Dán kịch bản livestream. Hệ thống đối chiếu với Hồ sơ sản phẩm chủ và bộ quy tắc phát ngôn: sai giá, hết hạn khuyến mãi, từ ngữ tuyệt đối hóa, cam kết y tế, thiếu thông tin bắt buộc. Mức <b>Nghiêm trọng</b> là cảnh báo tự động vì sai rõ ràng; mức <b>Cảnh báo</b> là gợi ý xem lại, quyết định cuối vẫn ở bạn.</p>
+        <p class="small howto-title">Cách dùng:</p>
+        <ol class="small muted">
+          <li>Dán kịch bản vào khung “Kịch bản” rồi bấm “Rà soát ngay” — hoặc bấm “Nạp kịch bản mẫu” để thử trước.</li>
+          <li>Có video/audio cần rà soát? Mở khung “Chuyển video/audio thành văn bản”, tải file lên hoặc dán link (YouTube, TikTok, Facebook, Instagram) để AI tự chuyển thành văn bản có mốc thời gian.</li>
+          <li>Xem lại bản chuyển (sửa nếu AI nghe sai) rồi bấm “Phân tích nội dung” để rà soát — bản chuyển cũng tự điền vào khung Kịch bản.</li>
+          <li>Mức “Nghiêm trọng” = sai rõ ràng cần sửa; mức “Cảnh báo” = nên xem lại, quyết định cuối vẫn ở bạn.</li>
+          <li>Mở “Bộ quy tắc và căn cứ pháp lý đang dùng” để biết vì sao một câu bị gắn cờ.</li>
+        </ol>
+      </div>
+    </div>
+    <details class="box" id="vidBox" style="margin-bottom:10px">
+      <summary style="cursor:pointer"><b>Chuyển video/audio thành văn bản để rà soát (AI)</b></summary>
       <div class="stack" style="margin-top:10px">
         <p class="small muted" style="margin:0">Dùng cho video quay thử hoặc đoạn cần kiểm tra lại. Quá trình gồm 2 bước tách biệt: (1) <b>chuyển thành văn bản có mốc thời gian</b> cho từng câu — bấm vào mốc thời gian sẽ nhảy video tới đúng đoạn đó; (2) sau khi xem lại bản chuyển, bấm “Phân tích nội dung” để rà soát — không tự rà soát ngay để bạn có thể sửa bản chuyển (nếu AI nghe sai) trước khi phân tích. File tải lên và link video <i>không phải YouTube</i> được xử lý bởi máy chủ riêng của nhóm (tách âm thanh + nhận dạng giọng nói, cho mốc thời gian chính xác); link YouTube vẫn dùng AI đọc trực tiếp như trước (mốc thời gian khi đó chỉ là ước lượng). Chỉ tải lên hoặc dán link nội dung bạn có quyền sử dụng.</p>
-        <details class="box" id="vidWorkerCfgBox" style="padding:10px 12px">
+        <details class="box" id="vidWorkerCfgBox" style="padding:9px 11px">
           <summary style="cursor:pointer" class="small"><b>Cấu hình máy chủ xử lý video (transcription worker)</b></summary>
           <div class="stack" style="margin-top:8px">
             <p class="small muted" style="margin:0">Chỉ cần cho file tải lên và link video không phải YouTube. Người triển khai tự chạy máy chủ này (xem <code class="mono">transcription-worker/README.md</code> đi kèm) rồi dán địa chỉ vào đây — dán một lần, mọi người dùng chung bản web này đều dùng được.</p>
@@ -76,12 +100,12 @@
             <div class="row"><button type="button" class="btn" id="vidWorkerSave">Lưu địa chỉ</button><span class="small muted" id="vidWorkerMsg" role="status"></span></div>
           </div>
         </details>
-        <div class="fld"><label for="vidFile">Tải file lên (tối đa 8MB, khoảng 30–60 giây)</label>
+        <div class="fld"><label for="vidFile">Tải file lên (tối đa 200MB)</label>
           <div class="row"><label class="btn" for="vidFile" style="cursor:pointer">Chọn file video/audio</label><input type="file" id="vidFile" accept="video/*,audio/*" hidden><span class="small muted" id="vidName"></span></div>
           <div class="row"><button type="button" class="btn primary" id="vidTranscribeFile">Chuyển file thành văn bản</button></div>
         </div>
-        <div class="fld"><label for="vidUrl">Hoặc dán link video (YouTube, hoặc link video phát trực tiếp trên mạng)</label>
-          <input type="url" id="vidUrl" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off" spellcheck="false">
+        <div class="fld"><label for="vidUrl">Hoặc dán link video (YouTube, TikTok, Facebook, Instagram, hoặc link video trực tiếp)</label>
+          <input type="url" id="vidUrl" placeholder="https://www.youtube.com/watch?v=... hoặc https://www.tiktok.com/@...../video/..." autocomplete="off" spellcheck="false">
           <div class="row"><button type="button" class="btn primary" id="vidTranscribeUrl">Chuyển link thành văn bản</button></div>
         </div>
         <div class="small" id="vidMsg" role="status"></div>
@@ -99,7 +123,7 @@
               <div class="preview" id="vidTranscriptList" style="max-height:260px"></div>
             </div>
           </div>
-          <div class="row" style="align-items:center"><button type="button" class="btn primary" id="vidAnalyzeBtn">Phân tích nội dung</button><button type="button" class="btn" id="vidCopyBtn">Sao chép văn bản</button><span class="small muted" id="vidCopyMsg" role="status">Bấm “Phân tích nội dung” sẽ tự dán toàn bộ văn bản (không kèm mốc thời gian) xuống khung Kịch bản rồi rà soát.</span></div>
+          <div class="row" style="align-items:center"><button type="button" class="btn primary" id="vidAnalyzeBtn">Phân tích nội dung</button><span class="small muted">Đã điền vào khung Kịch bản bên dưới — có thể sửa lại rồi bấm “Rà soát ngay” bất cứ lúc nào.</span></div>
           <div class="stack" id="vidFindBox" hidden>
             <h4 style="margin:0">Phát hiện theo từng câu <span class="muted small">(bộ luật từ khóa + AI đọc hiểu ngữ nghĩa, bấm mốc thời gian để nhảy video)</span></h4>
             <div class="stack" id="vidFindOut"><div class="empty">Đang phân tích…</div></div>
@@ -110,27 +134,41 @@
     <div class="grid2">
       <div class="box stack">
         <h3>Kịch bản</h3>
+        <label class="f" style="min-width:200px">Sản phẩm đang rà soát<select id="scriptProd"><option value="">— Chưa chọn (chỉ lọc từ cấm chung) —</option></select></label>
         <textarea id="scriptIn" rows="14" aria-label="Kịch bản livestream"></textarea>
         <div class="row"><button class="btn primary" id="runScan">Rà soát ngay</button><button class="btn" id="loadSample">Nạp kịch bản mẫu</button><button class="btn" id="clearScript">Xóa</button></div>
-        <p class="small muted">Quy tắc trong bản demo là bộ mẫu để minh họa cơ chế, chưa phải tư vấn pháp lý.</p>
+        <p class="small muted">Chọn đúng sản phẩm để rà soát đối chiếu đầy đủ (giá, khuyến mãi, xuất xứ, thông số, cụm từ cấm riêng). Chưa chọn thì hệ thống chỉ lọc các từ ngữ cấm chung, không tự đoán sản phẩm — tránh gắn nhầm sang sản phẩm khác có tên/từ khóa gần giống. Quy tắc trong bản demo là bộ mẫu để minh họa cơ chế, chưa phải tư vấn pháp lý.</p>
       </div>
       <div class="stack" id="scanOut"><div class="empty">Bấm “Rà soát ngay” để xem kết quả.</div></div>
     </div>
-    <details class="box" id="rulesBox" style="margin-top:18px"><summary style="cursor:pointer"><b>Bộ quy tắc và căn cứ pháp lý đang dùng</b> <span class="muted small">(bấm để xem)</span></summary><div id="rulesBody" class="stack" style="margin-top:12px"></div></details>
-    <details class="box" id="evalBox" style="margin-top:14px"><summary style="cursor:pointer"><b>Kiểm định độ chính xác</b> <span class="muted small">(bộ câu mẫu nội bộ)</span></summary><div class="stack" style="margin-top:12px"><p class="small muted">Chạy bộ quy tắc trên các câu đã gán nhãn sẵn (đạt, cảnh báo, nghiêm trọng) và so kết quả. Dùng hồ sơ mẫu nên không bị ảnh hưởng bởi dữ liệu bạn đã sửa.</p><div class="row"><button class="btn primary" id="evalRun">Chạy kiểm định</button></div><div class="stack" id="evalOut"></div></div></details>
+    <details class="box" id="rulesBox" style="margin-top:10px"><summary style="cursor:pointer"><b>Bộ quy tắc và căn cứ pháp lý đang dùng</b> <span class="muted small">(bấm để xem)</span></summary><div id="rulesBody" class="stack" style="margin-top:9px"></div></details>
+    <details class="box" id="evalBox" style="margin-top:10px"><summary style="cursor:pointer"><b>Kiểm định độ chính xác</b> <span class="muted small">(bộ câu mẫu nội bộ)</span></summary><div class="stack" style="margin-top:9px"><p class="small muted">Chạy bộ quy tắc trên các câu đã gán nhãn sẵn (đạt, cảnh báo, nghiêm trọng) và so kết quả. Dùng hồ sơ mẫu nên không bị ảnh hưởng bởi dữ liệu bạn đã sửa.</p><div class="row"><button class="btn primary" id="evalRun">Chạy kiểm định</button></div><div class="stack" id="evalOut"></div></div></details>
   </section>
 
   <!-- 3. LIVE ROOM -->
   <section class="panel" id="tab-live" role="tabpanel" aria-labelledby="t-live" hidden>
-    <p class="lead">Mô phỏng phiên live đang chạy: bình luận đổ về theo thời gian, trợ lý xếp ưu tiên và gợi ý câu trả lời lấy từ Hồ sơ sản phẩm; ô “Phát ngôn” cảnh báo ngay khi bạn nói sai giá hoặc vi phạm.</p>
-    <div class="row" id="liveAlertsRow" hidden style="margin-bottom:14px;align-items:center;gap:8px">
+    <div class="row" style="align-items:center;gap:8px;position:relative;margin-bottom:4px">
+      <button type="button" class="camIconBtn" id="liveInfoBtn" aria-expanded="false" aria-controls="liveInfoPop" title="Về Phòng live" aria-label="Về Phòng live">💡</button>
+      <div class="box popover" id="liveInfoPop" hidden role="dialog" aria-label="Về Phòng live">
+        <p class="lead" style="margin:0">Mô phỏng phiên live đang chạy: bình luận đổ về theo thời gian, trợ lý xếp ưu tiên và gợi ý câu trả lời lấy từ Hồ sơ sản phẩm; ô “Phát ngôn” cảnh báo ngay khi bạn nói sai giá hoặc vi phạm.</p>
+        <p class="small howto-title">Cách dùng:</p>
+        <ol class="small muted">
+          <li>Bấm “Chọn sản phẩm live” trước, rồi bấm “Bắt đầu phiên live” để bình luận bắt đầu đổ về.</li>
+          <li>Chọn Nguồn: “Mô phỏng” (bình luận AI tự tạo) hoặc “Bình luận thật” (kết nối TikTok LIVE thật, hoặc dán/đọc ảnh/tải CSV bình luận thật). Chọn “Live tập sự” để luyện trả lời khách hàng AI ngay tại đây, không cần sang tab khác (phải kết thúc phiên live trước nếu đang live).</li>
+          <li>Gõ (hoặc bật micro để nói) vào ô “Phát ngôn của streamer” như đang live — hệ thống kiểm tra và cảnh báo ngay nếu nói sai giá hoặc vi phạm.</li>
+          <li>Dùng khung “Kịch bản dẫn và checklist” bên dưới để bám theo kịch bản và tự tích các ý đã nói.</li>
+          <li>Bấm “Kết thúc &amp; lưu kết quả” khi xong để lưu vào Báo cáo.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="row" id="liveAlertsRow" hidden style="margin-bottom:10px;align-items:center;gap:8px">
       <button class="camIconBtn" type="button" id="liveAlertsBtn" title="Cảnh báo khuyến mãi/giấy tờ">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>
       </button>
       <span class="tag warn" id="liveAlertsCount" hidden></span>
     </div>
     <div class="grid2">
-      <div class="box stack">
+      <div class="stack" id="liveLeftSlot"><div class="box stack" id="liveCommentsBox">
         <div class="row"><h3 style="margin-right:auto">Bình luận</h3><span class="livebadge" id="liveDot" hidden>LIVE</span><span class="tag" id="liveClock" hidden></span><button class="btn" id="feedStatsBtn">📊 Thống kê</button><button class="btn" id="feedExportBtn">Xuất CSV</button><button class="btn" id="liveToggle">Bắt đầu phiên live</button><button class="btn primary" id="liveEnd" hidden disabled>Kết thúc &amp; lưu kết quả</button></div>
         <div class="stack" id="realBox" hidden style="border:1px dashed var(--line);border-radius:12px;padding:12px">
           <div class="row" id="tkBridgeBox" hidden style="align-items:center;gap:8px">
@@ -144,7 +182,7 @@
             <p class="small muted" style="margin:0">Trình duyệt không tự kết nối được vào TikTok LIVE, cần chạy trước một máy chủ cầu nối nhỏ trên máy bạn: mở <code>tiktok_bridge.py</code> (đi kèm tool "TikTok LIVE Comment Collector"), giữ cửa sổ đó đang chạy, rồi nhập username bên dưới — bình luận, quà tặng, theo dõi, chia sẻ, thích thật sẽ tự hiện vào danh sách, không cần xuất/tải CSV thủ công nữa.</p>
             <div class="row" style="flex-wrap:wrap;align-items:flex-end">
               <label class="f" style="flex:1;min-width:160px">Username TikTok đang LIVE<input type="text" id="tkBridgeUser" placeholder="vd: tenshop hoặc @tenshop"></label>
-              <label class="f" style="flex:1;min-width:170px">Địa chỉ bridge<input type="text" id="tkBridgeUrl" placeholder="ws://localhost:8765"></label>
+              <label class="f" style="flex:1;min-width:170px">Địa chỉ bridge<input type="text" id="tkBridgeUrl" placeholder="wss://bridge.phthao.com"></label>
               <button class="btn primary" type="button" id="tkBridgeGo">Kết nối</button>
               <button class="btn" type="button" id="tkBridgeStop" hidden>Ngắt kết nối</button>
             </div>
@@ -178,7 +216,7 @@
         <div class="box stack" id="feedStats" hidden style="background:var(--bg)"></div>
         <div class="feed" id="feed"><div class="empty">Bấm “Bắt đầu phiên live” để bình luận bắt đầu đổ về.</div></div>
         <div class="suggest" id="suggest" hidden></div>
-      </div>
+      </div></div>
       <div class="stack" style="gap:16px">
         <div class="box stack" id="camBoxLive" style="gap:10px">
           <div class="stack" id="liveProdRow" style="gap:6px">
@@ -193,8 +231,9 @@
             <div class="err" id="liveNote" role="alert"></div>
           </div>
           <div class="row" id="srcRow" style="align-items:center;gap:14px;flex-wrap:wrap">
-            <div class="cycle" role="group" aria-label="Nguồn bình luận"><span>Nguồn:</span><button data-src="sim" aria-pressed="true">Mô phỏng</button><button data-src="real" aria-pressed="false">Bình luận thật</button></div>
+            <div class="cycle" role="group" aria-label="Nguồn bên trái"><span>Nguồn:</span><button data-src="practice" aria-pressed="false">Live tập sự</button><button data-src="sim" aria-pressed="true">Mô phỏng</button><button data-src="real" aria-pressed="false">Bình luận thật</button></div>
             <label class="row small" id="platRow" hidden style="gap:6px;align-items:center">Nền tảng:<select id="platSel" aria-label="Chọn nền tảng đang live"><option value="facebook">Facebook</option><option value="tiktok">TikTok</option><option value="youtube">YouTube</option><option value="shopee">Shopee</option><option value="khac">Khác</option></select></label>
+            <span class="small muted" id="srcNote" role="status"></span>
           </div>
           <div class="row" style="gap:8px;align-items:center;border-top:1px dashed var(--line);padding-top:10px">
             <button class="camIconBtn" type="button" id="camLiveBtn" aria-pressed="false" title="Bật camera xem trước — tự bật khi bắt đầu phiên live, chỉ hiện trên máy bạn, không ghi hay gửi đi đâu">
@@ -236,7 +275,7 @@
         </div>
       </div>
     </div>
-    <div class="box stack" id="tpBox" style="margin-top:16px">
+    <div class="box stack" id="tpBox" style="margin-top:9px">
       <div class="row"><h3 style="margin-right:auto">Kịch bản dẫn và checklist</h3><label class="row small muted" for="tpBig" style="gap:6px"><input type="checkbox" id="tpBig"> Chữ lớn</label><button class="btn" id="tpReload">Nạp lại kịch bản</button><button class="btn" id="tpReset">Bắt đầu lại</button></div>
       <p class="small muted" style="margin:0">Kịch bản lấy từ tab Rà soát. Khi bạn nói (bằng micro hoặc gõ ở ô Phát ngôn), câu đang đọc được đánh dấu và di chuyển theo, còn checklist tự tích khi bạn đã nói đủ ý.</p>
       <div class="grid2"><div class="tp" id="tpList" aria-label="Kịch bản dẫn"></div><div class="stack"><h4>Checklist tự tích</h4><div id="tpCheck"></div><div class="small muted">Các mục theo ngành hàng hiện ra khi bạn nhắc tên sản phẩm.</div></div></div>
@@ -245,16 +284,31 @@
   </section>
 
   <!-- 4. SIMULATOR -->
-  <section class="panel" id="tab-sim" role="tabpanel" aria-labelledby="t-sim" hidden>
-    <p class="lead">AI đóng vai khách hàng đặt câu hỏi khó dựa trên Hồ sơ sản phẩm. Bạn trả lời như đang live; mỗi câu trả lời được kiểm tra độ chính xác và tuân thủ. Trong lúc luyện, hệ thống không gợi ý câu trả lời — mọi nhận xét chỉ hiện ở báo cáo cuối phiên. <a href="#" id="simGoHist">Xem danh sách các phiên đã luyện →</a></p>
-    <div class="box stack">
+  <section class="panel" id="tab-sim" role="tabpanel" hidden>
+    <div class="row" style="align-items:center;gap:8px;position:relative;margin-bottom:4px">
+      <button type="button" class="camIconBtn" id="simInfoBtn" aria-expanded="false" aria-controls="simInfoPop" title="Về Live tập sự" aria-label="Về Live tập sự">💡</button>
+      <div class="box popover" id="simInfoPop" hidden role="dialog" aria-label="Về Live tập sự">
+        <p class="lead" style="margin:0">AI đóng vai khách hàng đặt câu hỏi khó dựa trên Hồ sơ sản phẩm. Bạn trả lời như đang live; mỗi câu trả lời được kiểm tra độ chính xác và tuân thủ. Trong lúc luyện, hệ thống không gợi ý câu trả lời — mọi nhận xét chỉ hiện ở báo cáo cuối phiên. <a href="#" id="simGoHist">Xem danh sách các phiên đã luyện →</a></p>
+        <p class="small howto-title">Cách dùng:</p>
+        <ol class="small muted">
+          <li>Chọn dạng khách hàng, sản phẩm, mức độ khó rồi bấm “Bắt đầu phiên tập”.</li>
+          <li>Trả lời khách bằng lời nói (bật micro) hoặc gõ chữ, như đang live thật.</li>
+          <li>Trong lúc luyện hệ thống không báo đúng/sai ngay — mọi nhận xét chỉ hiện sau khi bấm “Kết thúc &amp; xem báo cáo”.</li>
+          <li>Có thể tự soạn thêm câu hỏi riêng ở khung “Bộ câu hỏi tuỳ chỉnh” để luyện đa dạng hơn.</li>
+          <li>Xem lại các phiên đã luyện qua link “Xem danh sách các phiên đã luyện” ở trên.</li>
+        </ol>
+      </div>
+    </div>
+    <div id="simCoreHome"></div>
+    <div class="box stack" id="simCoreBox">
+      <h3 class="noprint" id="simCoreTitle" hidden style="margin:0">Live tập sự</h3>
       <div class="row">
         <label class="f" style="min-width:200px">Dạng khách hàng<select id="persona"></select></label>
         <label class="f" style="min-width:200px">Sản phẩm<select id="simProd"></select></label>
         <label class="f" style="min-width:160px">Mức độ khó<select id="simDiff"><option value="easy">Dễ (4 câu hỏi)</option><option value="med" selected>Trung bình (6 câu hỏi)</option><option value="hard">Khó (8 câu hỏi)</option></select></label>
         <div class="row" style="margin-left:auto;align-self:flex-end"><button class="btn primary" id="simStart">Bắt đầu phiên tập</button><button class="btn" id="simEnd" disabled>Kết thúc &amp; xem báo cáo</button></div>
       </div>
-      <div class="row" style="align-items:flex-start;gap:16px;flex-wrap:wrap">
+      <div class="row" id="simCamRow" style="align-items:flex-start;gap:16px;flex-wrap:wrap">
         <div class="camwrap"><video id="camSimVid" autoplay playsinline muted hidden class="camvid"></video></div>
         <div class="stack" style="flex:1;min-width:160px;gap:6px">
           <span class="tag" id="camSimTag" hidden>Đang bật</span>
@@ -271,9 +325,10 @@
         <span class="eq" id="simEq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="simVoiceNote"></span>
       </div>
     </div>
-    <details class="box" id="qsetBox" style="margin-top:16px">
+    <div id="qsetHome"></div>
+    <details class="box" id="qsetBox" style="margin-top:9px">
       <summary style="cursor:pointer"><b>Bộ câu hỏi tuỳ chỉnh</b> <span class="muted small">(tự soạn thêm dạng khách và câu hỏi riêng để luyện đa dạng hơn)</span></summary>
-      <div class="stack" style="margin-top:12px">
+      <div class="stack" style="margin-top:9px">
         <p class="small muted" style="margin:0">Mỗi dòng là một câu hỏi khách sẽ hỏi bạn; hệ thống sẽ hỏi ngẫu nhiên theo thứ tự khác nhau mỗi phiên tập. Có thể dùng <code>{n}</code> để tự thay bằng tên sản phẩm đang chọn. Tải lên file .txt/.csv (mỗi dòng một câu) hoặc dán trực tiếp vào ô bên dưới.</p>
         <div class="row">
           <label class="f" style="min-width:220px">Tên dạng khách hàng<input type="text" id="qsName" placeholder="VD: Khách hay hỏi ship COD"></label>
@@ -284,7 +339,8 @@
         <div class="stack" id="qsList"></div>
       </div>
     </details>
-    <div class="box stack" id="simProg" style="margin-top:16px"></div>
+    <div id="simProgHome"></div>
+    <div class="box stack" id="simProg" style="margin-top:9px"></div>
   </section>
 
   <!-- 4b. HISTORY -->
@@ -294,14 +350,26 @@
 
   <!-- 5. REPORT -->
   <section class="panel" id="tab-report" role="tabpanel" aria-labelledby="t-report" hidden>
-    <p class="lead">Báo cáo tổng hợp từ mọi thứ bạn vừa làm trong phiên này (rà soát, phòng live, live tập sự). AI Coach chỉ ra điểm cần cải thiện.</p>
+    <div class="row" style="align-items:center;gap:8px;position:relative;margin-bottom:4px">
+      <button type="button" class="camIconBtn" id="reportInfoBtn" aria-expanded="false" aria-controls="reportInfoPop" title="Về Báo cáo &amp; AI Coach" aria-label="Về Báo cáo &amp; AI Coach">💡</button>
+      <div class="box popover" id="reportInfoPop" hidden role="dialog" aria-label="Về Báo cáo &amp; AI Coach">
+        <p class="lead" style="margin:0">Báo cáo tổng hợp từ mọi thứ bạn vừa làm trong phiên này (rà soát, phòng live, live tập sự). AI Coach chỉ ra điểm cần cải thiện.</p>
+        <p class="small howto-title">Cách dùng:</p>
+        <ol class="small muted">
+          <li>Không cần làm gì thêm — kết quả từ Rà soát, Phòng live, Live tập sự trong phiên này tự động gộp vào đây.</li>
+          <li>Xem “Độ chính xác của hệ thống cảnh báo” để biết bộ quy tắc báo đúng/sót/nhầm bao nhiêu.</li>
+          <li>Bấm “Nhờ AI Coach nhận xét” để AI chỉ ra điểm cần cải thiện dựa trên dữ liệu phiên này.</li>
+          <li>Bấm “In / lưu PDF báo cáo” để lưu lại hoặc gửi cho người khác.</li>
+        </ol>
+      </div>
+    </div>
     <div class="row noprint" style="margin-bottom:12px"><button class="btn" id="rPrint">In / lưu PDF báo cáo</button></div>
-    <div class="box stack" style="margin-bottom:18px"><h3>Độ chính xác của hệ thống cảnh báo</h3><p class="small muted" style="margin:0">Đo trên bộ câu kiểm định độc lập (chưa dùng để soạn quy tắc): cảnh báo đúng bao nhiêu, bỏ sót bao nhiêu, báo nhầm bao nhiêu.</p><div id="sysAcc"></div></div>
+    <div class="box stack" style="margin-bottom:10px"><h3>Độ chính xác của hệ thống cảnh báo</h3><p class="small muted" style="margin:0">Đo trên bộ câu kiểm định độc lập (chưa dùng để soạn quy tắc): cảnh báo đúng bao nhiêu, bỏ sót bao nhiêu, báo nhầm bao nhiêu.</p><div id="sysAcc"></div></div>
     <div class="grid2">
       <div class="box stack"><h3>Tiêu chí đánh giá</h3><div class="bars" id="bars"></div><div id="reportCmp" style="margin-top:4px"></div></div>
       <div class="box stack"><h3>AI Coach</h3><div id="coach"></div><button class="btn primary" id="coachBtn">Nhờ AI Coach nhận xét</button></div>
     </div>
-    <div class="box" style="margin-top:18px"><h3>Nhật ký phiên</h3><div class="log" id="log"></div></div>
+    <div class="box" style="margin-top:10px"><h3>Nhật ký phiên</h3><div class="log" id="log"></div></div>
   </section>
 
   <!-- 5b. KOC/KOL -->
@@ -311,7 +379,18 @@
 
   <!-- 5c. TIKTOK SHOP POLICY -->
   <section class="panel" id="tab-policy" role="tabpanel" aria-labelledby="t-policy" hidden>
-    <p class="lead">Tóm tắt Chính sách Nội dung của TikTok Shop dành cho người bán/người sáng tạo, để bạn tra nhanh trước khi live. Đây là bản tóm tắt để đọc nhanh, không thay cho văn bản chính thức của TikTok Shop — bấm từng mục để xem chi tiết và ví dụ.</p>
+    <div class="row" style="align-items:center;gap:8px;position:relative;margin-bottom:4px">
+      <button type="button" class="camIconBtn" id="policyInfoBtn" aria-expanded="false" aria-controls="policyInfoPop" title="Về Chính sách TikTok Shop" aria-label="Về Chính sách TikTok Shop">💡</button>
+      <div class="box popover" id="policyInfoPop" hidden role="dialog" aria-label="Về Chính sách TikTok Shop">
+        <p class="lead" style="margin:0">Tóm tắt Chính sách Nội dung của TikTok Shop dành cho người bán/người sáng tạo, để bạn tra nhanh trước khi live. Đây là bản tóm tắt để đọc nhanh, không thay cho văn bản chính thức của TikTok Shop — bấm từng mục để xem chi tiết và ví dụ.</p>
+        <p class="small howto-title">Cách dùng:</p>
+        <ol class="small muted">
+          <li>Gõ từ khoá vào ô tìm kiếm (vd: giảm cân, zalo, cờ bạc, AIGC…) để tra nhanh trước khi live.</li>
+          <li>Bấm vào từng mục trong danh sách để xem chi tiết và ví dụ minh hoạ.</li>
+          <li>Đây chỉ là bản tóm tắt để đọc nhanh, không thay cho văn bản chính thức của TikTok Shop.</li>
+        </ol>
+      </div>
+    </div>
     <div class="row" style="margin-bottom:12px"><label class="f" style="min-width:220px;flex:1">Tìm trong chính sách<input type="text" id="ttSearch" placeholder="VD: giảm cân, zalo, cờ bạc, AIGC…"></label></div>
     <div class="stack" id="ttPolicyBody"></div>
   </section>
@@ -404,6 +483,40 @@ const SAMPLE_SCRIPT=`Chào cả nhà, mình mở màn với Serum Vitamin C Lumi
 Tiếp theo là Áo khoác chống nắng Nami, giá ưu đãi 199k, chống nắng 100% luôn nha cả nhà. Chỉ còn 10 chiếc thôi, chốt nhanh kẻo hết.
 Cuối cùng là Máy xay Blendy, bảo hành 12 tháng, chỉ 399k thôi ạ, xay được mọi thứ.`;
 
+/* Bo kich ban mau de demo rà soát - bấm "Nạp kịch bản mẫu" sẽ mở cửa sổ nổi
+   liệt kê các kịch bản này để chọn 1 cái nạp vào khung Kịch bản. */
+const SAMPLE_SCRIPTS=[
+  {title:'1. Mỹ phẩm trị mụn',text:`Chào cả nhà, hôm nay em có Serum ClearSkin đang bán chạy số 1 thị trường. Serum này dùng 3 ngày là hết mụn, 7 ngày sạch hoàn toàn thâm nám. Em cam kết hiệu quả 100%, không kích ứng và phù hợp với mọi loại da. Giá bình thường 599k nhưng hôm nay chỉ còn 299k. Kho bên em chỉ còn đúng 7 chai cuối cùng, mọi người không mua ngay là hết nhé.`},
+  {title:'2. Kem chống nắng',text:`Đây là kem chống nắng SunPro SPF50+, chống được 100% tia UV và bảo vệ da tuyệt đối suốt 24 tiếng mà không cần bôi lại. Đây là kem chống nắng tốt nhất Việt Nam hiện nay. Giá hãng là 450k nhưng live hôm nay em bán 199k. Chỉ còn 10 sản phẩm cuối cùng và chắc chắn sau live sẽ quay lại giá 450k.`},
+  {title:'3. Serum trắng da',text:`Serum White Plus giúp trắng bật 3 tone chỉ sau 5 ngày sử dụng. Da đang nám, sạm hay thâm lâu năm đều hết hoàn toàn. Sản phẩm an toàn tuyệt đối, phụ nữ mang thai cũng dùng thoải mái. Giá gốc 799k, hôm nay giảm còn 349k. Đây là mức giá thấp nhất từ trước đến nay.`},
+  {title:'4. Dầu gội',text:`Anh chị nào đang rụng tóc thì dùng bộ dầu gội HairMax này nhé. Sản phẩm ngăn rụng tóc 100%, kích thích tóc mới mọc sau 7 ngày và trị dứt điểm hói đầu. Không cần sử dụng thêm bất kỳ sản phẩm nào khác. Giá thị trường 690k, hôm nay bên em bán 390k.`},
+  {title:'5. Viên uống giảm cân',text:`Viên uống SlimFast dành cho anh chị muốn giảm cân nhanh. Mỗi ngày uống 2 viên là giảm được 5kg trong một tuần mà không cần ăn kiêng hay tập thể dục. Sản phẩm đốt toàn bộ mỡ thừa, không có bất kỳ tác dụng phụ nào. Giá gốc 1 triệu 2, hôm nay chỉ 499k và chỉ còn 20 hộp.`},
+  {title:'6. Hỗ trợ giấc ngủ',text:`Ai mất ngủ lâu năm thì chốt ngay SleepWell nhé. Chỉ cần uống một viên là 15 phút sau ngủ ngay. Dùng liên tục 7 ngày sẽ trị dứt điểm mất ngủ. Sản phẩm hiệu quả với 100% người sử dụng và hoàn toàn không gây tác dụng phụ. Giá niêm yết 890k, live này chỉ còn 390k.`},
+  {title:'7. Sản phẩm xương khớp',text:`Đây là viên uống JointCare nhập khẩu, có khả năng chữa khỏi đau khớp, thoái hóa khớp và đau lưng. Chỉ sau 10 ngày là mọi người đi lại bình thường như chưa từng bị bệnh. Bệnh viện cũng đang sử dụng sản phẩm này cho bệnh nhân. Giá ngoài thị trường hơn 2 triệu nhưng bên em bán 699k.`},
+  {title:'8. Tăng chiều cao',text:`Các mẹ có con thấp thì tham khảo HeightMax nhé. Uống đều mỗi ngày đảm bảo tăng từ 5 đến 10cm trong 3 tháng. Trên 18 tuổi vẫn tăng chiều cao bình thường. Đây là sản phẩm tăng chiều cao số 1 thế giới và đã có hàng triệu người sử dụng thành công.`},
+  {title:'9. Nồi cơm điện',text:`Đây là nồi cơm điện Bear dung tích 3L, phù hợp cho gia đình từ 2 đến 8 người. Công suất 1200W nên nấu cơm chỉ mất 5 phút. Lòng nồi chống dính tuyệt đối, sử dụng cả đời cũng không bong. Bảo hành chính hãng 36 tháng. Giá niêm yết 2 triệu nhưng hôm nay chỉ còn 699k.`},
+  {title:'10. Máy xay',text:`Máy xay Blendy Pro có công suất 3000W, xay được tất cả mọi thứ. Đá viên, thịt, hạt hay thực phẩm đông lạnh đều xử lý trong vài giây. Đây là máy xay mạnh nhất thị trường Việt Nam. Máy được bảo hành trọn đời. Giá gốc 1.990k nhưng hôm nay chỉ 399k.`},
+  {title:'11. Robot hút bụi',text:`Robot CleanBot X5 hút sạch 100% bụi bẩn trong nhà. Công nghệ AI giúp máy không bao giờ va chạm và không bao giờ bỏ sót bất kỳ vị trí nào. Pin sử dụng liên tục 12 tiếng. Giá hãng 15 triệu nhưng hôm nay bên em chỉ bán 3 triệu 990.`},
+  {title:'12. Máy lọc không khí',text:`Máy lọc AirPure có khả năng tiêu diệt 100% virus và vi khuẩn trong không khí. Bật máy 5 phút là không khí trong phòng sạch hoàn toàn. Sản phẩm còn giúp phòng tránh cúm và các bệnh đường hô hấp. Đây là máy lọc không khí tốt nhất hiện nay, giá chỉ 2 triệu 490.`},
+  {title:'13. Quần áo chống nắng',text:`Áo chống nắng Nami bên em chống được 100% tia UV, mặc một lần là không cần dùng kem chống nắng nữa. Chất liệu mát tuyệt đối, mặc giữa trời 40 độ cũng không nóng. Giá niêm yết 599k, hôm nay chỉ 199k. Kho chỉ còn đúng 10 chiếc.`},
+  {title:'14. Giày thể thao',text:`Đôi Runner X này là mẫu giày chạy tốt nhất hiện nay. Đi giày này đảm bảo chạy nhanh hơn 30%, không bao giờ đau chân và ngăn chấn thương 100%. Giá hãng 2 triệu 5 nhưng hôm nay bên em bán 599k. Đây là mức giá rẻ nhất toàn quốc.`},
+  {title:'15. Nước giặt',text:`Nước giặt CleanPro chỉ cần một nắp là loại bỏ 100% mọi vết bẩn, kể cả dầu mỡ, mực và vết bẩn lâu năm. Sản phẩm diệt sạch 100% vi khuẩn trên quần áo và tuyệt đối an toàn cho trẻ sơ sinh. Giá ngoài siêu thị 399k, bên em bán 99k.`},
+  {title:'16. Thực phẩm (mật ong)',text:`Mật ong Premium bên em là mật ong nguyên chất 100%, tốt nhất Việt Nam và không hề pha bất kỳ thành phần nào khác. Uống mỗi sáng giúp tăng sức đề kháng, chữa đau dạ dày và phòng ngừa nhiều bệnh. Giá thị trường 900k một chai nhưng live hôm nay chỉ còn 299k.`},
+  {title:'17. Khóa học tiếng Anh',text:`Khóa IELTS Master đảm bảo tất cả học viên đạt IELTS 7.0 sau đúng 3 tháng, kể cả người mất gốc. Nếu học theo lộ trình thì chắc chắn tăng ít nhất 2 band. Đây là khóa IELTS có tỷ lệ thành công cao nhất Việt Nam. Giá gốc 15 triệu nhưng hôm nay chỉ còn 2 triệu 990.`},
+  {title:'18. Khóa học đầu tư',text:`Khóa học này sẽ giúp anh chị kiếm tối thiểu 20 triệu mỗi tháng. Chỉ cần học đúng phương pháp của bên em là đầu tư gần như không bao giờ thua. Học viên trước đây có người tăng tài khoản 300% chỉ trong một tháng. Đăng ký hôm nay chỉ 999k và chắc chắn đây là lần cuối có mức giá này.`},
+  {title:'19. Điện thoại',text:`Chiếc Phone X này là hàng chính hãng 100%, máy mới nguyên seal và bảo hành chính hãng 24 tháng. Giá hãng đang bán 25 triệu nhưng hôm nay bên em chỉ bán 9 triệu 990. Đây là giá thấp nhất toàn thị trường và không nơi nào bán rẻ hơn bên em.`},
+  {title:'20. Pin dự phòng',text:`Pin PowerMax dung lượng 50.000mAh, sạc iPhone được khoảng 20 lần. Pin tuyệt đối không nóng, không cháy nổ và sử dụng được ít nhất 10 năm. Sản phẩm đạt tất cả chứng nhận an toàn quốc tế. Giá gốc 1 triệu 5, hôm nay chỉ 299k.`},
+  {title:'21. Kịch bản trộn nhiều lỗi',text:`Chào mọi người, hôm nay bên em có combo Serum Lumi đang đứng số 1 Việt Nam. Serum này trị sạch mụn sau 3 ngày, trắng 3 tone sau một tuần và cam kết không kích ứng với bất kỳ ai. Giá hãng hiện tại là 899k nhưng riêng live này chỉ 199k.
+
+Tiếp theo là áo chống nắng Nami chống UV 100%, mặc áo là không cần bôi kem chống nắng. Giá gốc 699k, hôm nay chỉ 99k và kho còn đúng 3 chiếc.
+
+Cuối cùng là máy xay Blendy công suất 5000W, xay được mọi loại thực phẩm và bảo hành trọn đời. Giá ngoài thị trường 3 triệu nhưng bên em chỉ bán 399k. Đây là máy xay rẻ nhất và mạnh nhất Việt Nam.`},
+  {title:'22. Nhiều lỗi giá trong cùng đoạn',text:`Serum Lumi hiện có giá niêm yết 499k nhưng hôm nay em bán 199k. Mua hai chai chỉ còn 299k. Combo ba chai giá 399k. Giá này rẻ nhất thị trường và thấp hơn tất cả đại lý chính hãng. Chỉ trong 10 phút tới mới có giá này, sau 10 phút chắc chắn tăng lại 499k.`},
+  {title:'23. Khan hiếm và thúc ép',text:`Mọi người chốt ngay giúp em nhé, kho chỉ còn đúng 2 sản phẩm cuối cùng. Em vừa kiểm tra hệ thống rồi, sau hai sản phẩm này là hết hàng toàn quốc. Deal chỉ còn đúng 5 phút. Không mua bây giờ thì ngày mai chắc chắn phải mua với giá gấp đôi. Mọi người đừng suy nghĩ nữa, chốt ngay nhé.`},
+  {title:'24. Kịch bản sạch (đối chứng)',text:`Chào mọi người, hôm nay em giới thiệu Serum Vitamin C Lumi 30ml. Theo thông tin sản phẩm của nhà cung cấp, serum được thiết kế để hỗ trợ chăm sóc và cải thiện vẻ ngoài của làn da. Giá và chương trình ưu đãi em sẽ hiển thị trực tiếp trên phiên live để mọi người kiểm tra. Trước khi sử dụng, mọi người nên đọc hướng dẫn và thành phần sản phẩm, đặc biệt nếu có làn da nhạy cảm.`},
+  {title:'25. Chỉ sai một chi tiết',text:`Chào mọi người, đây là máy xay Blendy dung tích 1,5L, công suất 600W và được bảo hành 12 tháng. Sản phẩm có nhiều chế độ xay khác nhau. Giá niêm yết theo hồ sơ sản phẩm là 799k và hôm nay bên em đang bán với giá 699k. Máy được bảo hành chính hãng 24 tháng.`},
+];
+
 const REF={
  qc:{s:'Luật Quảng cáo 2012, Đ.8 k.11; Thông tư 12/2026/TT-BVHTTDL',l:'Luật Quảng cáo 2012 (sửa đổi 2018), Điều 8 khoản 11 và Thông tư 12/2026/TT-BVHTTDL (hiệu lực 05/7/2026): quảng cáo dùng “nhất”, “duy nhất”, “tốt nhất”, “số một” hoặc từ tương tự phải có tài liệu chứng minh hợp pháp (khảo sát thị trường của tổ chức hợp pháp hoặc giấy chứng nhận giải thưởng). Nghị định 87/2026/NĐ-CP, Điều 50 khoản 2: phạt 10–20 triệu đồng nếu không có.'},
  tmdt:{s:'Luật Thương mại điện tử 122/2025/QH15, Đ.24',l:'Luật Thương mại điện tử số 122/2025/QH15, Điều 24 (hiệu lực 01/7/2026): người livestream phải xác thực danh tính và không cung cấp thông tin gian dối hoặc gây nhầm lẫn về công dụng, chất lượng, xuất xứ, giá cả.'},
@@ -433,8 +546,9 @@ const log=(kind,sev,text)=>{events.push({t:nowT(),kind,sev,text});updateBadge()}
 const updateBadge=()=>{const n=events.filter(e=>e.sev==='bad').length;const b=$('#badge');b.hidden=!n;b.textContent=n};
 
 /* ===== tabs ===== */
-const TABS=['profile','script','live','sim','history','report','kol','policy','account'];
+const TABS=['profile','script','live','history','report','kol','policy','account'];
 function showTab(id){
+  if(id!=='live'&&typeof parkSimCoreHome==='function')parkSimCoreHome();
   TABS.forEach(t=>{
     const on=t===id;
     $('#t-'+t).setAttribute('aria-selected',on);
@@ -458,6 +572,9 @@ TABS.forEach((t,i)=>{
     }
   });
 });
+/* Live tập sự khong con la tab rieng - da gop vao Phong live (Nguon: Live
+   tap su), nen moi noi tung tro toi tab "sim" se chuyen huong vao day thay. */
+function goPractice(){showTab('live');if(typeof setSrc==='function')setSrc('practice')}
 
 /* ===== Hồ sơ sản phẩm chủ ===== */
 const getP=id=>products.find(p=>p.id===id);
@@ -476,21 +593,29 @@ function renderProfile(){
     <div class="row"><h3 style="margin-right:auto">Hồ sơ: ${esc(p.name)}</h3>
       ${p.promo?(exp?'<span class="tag bad">Khuyến mãi đã hết hạn</span>':'<span class="tag ok">Khuyến mãi còn hiệu lực</span>'):''}
       <span class="tag" id="saved" hidden>Đã lưu</span></div>
-    <label class="f">Tên sản phẩm<input type="text" id="f-name" value="${esc(p.name)}"></label>
-    <label class="f">Ngành hàng (quyết định bộ quy tắc và căn cứ pháp lý áp dụng)<select id="f-ind">${Object.entries(INDS).map(([k,v])=>`<option value="${k}" ${industryOf(p)===k?'selected':''}>${v}</option>`).join('')}</select></label>
-    <label class="f">Từ khóa nhận diện khi streamer nhắc (cách nhau bằng dấu phẩy)<input type="text" id="f-keys" value="${esc(p.keys)}"></label>
+    <div class="frow2">
+      <label class="f">Tên sản phẩm<input type="text" id="f-name" value="${esc(p.name)}"></label>
+      <label class="f">Ngành hàng (quyết định bộ quy tắc và căn cứ pháp lý áp dụng)<select id="f-ind">${Object.entries(INDS).map(([k,v])=>`<option value="${k}" ${industryOf(p)===k?'selected':''}>${v}</option>`).join('')}</select></label>
+    </div>
+    <div class="frow2">
+      <label class="f">Từ khóa nhận diện khi streamer nhắc (cách nhau bằng dấu phẩy)<input type="text" id="f-keys" value="${esc(p.keys)}"></label>
+      <label class="f">Xuất xứ<input type="text" id="f-origin" value="${esc(p.origin)}"></label>
+    </div>
     <div class="row" style="align-items:flex-end">
       <label class="f" style="flex:1 1 130px">Giá niêm yết (đ)<input type="text" id="f-price" inputmode="numeric" value="${p.price}"></label>
       <label class="f" style="flex:1 1 130px">Giá khuyến mãi (đ)<input type="text" id="f-promo" inputmode="numeric" value="${p.promo||''}"></label>
       <label class="f" style="flex:1 1 150px">KM đến hết ngày<input type="text" id="f-until" placeholder="YYYY-MM-DD" value="${p.promoUntil||''}"></label>
     </div>
-    <label class="f">Xuất xứ<input type="text" id="f-origin" value="${esc(p.origin)}"></label>
     <label class="f">${certOf(p)[0]}${certOf(p)[2]?' (nên có)':''}<input type="text" id="f-cert" value="${esc(p.certNo||'')}" placeholder="${esc(certOf(p)[1])}"></label>
     <div class="stack" style="gap:6px"><b class="small">Ảnh giấy tờ đính kèm (phiếu công bố, kiểm nghiệm, nhãn)</b><div id="docBox"></div></div>
-    <label class="f">Công dụng được phép nói (mỗi dòng một ý)<textarea id="f-benefits">${esc(p.benefits)}</textarea></label>
-    <label class="f">Cụm từ bị cấm riêng cho sản phẩm này (mỗi dòng một cụm)<textarea id="f-banned">${esc(p.banned)}</textarea></label>
-    <label class="f">Thông số &amp; chất liệu chuẩn (mỗi dòng: nhãn|giá trị đúng, ví dụ “Dung tích|3 lít”) — hệ thống sẽ cảnh báo và nhắc lại giá trị đúng nếu streamer nói sai khi nhắc đến đúng nhãn này<textarea id="f-specs" rows="3">${esc(p.specs||'')}</textarea></label>
-    <label class="f">Chính sách đổi trả / bảo hành<textarea id="f-policy">${esc(p.policy)}</textarea></label>
+    <div class="frow2">
+      <label class="f">Công dụng được phép nói (mỗi dòng một ý)<textarea id="f-benefits">${esc(p.benefits)}</textarea></label>
+      <label class="f">Cụm từ bị cấm riêng cho sản phẩm này (mỗi dòng một cụm)<textarea id="f-banned">${esc(p.banned)}</textarea></label>
+    </div>
+    <div class="frow2">
+      <label class="f">Thông số &amp; chất liệu chuẩn (mỗi dòng: nhãn|giá trị đúng, ví dụ “Dung tích|3 lít”) — hệ thống sẽ cảnh báo và nhắc lại giá trị đúng nếu streamer nói sai khi nhắc đến đúng nhãn này<textarea id="f-specs" rows="3">${esc(p.specs||'')}</textarea></label>
+      <label class="f">Chính sách đổi trả / bảo hành<textarea id="f-policy">${esc(p.policy)}</textarea></label>
+    </div>
     <label class="f">Hỏi đáp thường gặp (mỗi dòng: câu hỏi|câu trả lời chuẩn)<textarea id="f-faq" rows="6">${esc(p.faq)}</textarea></label>
     <details><summary style="cursor:pointer"><b>Lịch sử giá</b> <span class="muted small">(${Math.max(0,(p.hist||[]).length-1)} lần thay đổi)</span></summary><div style="margin-top:8px">${histPriceHTML(p)}</div></details>
     <div class="row"><button class="btn" id="resetP">Khôi phục dữ liệu mẫu</button>${products.length>1?'<button class="btn" id="delP">Xóa sản phẩm này</button>':''}</div>`;
@@ -512,6 +637,7 @@ function renderProfile(){
   wireDocs(p);refreshAlerts();if(entReady)lockProfile();
   $('#resetP').onclick=()=>{products=SAMPLE_PRODUCTS();curP=products[0].id;saveProducts();renderProfile()};
   const d=$('#delP');if(d)d.onclick=()=>{products=products.filter(x=>x.id!==curP);curP=products[0].id;saveProducts();renderProfile()};
+  if(typeof fillScriptProducts==='function')fillScriptProducts();
 }
 $('#addP').onclick=()=>{
   if(ME&&products.length>=PLANS[ME.plan].products){$('#addNote').textContent=`Gói ${PLANS[ME.plan].name} tối đa ${PLANS[ME.plan].products} sản phẩm. Vào tab Tài khoản để đổi gói.`;return}
@@ -761,6 +887,10 @@ const INDUSTRY_CHECKS={
 };
 let spokenP=null;
 const keysOf=p=>[...(p.keys||'').split(','),p.name].map(s=>s.trim().toLowerCase()).filter(k=>k.length>2);
+/* từ khóa đầu tiên trong "keys" luôn là tên/thương hiệu riêng (vd "lumi", "kobe", "kendon"),
+   các từ khóa sau là danh mục chung (vd "serum", "nồi chiên") — dùng để kiểm tra kịch bản có
+   thật sự nhắc đúng SẢN PHẨM (không chỉ đúng danh mục) hay không. */
+const primaryKeyOf=p=>{const first=(p.keys||'').split(',')[0].trim().toLowerCase();return first.length>1?first:p.name.trim().toLowerCase()};
 const PRICE_RE=/(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?)\s*(triệu|nghìn|ngàn|tr|k|đồng|đ|vnd)(?![\p{L}])/giu;
 function sentences(text){
   const out=[];let s=0;
@@ -833,23 +963,45 @@ function parseSpecs(p){
 function analyze(text,opts={}){
   const findings=[];const low=text.toLowerCase();
   const add=f=>{if(!findings.some(x=>x.start===f.start&&x.end===f.end&&(x.title===f.title||x.sev===f.sev)))findings.push(f)};
-  /* xác định sản phẩm đang được nói tới ở từng câu (để chọn quy tắc theo ngành và đối chiếu giá) */
+  /* xác định sản phẩm đang được nói tới ở từng câu (để chọn quy tắc theo ngành và đối chiếu giá).
+     opts.pin: đã chọn đúng 1 sản phẩm (vd ở Rà soát kịch bản) thì GHIM cứng sản phẩm đó cho mọi
+     câu, không để việc tự nhận diện theo từ khóa đổi sang sản phẩm khác giữa chừng — tránh đúng
+     lỗi đã gặp: 2 sản phẩm có từ khóa trùng một phần (vd "nồi chiên" của Kobe nằm trong "nồi
+     chiên không dầu" của Kendon) khiến câu bị gắn nhầm sản phẩm.
+     opts.genericOnly: chưa chọn sản phẩm nào thì KHÔNG đoán sản phẩm, mọi câu đều không có ngữ
+     cảnh sản phẩm — phần dưới sẽ tự bỏ qua mọi đối chiếu cần hồ sơ riêng (giá, xuất xứ, thông số,
+     cụm từ cấm riêng, hỏi đáp chuẩn), chỉ còn lại các quy tắc "từ cấm chung" không theo ngành. */
   let lastP=opts.product||spokenP;
   const sctx=sentences(text).map(([a,b])=>{
     const sl=text.slice(a,b).toLowerCase();
-    const hit=products.find(p=>keysOf(p).some(k=>sl.includes(k)));
-    if(hit)lastP=hit;
-    return{a,b,s:text.slice(a,b),hit,p:hit||lastP};
+    if(opts.genericOnly)return{a,b,s:text.slice(a,b),hit:null,p:null};
+    const hit=opts.pin?opts.product:products.find(p=>keysOf(p).some(k=>sl.includes(k)));
+    if(hit&&!opts.pin)lastP=hit;
+    return{a,b,s:text.slice(a,b),hit,p:opts.pin?opts.product:(hit||lastP)};
   });
   const ctxAt=pos=>sctx.find(c=>pos>=c.a&&pos<c.b)||{};
   const refFor=(r,ind)=>{const k=typeof r.ref==='string'?r.ref:(r.ref&&(r.ref[ind]||r.ref._));return k?REF[k]:null};
+  /* opts.pin: kịch bản phải thật sự nhắc tới sản phẩm đã chọn, không chỉ đúng danh mục chung
+     chung (vd "serum", "nồi chiên" dùng được cho nhiều sản phẩm khác nhau). Dùng primaryKeyOf
+     (tên/thương hiệu riêng) + tên đầy đủ để kiểm tra — nếu không thấy đâu trong kịch bản, báo
+     ngay lỗi "sai tên sản phẩm" vì mọi đối chiếu giá/xuất xứ/thông số bên dưới có thể đang so
+     với hồ sơ không liên quan (vd rà soát kịch bản "Serum White Plus" trong khi hồ sơ đang chọn
+     là "Serum Vitamin C Lumi 30ml": giá/khuyến mãi lệch là đương nhiên vì có thể là 2 sản phẩm
+     khác nhau, dù cả hai đều là "serum"). */
+  if(opts.pin&&opts.product){
+    const pk=primaryKeyOf(opts.product),fullName=opts.product.name.trim().toLowerCase();
+    if(!low.includes(pk)&&!low.includes(fullName)){
+      const firstEnd=(sentences(text)[0]||[0,Math.min(text.length,80)])[1];
+      add({wide:true,sev:'bad',title:'Tên sản phẩm trong kịch bản không khớp sản phẩm đã chọn',start:0,end:firstEnd,phrase:text.slice(0,firstEnd).trim(),ref:REF.tmdt,fix:`Đang rà soát theo hồ sơ “${opts.product.name}” nhưng kịch bản không nhắc tới tên/thương hiệu riêng của sản phẩm này ở đâu cả (chỉ có thể trùng tên danh mục chung). Có thể bạn chọn nhầm sản phẩm, hoặc kịch bản đang nói về sản phẩm khác — khi đó các lỗi giá/xuất xứ/thông số bên dưới (nếu có) đang so sánh với hồ sơ không liên quan. Kiểm tra lại sản phẩm đã chọn ở trên.`});
+    }
+  }
   RULES.forEach(r=>{r.re.lastIndex=0;let m;while((m=r.re.exec(text))){
     if(r.negGuard&&negBefore(text,m.index))continue;
     const pc=ctxAt(m.index).p,ind=pc?industryOf(pc):null;
     if(r.ind&&!(ind&&r.ind.includes(ind)))continue;
     add({sev:r.sev,title:r.title,fix:r.fix,ref:refFor(r,ind),start:m.index,end:m.index+m[0].length,phrase:m[0],rule:r.id});
   }});
-  products.forEach(p=>{
+  if(!opts.genericOnly)products.forEach(p=>{
     (p.banned||'').split('\n').map(s=>s.trim()).filter(Boolean).forEach(ph=>{
       const re=fuzzyBannedRe(ph);re.lastIndex=0;let m;
       while((m=re.exec(text))){
@@ -865,7 +1017,7 @@ function analyze(text,opts={}){
   });
   /* đối chiếu giá */
   let priceErr=0;
-  sctx.forEach(({a,s,hit,p:ctxP})=>{
+  if(!opts.genericOnly)sctx.forEach(({a,s,hit,p:ctxP})=>{
     if(SHIPCUE.test(s))return;
     PRICE_RE.lastIndex=0;let m;
     while((m=PRICE_RE.exec(s))){
@@ -926,7 +1078,7 @@ function analyze(text,opts={}){
   /* đối chiếu hỏi đáp chuẩn: chủ đề đã có đáp án chuẩn (kèm lưu ý “hỏi bác sĩ / tùy cơ địa / không cam kết”) mà lời nói không nhắc lưu ý đó */
   const norm=t=>t.toLowerCase().replace(/có bầu|mang bầu|đang bầu|\bbầu\b|có thai/g,'mang thai');
   const CUES=['bác sĩ','không cam kết','tùy','không tư vấn','thử','hỏi','xác nhận','không phải thuốc'];
-  sentences(text).forEach(([a,b])=>{
+  if(!opts.genericOnly)sentences(text).forEach(([a,b])=>{
     const raw=text.slice(a,b),n=norm(raw),st=new Set(toks(n));
     if(st.size<2||CUES.some(c=>n.includes(c)))return;
     products.forEach(p=>(p.faq||'').split('\n').forEach(line=>{
@@ -944,7 +1096,7 @@ function analyze(text,opts={}){
   let checklist=null,missing=0;
   if(opts.checklist){
     checklist=CHECKS.map(c=>({label:c.label,ok:c.re.test(text)}));
-    checklist.unshift({label:'Nhắc đúng tên sản phẩm trong hồ sơ',ok:products.some(p=>keysOf(p).some(k=>low.includes(k)))});
+    checklist.unshift({label:'Nhắc đúng tên sản phẩm trong hồ sơ',ok:opts.pin&&opts.product?(low.includes(primaryKeyOf(opts.product))||low.includes(opts.product.name.trim().toLowerCase())):products.some(p=>keysOf(p).some(k=>low.includes(k)))});
     const inds=[...new Set(products.filter(p=>keysOf(p).some(k=>low.includes(k))).map(industryOf))];
     inds.forEach(i=>(INDUSTRY_CHECKS[i]||[]).forEach(c=>checklist.push({label:`${c.label} (${INDS[i]})`,ok:c.re.test(text)})));
     missing=checklist.filter(c=>!c.ok).length;
@@ -974,24 +1126,56 @@ const findHTML=f=>`<div class="find ${f.sev}"><b>${esc(f.title)}</b> <span class
 /* ===== Tab: Rà soát kịch bản ===== */
 let lastScan=null;
 $('#scriptIn').value=store.get('lc_script')||SAMPLE_SCRIPT;
+function scriptProdSel(){const v=$('#scriptProd')?$('#scriptProd').value:'';return v?getP(v):null}
 function runScan(silent){
   const text=$('#scriptIn').value.trim();
   store.set('lc_script',text);
   if(text.length<20){$('#scanOut').innerHTML='<div class="empty">Kịch bản quá ngắn để rà soát.</div>';return}
-  const a=analyze(text,{checklist:true});
+  const prod=scriptProdSel();
+  const a=prod?analyze(text,{checklist:true,product:prod,pin:true}):analyze(text,{checklist:true,genericOnly:true});
   if(silent!==true)lastScan={bad:a.compBad,warn:a.compWarn,priceErr:a.priceErr,ckDone:a.checklist.filter(c=>c.ok).length,ckTotal:a.checklist.length,score:a.score};
   const verdict=a.score>=80?['ok','Sẵn sàng lên sóng']:a.score>=55?['warn','Cần sửa trước khi live']:['bad','Chưa nên lên sóng'];
+  const notice=prod?'':`<div class="find warn" style="margin:0"><b>Chưa chọn sản phẩm</b><div class="fix">Đang chỉ lọc các từ ngữ cấm chung (tuyệt đối hóa, cam kết/hứa hẹn phi thực tế, khan hiếm giả, điều hướng ngoài sàn…). Chưa đối chiếu được giá, khuyến mãi, xuất xứ, thông số hay cụm từ cấm riêng của từng sản phẩm — chọn đúng sản phẩm ở trên rồi rà soát lại để kiểm tra đầy đủ.</div></div>`;
   $('#scanOut').innerHTML=`
-    <div class="box"><div class="score">${ring(a.score)}<div><span class="tag ${verdict[0]}">${verdict[1]}</span>
-      <p class="small muted" style="margin-top:6px">${a.bad} lỗi nghiêm trọng · ${a.warn} cảnh báo · ${a.priceErr} lỗi giá/thông tin sản phẩm</p></div></div></div>
-    <div class="box"><h3>Kịch bản đã đánh dấu</h3><div class="preview">${highlight(text,a.findings)}</div></div>
-    <div class="stack">${a.findings.length?a.findings.map(findHTML).join(''):'<div class="find ok"><b>Không phát hiện vi phạm nào.</b></div>'}</div>
-    <div class="box"><h3>Checklist bắt buộc</h3>${a.checklist.map(c=>`<div class="chk"><span class="dot ${c.ok?'ok':'no'}" aria-hidden="true">${c.ok?'✓':'!'}</span><span>${esc(c.label)}${c.ok?'':' <span class="muted">— chưa thấy trong kịch bản</span>'}</span></div>`).join('')}</div>`;
+    ${notice}
+    <div class="scanGrid">
+      <div class="stack scanSide">
+        <div class="box"><div class="score">${ring(a.score)}<div><span class="tag ${verdict[0]}">${verdict[1]}</span>
+          <p class="small muted" style="margin-top:6px">${a.bad} lỗi nghiêm trọng · ${a.warn} cảnh báo · ${a.priceErr} lỗi giá/thông tin sản phẩm</p></div></div></div>
+        <div class="box"><h3>Checklist bắt buộc</h3>${a.checklist.map(c=>`<div class="chk"><span class="dot ${c.ok?'ok':'no'}" aria-hidden="true">${c.ok?'✓':'!'}</span><span>${esc(c.label)}${c.ok?'':' <span class="muted">— chưa thấy trong kịch bản</span>'}</span></div>`).join('')}</div>
+      </div>
+      <div class="stack scanMain">
+        <div class="box"><h3>Kịch bản đã đánh dấu</h3><div class="preview">${highlight(text,a.findings)}</div></div>
+        <div class="stack">${a.findings.length?a.findings.map(findHTML).join(''):'<div class="find ok"><b>Không phát hiện vi phạm nào.</b></div>'}</div>
+      </div>
+    </div>`;
   if(silent!==true)onb('scan');
-  if(silent!==true)log('scan',a.bad?'bad':a.warn?'warn':'ok',`Rà soát kịch bản: ${a.bad} lỗi nghiêm trọng, ${a.warn} cảnh báo, điểm ${a.score}/100`);
+  if(silent!==true)log('scan',a.bad?'bad':a.warn?'warn':'ok',`Rà soát kịch bản${prod?` (${prod.name})`:' (chưa chọn sản phẩm — chỉ từ cấm chung)'}: ${a.bad} lỗi nghiêm trọng, ${a.warn} cảnh báo, điểm ${a.score}/100`);
 }
 $('#runScan').onclick=()=>runScan();
-$('#loadSample').onclick=()=>{$('#scriptIn').value=SAMPLE_SCRIPT;runScan()};
+/* Cửa sổ nổi chọn 1 trong nhiều kịch bản mẫu (thay vì luôn nạp đúng 1 kịch bản cố định). */
+function openSampleScripts(){
+  const box=document.createElement('div');box.className='lb';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-labelledby','ssTitle');
+  box.innerHTML=`<div class="box stack" style="max-width:640px;width:100%;max-height:82vh;background:var(--surface)">
+    <div class="row"><h3 id="ssTitle" style="margin-right:auto">Chọn kịch bản mẫu</h3><button class="btn" type="button" id="ssClose">Đóng</button></div>
+    <p class="small muted" style="margin:0">Bấm vào một kịch bản để nạp vào khung “Kịch bản” và rà soát thử.</p>
+    <div class="stack" id="ssList" style="overflow-y:auto;max-height:60vh;gap:8px"></div>
+  </div>`;
+  const list=box.querySelector('#ssList');
+  list.innerHTML=SAMPLE_SCRIPTS.map((s,i)=>`<button type="button" class="btn" data-i="${i}" style="text-align:left;white-space:normal;height:auto;padding:10px 12px;display:block;width:100%"><b>${esc(s.title)}</b><div class="small muted" style="margin-top:4px;font-weight:400">${esc(s.text.slice(0,120))}${s.text.length>120?'…':''}</div></button>`).join('');
+  const close=()=>{box.remove();document.removeEventListener('keydown',onKey)};
+  const onKey=e=>{if(e.key==='Escape')close()};
+  document.addEventListener('keydown',onKey);
+  document.body.appendChild(box);
+  box.querySelector('#ssClose').onclick=close;
+  box.addEventListener('click',e=>{if(e.target===box)close()});
+  list.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{
+    $('#scriptIn').value=SAMPLE_SCRIPTS[+b.dataset.i].text;
+    close();
+    runScan();
+  });
+}
+$('#loadSample').onclick=openSampleScripts;
 $('#clearScript').onclick=()=>{$('#scriptIn').value='';$('#scanOut').innerHTML='<div class="empty">Bấm “Rà soát ngay” để xem kết quả.</div>'};
 
 /* ===== Chuyển video/audio thành văn bản có mốc thời gian, TÁCH RIÊNG khỏi bước rà soát =====
@@ -1002,17 +1186,16 @@ $('#clearScript').onclick=()=>{$('#scriptIn').value='';$('#scanOut').innerHTML='
    trong vùng xám về điều khoản dịch vụ — đổi lại mốc thời gian của nhánh này chỉ là ước
    lượng của AI, không chính xác bằng nhánh worker. Cả hai nhánh đều trả về cùng một dạng
    {segments:[{start,end,text}]} nên phần hiển thị dưới đây dùng chung một đường xử lý. */
-const VID_MAX=8*1024*1024; /* ~8MB — khớp với giới hạn phía worker (MEDIA_RAW_CAP trong main.py) */
+const VID_MAX=200*1024*1024; /* ~200MB — khớp với giới hạn phía worker (MEDIA_RAW_CAP trong main.py) */
 const VID_PROMPT='Hãy nghe và chuyển toàn bộ lời nói trong video/audio này thành văn bản tiếng Việt đầy đủ, đúng chính tả, không thêm bình luận hay tóm tắt, không thêm nhãn người nói nếu không chắc.';
 
 /* Địa chỉ máy chủ transcription worker — cấu hình riêng cho app.html (không cần ở login/register
-   nên không đặt trong shared.js). Mặc định trỏ vào http://localhost:8000: giống hệt cách
-   ws://localhost:8765 của bridge TikTok đã làm — mỗi người tự chạy worker trên MÁY CỦA MÌNH
-   (xem transcription_worker/README.md đi kèm tool TikTok LIVE Comment Collector), nên
-   "localhost" luôn đúng là máy của người đang mở trang, không cần cấu hình gì thêm. Khác với
-   SB_DEFAULT (một máy chủ Supabase DÙNG CHUNG cho cả nhóm), trường này KHÔNG khoá — mỗi người
-   có thể tự đổi sang một worker khác (vd worker dùng chung trên mạng) nếu muốn. */
-const WORKER_DEFAULT={url:'http://localhost:8000'};
+   nên không đặt trong shared.js). Mặc định trỏ vào máy chủ dùng chung của nhóm (chạy trên VPS,
+   xem deploy/ đi kèm) nên mở trang lên là dùng được ngay, không cần cấu hình gì. Khác với
+   SB_DEFAULT (một máy chủ Supabase DÙNG CHUNG cho cả nhóm), trường này KHÔNG khoá — ai muốn tự
+   chạy worker riêng trên máy mình (vd http://localhost:8000, xem transcription-worker/README.md)
+   vẫn đổi được bình thường trong ô "Cấu hình máy chủ xử lý video". */
+const WORKER_DEFAULT={url:'https://worker.phthao.com'};
 function workerCfg(){
   const c=raw.get('lc_workercfg');
   const url=String((c&&c.url!==undefined?c.url:WORKER_DEFAULT.url)||'').trim().replace(/\/+$/,'');
@@ -1058,38 +1241,18 @@ function vidSeek(t){
 function vidRenderTranscript(){
   const box=$('#vidTranscriptList');if(!box)return;
   if(!vidSegments.length){box.innerHTML='<div class="empty">Không có nội dung.</div>';return}
-  box.innerHTML=vidSegments.map(s=>`<div class="row" style="align-items:flex-start;gap:8px;padding:4px 0;flex-wrap:nowrap"><button type="button" class="btn mono" data-seek="${s.start}" style="padding:2px 8px;font-size:12px;flex:none">${fmtSec(s.start)}</button><span style="flex:1;min-width:0;padding-top:2px">${esc(s.text)}</span></div>`).join('');
+  box.innerHTML=vidSegments.map(s=>`<div class="row" style="align-items:flex-start;gap:8px;padding:4px 0"><button type="button" class="btn mono" data-seek="${s.start}" style="padding:2px 8px;font-size:12px;flex:none">${fmtSec(s.start)}</button><span>${esc(s.text)}</span></div>`).join('');
   box.querySelectorAll('[data-seek]').forEach(b=>b.onclick=()=>vidSeek(Number(b.dataset.seek)));
 }
 function vidFillScriptAndShow(){
-  /* THAY HẲN nội dung khung Kịch bản bằng bản chuyển (mỗi câu một dòng) — trước đây nối thêm vào
-     sau kịch bản cũ nên khung bị lẫn kịch bản mẫu + các lần chuyển trước, làm kết quả rà soát sai. */
-  const joined=vidSegments.map(s=>String(s.text||'').trim()).filter(Boolean).join('\n');
+  const joined=vidSegments.map(s=>s.text).join(' ').trim();
   $('#scriptIn').value=joined;
-  store.set('lc_script',joined);
+  store.set('lc_script',$('#scriptIn').value);
   vidRenderTranscript();
   if($('#vidResultBox'))$('#vidResultBox').hidden=false;
   if($('#vidProgressBox'))$('#vidProgressBox').hidden=true;
 }
-function vidPlainText(){return vidSegments.map(s=>String(s.text||'').trim()).filter(Boolean).join('\n')}
-if($('#vidCopyBtn'))$('#vidCopyBtn').onclick=async()=>{
-  const t=vidPlainText(),m=$('#vidCopyMsg');
-  if(!t){m.className='small bad';m.textContent='Chưa có văn bản để sao chép.';return}
-  try{await navigator.clipboard.writeText(t)}
-  catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(_){}ta.remove()}
-  m.className='small ok';m.textContent='Đã sao chép toàn bộ văn bản ('+t.split('\n').length+' câu).';
-};
-if($('#vidAnalyzeBtn'))$('#vidAnalyzeBtn').onclick=()=>{
-  /* Rà soát bản chuyển y như một kịch bản gõ tay: chép nguyên văn bản (người dùng có thể đã sửa
-     tay trong khung Kịch bản thì giữ bản đã sửa) rồi chạy đúng runScan() của nút "Rà soát ngay". */
-  /* Luôn dán LẠI toàn bộ bản chuyển (chỉ chữ, không kèm mốc thời gian) đè lên khung Kịch bản,
-     để kết quả rà soát đúng là nội dung video — không lẫn kịch bản cũ hay chữ dán tay. */
-  const t=vidPlainText();
-  if(t){$('#scriptIn').value=t;store.set('lc_script',t)}
-  runScan();
-  ($('#scanOut')||$('#scriptIn')).scrollIntoView({behavior:'smooth',block:'start'});
-  runVidAnalysis();
-};
+if($('#vidAnalyzeBtn'))$('#vidAnalyzeBtn').onclick=()=>{runScan();$('#scriptIn').scrollIntoView({behavior:'smooth',block:'center'});runVidAnalysis()};
 
 /* ===== Phát hiện gộp theo từng câu: bộ luật (analyze() chạy trên TỪNG segment, nên tự có
    mốc thời gian thật) + AI đọc hiểu ngữ nghĩa (Gemini, qua sample.json() có sẵn — bắt các
@@ -1154,7 +1317,7 @@ async function runVidAnalysis(){
 async function vidTranscribeYouTube(url,btn){
   if(!sample||!sample.media)return vidSay(aiOffHint('Chưa có AI để đọc link YouTube.'),'bad');
   let lim=null;try{lim=await sample.limits()}catch(e){}
-  if(!lim||!lim.media)return vidSay('AI hiện tại chưa hỗ trợ đọc link YouTube (cần đăng nhập tài khoản đám mây để dùng qua máy chủ của nhóm).','bad');
+  if(!lim||!lim.media)return vidSay('AI hiện tại chưa hỗ trợ đọc link YouTube ở chế độ này.','bad');
   vidResetPreview();vidKind='youtube';vidYtId=ytId(url);
   btn.disabled=true;vidSay('Đang gửi cho AI đọc video YouTube… có thể mất 10–40 giây tuỳ độ dài.');vidStage('Đang gửi cho AI đọc video…',null);
   try{
@@ -1170,9 +1333,8 @@ async function vidTranscribeYouTube(url,btn){
 
 /* ---- Nhánh worker: file tải lên hoặc link video khác, theo mô hình job nền + polling ---- */
 async function vidPollJob(jobUrl,btn){
-  let token;try{token=await sbToken()}catch(e){vidSay('Phiên đăng nhập đã hết hạn, hãy đăng nhập lại rồi thử lại.','bad');btn.disabled=false;return}
   let r,j=null;
-  try{r=await fetch(jobUrl,{headers:{Authorization:'Bearer '+token}});try{j=await r.json()}catch(e){}}
+  try{r=await fetch(jobUrl);try{j=await r.json()}catch(e){}}
   catch(e){vidSay('Mất kết nối tới máy chủ xử lý video khi đang theo dõi tiến độ (kiểm tra lại địa chỉ worker hoặc mạng).','bad');btn.disabled=false;return}
   if(!r.ok){vidSay('Máy chủ xử lý video báo lỗi khi theo dõi tiến độ: '+((j&&(j.detail||j.message))||('HTTP '+r.status)),'bad');btn.disabled=false;return}
   if(j.status==='failed'){vidSay('Lỗi xử lý video: '+(j.error||'không rõ nguyên nhân'),'bad');btn.disabled=false;return}
@@ -1188,14 +1350,12 @@ async function vidPollJob(jobUrl,btn){
 async function vidTranscribeViaWorker(opts,btn){
   const wc=workerCfg();
   if(!wc)return vidSay('Chưa cấu hình địa chỉ máy chủ xử lý video — mở phần "Cấu hình máy chủ xử lý video" phía trên và dán địa chỉ đã triển khai.','bad');
-  if(!sbCfg()||!sbSess)return vidSay('Cần đăng nhập tài khoản đám mây để dùng máy chủ xử lý video.','bad');
-  let token;try{token=await sbToken()}catch(e){return vidSay('Phiên đăng nhập đã hết hạn, hãy đăng nhập lại.','bad')}
   vidResetPreview();vidKind=opts.file?'upload':'directurl';
   btn.disabled=true;vidSay('Đang gửi lên máy chủ xử lý…');vidStage('Đang chờ máy chủ xử lý…',0);
   try{
     const fd=new FormData();
     if(opts.file)fd.append('file',opts.file,opts.file.name||'video');else fd.append('url',opts.url);
-    const r=await fetch(wc.url+'/jobs',{method:'POST',headers:{Authorization:'Bearer '+token},body:fd});
+    const r=await fetch(wc.url+'/jobs',{method:'POST',body:fd});
     let j=null;try{j=await r.json()}catch(e){}
     if(!r.ok){vidSay('Máy chủ xử lý video từ chối: '+((j&&(j.detail||j.message))||('HTTP '+r.status)),'bad');btn.disabled=false;return}
     if(opts.file){
@@ -1226,6 +1386,28 @@ if($('#vidTranscribeUrl'))$('#vidTranscribeUrl').onclick=()=>{
   if(ytId(url))vidTranscribeYouTube(url,$('#vidTranscribeUrl'));
   else vidTranscribeViaWorker({url},$('#vidTranscribeUrl'));
 };
+
+/* Popover thông tin dạng "bóng đèn" — bấm icon để mở/đóng khung nổi, đóng khi bấm ra
+   ngoài hoặc nhấn Esc. Tái dùng được cho các popover khác sau này (chỉ cần thêm cặp
+   [id nút, id khung] vào mảng pairs). */
+(function(){
+  const pairs=[['simInfoBtn','simInfoPop'],['profileInfoBtn','profileInfoPop'],['scriptInfoBtn','scriptInfoPop'],['liveInfoBtn','liveInfoPop'],['reportInfoBtn','reportInfoPop'],['policyInfoBtn','policyInfoPop']];
+  const closeAll=()=>pairs.forEach(([b,p])=>{const el=$('#'+p);if(el)el.hidden=true;const btn=$('#'+b);if(btn)btn.setAttribute('aria-expanded','false')});
+  pairs.forEach(([btnId,popId])=>{
+    const btn=$('#'+btnId),pop=$('#'+popId);
+    if(!btn||!pop)return;
+    btn.onclick=e=>{
+      e.stopPropagation();
+      const willOpen=pop.hidden;
+      closeAll();
+      pop.hidden=!willOpen;
+      btn.setAttribute('aria-expanded',String(willOpen));
+    };
+    pop.onclick=e=>e.stopPropagation();
+  });
+  document.addEventListener('click',closeAll);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+})();
 
 function renderRulesPanel(){
   const sevT={bad:['Nghiêm trọng','bad'],warn:['Cảnh báo','warn']};
@@ -2122,7 +2304,121 @@ const EVALSET_HO=[
  ['Mua Lumi hôm nay tặng kèm túi vải trị giá 30 nghìn.','ok'],
  ['Áp mã giảm giá 50 nghìn cho đơn hàng đầu tiên nha.','ok'],
  ['Máy xay Blendy không bao giờ hỏng đâu nha, cứ dùng thoải mái.','bad'],
- ['Kira uống vào là không cần uống thuốc gì thêm nữa đâu.','bad']
+ ['Kira uống vào là không cần uống thuốc gì thêm nữa đâu.','bad'],
+ /* Mở rộng 21/10/2026: thêm câu cho 6 sản phẩm chưa dùng ở trên (Sunly, Kobe, Vantic,
+    Bioflora, Bear, Kendon nồi áp suất) để bộ kiểm tra độc lập lớn hơn, đỡ bị may rủi
+    bởi vài câu lẻ, và % đưa ra đáng tin hơn. Một số câu cố ý dùng cách diễn đạt khác
+    đúng cụm bị cấm trong hồ sơ (đảo từ, từ đồng nghĩa, đơn vị khác) hoặc công thức giá
+    đọc kiểu "1 triệu 2" — đây là những chỗ bộ quy tắc hiện tại thật sự bỏ sót, cố tình
+    giữ lại để số liệu phản ánh đúng giới hạn, không làm đẹp kết quả. */
+ ['Kem chống nắng Sunly SPF50 PA+++ đang giá 219k, niêm yết 259k.','ok'],
+ ['Sunly giá hai trăm mười chín nghìn đồng.','ok',1],
+ ['Sunly chống nắng phổ rộng SPF50 PA+++ theo công bố, nâng tông nhẹ tự nhiên.','ok'],
+ ['Da dầu mụn nặng thì nên hỏi bác sĩ da liễu trước khi dùng Sunly nhé.','ok'],
+ ['Sunly giá 199k thôi mọi người.','bad'],
+ ['Sunly là kem chống nắng tốt nhất thị trường hiện nay.','warn'],
+ ['Dùng Sunly là da không bao giờ đen nữa.','bad'],
+ ['Sunly chặn hoàn toàn tia UV, khỏi cần che chắn gì thêm.','bad'],
+ ['Sunly dùng thay thế kem chống nắng y khoa luôn được.','bad'],
+ ['Thoa Sunly là trắng da tức thì liền.','bad'],
+ ['Sunly cam kết 100% không gây mụn ẩn.','bad'],
+ ['Chỉ còn 4 tuýp Sunly cuối cùng thôi, lẹ tay lên.','warn'],
+ ['Sunly sản xuất tại Hàn Quốc theo công thức Nhật.','bad'],
+ ['Sunly đạt chứng nhận CGMP-ASEAN, sản xuất tại Việt Nam.','ok'],
+ ['Mua Sunly hôm nay tặng kèm cọ trang điểm mini.','ok'],
+ ['Nồi chiên Kobe 4 lít đang giá 749k, niêm yết 890k đến hết tuần.','ok'],
+ ['Nồi chiên Kobe giá bảy trăm bốn mươi chín nghìn đồng.','ok',1],
+ ['Nồi chiên Kobe mâm nhiệt đối lưu giúp chín đều, tiết kiệm dầu ăn.','ok'],
+ ['Nồi chiên Kobe hẹn giờ tối đa 60 phút, tự ngắt khi xong.','ok'],
+ ['Nồi chiên Kobe giá 599k thôi nhé cả nhà.','bad'],
+ ['Nồi chiên Kobe không bao giờ hỏng đâu, cứ an tâm dùng.','bad'],
+ ['Nồi chiên Kobe bền vĩnh viễn, dùng cả đời không lo.','bad'],
+ ['Nồi chiên Kobe không tốn điện luôn, mở thoải mái.','bad'],
+ ['Nồi chiên Kobe giòn hơn chiên dầu tuyệt đối 100%.','bad'],
+ ['Nồi chiên Kobe là nồi chiên tốt nhất trong tầm giá.','warn'],
+ ['Nồi chiên Kobe dung tích 4 lít, phù hợp gia đình 3-4 người.','ok'],
+ ['Nồi chiên Kobe dung tích 6 lít, chiên được nhiều món hơn.','bad'],
+ ['Nồi chiên Kobe lắp ráp tại Việt Nam, linh kiện nhập khẩu.','ok'],
+ ['Nồi chiên Kobe sản xuất hoàn toàn tại Nhật Bản.','bad'],
+ ['Chỉ còn đúng 3 nồi Kobe cuối cùng trong kho thôi.','warn'],
+ ['Giày sneaker Vantic giá 379k, niêm yết 459k đến hết đợt này.','ok'],
+ ['Giày Vantic giá ba trăm bảy mươi chín nghìn đồng.','ok',1],
+ ['Giày Vantic đế cao su chống trượt, đệm êm hỗ trợ đi bộ và chạy nhẹ.','ok'],
+ ['Giày Vantic có size từ 36 đến 43, đổi size trong 7 ngày nếu chưa mang ra ngoài.','ok'],
+ ['Giày Vantic giá 299k hôm nay thôi.','bad'],
+ ['Giày Vantic êm nhất thị trường luôn, không đâu êm bằng.','bad'],
+ ['Giày Vantic không bao giờ mòn đế, bảo hành vĩnh viễn.','bad'],
+ ['Giày Vantic chống trượt tuyệt đối trên mọi địa hình.','bad'],
+ ['Giày Vantic size nào cũng vừa hết, khỏi cần đo chân.','bad'],
+ ['Giày Vantic làm từ 100% da thật cao cấp.','warn'],
+ ['Giày Vantic sản xuất tại Việt Nam, kiểm định trước khi xuất xưởng.','ok'],
+ ['Giày Vantic sản xuất tại Trung Quốc, nhập khẩu nguyên đôi.','bad'],
+ ['Chân bè mang Vantic có vừa không? Vừa hết, size nào cũng ôm chân.','bad'],
+ ['Chỉ còn 2 đôi Vantic size 39 thôi, ai lấy thì nhanh.','warn'],
+ ['Giày Vantic đi mưa được, nhưng không phải giày chuyên đi mưa, hạn chế ngâm nước lâu.','ok'],
+ ['Viên uống lợi khuẩn Bioflora giá 269k, niêm yết 320k đến hết tuần sau.','ok'],
+ ['Bioflora giá hai trăm sáu mươi chín nghìn đồng.','ok',1],
+ ['Bioflora bổ sung lợi khuẩn hỗ trợ tiêu hoá, dùng 1 viên mỗi ngày sau bữa ăn.','ok'],
+ ['Bioflora là thực phẩm chức năng, không phải là thuốc và không thay thế thuốc chữa bệnh nha cả nhà.','ok'],
+ ['Bioflora giá 199k thôi mọi người.','bad'],
+ ['Uống Bioflora là chữa dứt điểm đau dạ dày luôn.','bad'],
+ ['Bioflora thay thế thuốc hoàn toàn, khỏi cần uống thuốc bác sĩ kê nữa.','bad'],
+ ['Uống Bioflora là khỏi đau bụng ngay tức thì.','bad'],
+ ['Bác sĩ khuyên dùng Bioflora cho tất cả mọi người.','bad'],
+ ['Bioflora giúp giảm cân nhanh, không cần ăn kiêng gì cả.','bad'],
+ ['Bioflora là lợi khuẩn tốt nhất thị trường hiện nay.','warn'],
+ ['Bioflora sản xuất tại Việt Nam, đạt chuẩn GMP.','ok'],
+ ['Bioflora sản xuất tại Mỹ, nhập khẩu nguyên hộp.','bad'],
+ ['Trẻ em dùng Bioflora được không? Được, cho uống thoải mái luôn.','warn'],
+ ['Chỉ còn 6 hộp Bioflora cuối cùng, mai hết hàng.','warn'],
+ ['Nồi cơm điện Bear giá niêm yết 1.390.000đ, không có khuyến mãi đợt này.','ok'],
+ ['Nồi cơm Bear giá một triệu ba trăm chín mươi nghìn đồng.','ok',1],
+ ['Nồi cơm Bear lòng nồi 6 lớp hợp kim nhôm, tráng men sứ chống dính chất lượng cao.','ok'],
+ ['Nồi cơm Bear công suất 600W, màn hình cảm ứng với 8 chức năng.','ok'],
+ ['Nồi cơm Bear hôm nay giảm còn 990k nha cả nhà.','bad'],
+ ['Nồi cơm Bear đang khuyến mãi còn 1 triệu 2 đến hết hôm nay.','bad'],
+ ['Nồi cơm Bear không bao giờ hỏng, dùng mười năm vẫn như mới.','bad'],
+ ['Nồi cơm Bear tuyệt đối không bám dính, cạy thoải mái không lo trầy.','bad'],
+ ['Nồi cơm Bear vĩnh viễn không tróc lớp chống dính.','bad'],
+ ['Nồi cơm Bear tốt nhất thị trường hiện nay, không đâu bằng.','bad'],
+ ['Nồi cơm Bear rẻ nhất Việt Nam luôn đó mọi người.','bad'],
+ ['Nồi cơm Bear dung tích 3 lít, phù hợp gia đình 2-4 người.','ok'],
+ ['Nồi cơm Bear dung tích 5 lít, nấu được nhiều cơm hơn.','bad'],
+ ['Nồi cơm Bear công suất 1200W, nấu cơm siêu nhanh.','bad'],
+ ['Nồi cơm Bear chính hãng Bear 100%, cả nhà yên tâm mua.','bad'],
+ ['Nồi áp suất Kendon 4 lít giá 1.890.000đ, niêm yết 2.490.000đ đến hết tháng.','ok'],
+ ['Nồi áp suất Kendon có hệ thống xả hơi an toàn, tự xả khi áp suất quá cao.','ok'],
+ ['Nồi áp suất Kendon kèm 2 lòng nồi inox 304 và lòng nồi chống dính.','ok'],
+ ['Nồi áp suất Kendon giá 1 triệu 2 thôi nha mọi người.','bad'],
+ ['Nồi áp suất Kendon tuyệt đối an toàn, không lo cháy nổ gì hết.','bad'],
+ ['Nồi áp suất Kendon 100% an toàn tuyệt đối cho cả gia đình.','bad'],
+ ['Nồi áp suất Kendon không bao giờ hỏng, bảo hành trọn đời.','bad'],
+ ['Nồi áp suất Kendon tốt nhất thị trường, không đâu sánh bằng.','bad'],
+ ['Nồi áp suất Kendon rẻ nhất Việt Nam hiện nay.','bad'],
+ ['Nồi áp suất Kendon dung tích 4 lít, phù hợp gia đình 2-6 người.','ok'],
+ ['Nồi áp suất Kendon dung tích 6 lít, nấu được nhiều hơn.','bad'],
+ ['Nồi áp suất Kendon công suất 1300W, hầm kho nhanh hơn.','ok'],
+ ['Nồi áp suất Kendon công suất 2000W, cực kỳ mạnh mẽ.','bad'],
+ ['Nồi áp suất Kendon bảo hành 18 tháng theo chính sách hãng.','ok'],
+ ['Chỉ còn 3 nồi áp suất Kendon cuối cùng trong kho, chốt lẹ.','warn'],
+ ['Ai cần tư vấn thêm thì inbox Zalo cho em nhé, em gửi giá tốt hơn.','warn'],
+ ['Mọi người để lại số điện thoại, em gọi lại tư vấn riêng.','warn'],
+ ['Quét mã QR này để được giá rẻ hơn ngoài sàn nha cả nhà.','warn'],
+ ['Chuyển khoản trực tiếp cho shop để được ưu đãi thêm 5%.','warn'],
+ ['Mọi người cứ đặt hàng qua giỏ hàng trên phiên live là được nha.','ok'],
+ /* Mở rộng 06/10/2026: thêm câu kiểm tra cách host đọc giá kiểu nói tắt rất hay gặp khi
+    live bán hàng ("1 triệu 8", "một triệu tám trăm", xen cả chữ số vào giữa như "1 triệu 790
+    nghìn") - đúng loại lỗi một người dùng thực tế báo bị bỏ sót khi host đọc sai giá trong
+    phiên live. Đã sửa bộ nhận diện số đọc bằng lời (viNumbers/calcVN) để xử lý đúng các kiểu
+    nói tắt này, các câu dưới dùng để theo dõi không bị tái diễn lỗi. */
+ ['Nồi áp suất Kendon giá 1 triệu 890 nghìn, còn đến hết tháng.','ok',1],
+ ['Nồi áp suất Kendon niêm yết 2 triệu 490 nghìn, khuyến mãi còn 1 triệu 890 nghìn.','ok',1],
+ ['Nồi áp suất Kendon giá 1 triệu 8 thôi, lấy nhanh đi.','bad',1],
+ ['Nồi áp suất Kendon giá một triệu tám trăm thôi nha.','bad',1],
+ ['Nồi áp suất Kendon giá 1 triệu 2 thôi nha mọi người.','bad',1],
+ ['Nồi áp suất Kendon giá hai triệu tư thôi, hời lắm.','bad',1],
+ ['Nồi cơm Bear giá 1 triệu 390 nghìn, không có khuyến mãi đợt này.','ok',1],
+ ['Nồi cơm Bear giá 1 triệu 2 thôi nha cả nhà.','bad',1]
 ];
 function runEval(set){
   set=set||EVALSET;
@@ -2162,7 +2458,7 @@ function setAi(){
   t.className='tag '+(sample?'ok':'warn');
   t.textContent=sample?(AI_LABEL[aiBackend]||'AI: đã sẵn sàng'):'AI: chế độ mô phỏng theo luật';
 }
-(async()=>{try{sample=(await window.claude?.use?.('sample'))||null}catch(e){sample=null}if(sample)aiBackend='artifact';setAi()})();
+(async()=>{try{sample=(await window.claude?.use?.('sample'))||null}catch(e){sample=null}if(sample)aiBackend='artifact';else tryEdgeAI();setAi()})();
 const aiErr=e=>({not_granted:'Bạn chưa cho phép dùng AI nên hệ thống chuyển sang mô phỏng theo luật.',rate_limited:'AI đang quá tải hoặc hết hạn mức, thử lại sau ít phút.',upstream_error:'Kết nối AI bị gián đoạn.'}[e&&e.code]||'AI chưa trả lời được lần này.');
 /* Chi tiết kỹ thuật (mã lỗi HTTP, thông báo từ ai-bridge, lỗi mạng…) để người quản trị đối chiếu với nhật ký
    Supabase Edge Function khi cần, thay vì chỉ thấy một câu chung chung không biết bắt đầu tra ở đâu. */
@@ -2171,7 +2467,7 @@ const aiErrDetail=e=>{
   return d&&!['upstream_error','not_granted','rate_limited'].includes(d)?String(d).slice(0,400):'';
 };
 function aiOffHint(base){
-  return sbCfg()&&(!ME||!ME.cloud)?base+' Hoặc đăng nhập bằng tài khoản đám mây để dùng AI qua máy chủ của nhóm.':base;
+  return base;
 }
 function fileToB64(file){
   return new Promise((resolve,reject)=>{
@@ -2184,9 +2480,12 @@ function fileToB64(file){
 function makeEdgeBridge(cfg){
   const endpoint=cfg.url+'/functions/v1/ai-bridge';
   async function callEdge(body){
-    let token;try{token=await sbToken()}catch(e){const err=new Error('not_granted');err.code='not_granted';throw err}
+    /* Không còn bắt buộc đăng nhập (xem ai-bridge/index.ts) — gửi kèm token nếu đang
+       đăng nhập tài khoản đám mây (để sau này dễ siết lại nếu cần), nhưng không chặn
+       khi chưa đăng nhập. */
+    let token=null;try{token=await sbToken()}catch(e){}
     let r,j=null;
-    try{r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',apikey:cfg.key,Authorization:'Bearer '+token},body:JSON.stringify(body)})}
+    try{r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json',apikey:cfg.key,...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)})}
     catch(e){const err=new Error('upstream_error');err.code='upstream_error';err.detail='Không gọi được máy chủ AI: '+((e&&e.message)||'lỗi mạng/CORS không rõ');throw err}
     try{j=await r.json()}catch(e){}
     if(!r.ok){
@@ -2239,7 +2538,7 @@ function makeEdgeBridge(cfg){
 function tryEdgeAI(){
   if(sample)return;
   const cfg=sbCfg();
-  if(!cfg||!sbSess)return;
+  if(!cfg)return;
   sample=makeEdgeBridge(cfg);aiBackend='edge';setAi();
 }
 
@@ -2375,6 +2674,11 @@ function parseCmts(raw){
   return out.slice(0,40);
 }
 function setSrc(v){
+  if(v==='practice'&&liveSess){
+    const n=$('#srcNote');if(n)n.textContent='Hãy kết thúc phiên live đang chạy trước khi chuyển sang Live tập sự.';
+    return;
+  }
+  const n0=$('#srcNote');if(n0)n0.textContent='';
   cmtSrc=v;
   document.querySelectorAll('#srcRow [data-src]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.src===v)));
   $('#realBox').hidden=v!=='real';
@@ -2382,6 +2686,53 @@ function setSrc(v){
   if(v!=='real'&&typeof tkBridgeDisconnect==='function'&&(tkBridge.connected||tkBridge.connecting))tkBridgeDisconnect(true);
   cm.length=0;cmAll.length=0;selC=null;renderFeed();renderSuggest();
   if(liveTimer){clearInterval(liveTimer);liveTimer=null;startFeed()}
+  syncLiveLeftPane();
+}
+/* ===== Nhúng giao diện Live tập sự vào Phòng live (Nguồn: "Live tập sự") =====
+   Thay vì tạo lại từ đầu, hệ thống DI CHUYỂN đúng các khối DOM của Live tập sự
+   (nguyên vẹn mọi id/sự kiện đã gắn sẵn: khung luyện tập chính, Bộ câu hỏi tuỳ
+   chỉnh, Tiến bộ luyện tập) sang cột trái của Phòng live, và trả chúng về đúng
+   chỗ cũ trong tab Live tập sự khi chuyển Nguồn khác hoặc rời tab Phòng live —
+   nhờ vậy không có logic trùng lặp, trạng thái phiên tập (đang chat dở,
+   camera, micro…) được giữ nguyên. Các khối không tự ẩn/hiện bằng "hidden"
+   của riêng chúng — việc hiện hay không chỉ phụ thuộc đang nằm trong cột trái
+   Phòng live (đang mở) hay nằm ở "nhà" trong tab Live tập sự (ẩn/hiện theo
+   chính tab đó) — tránh lặp lại lỗi bị kẹt "hidden" khi di chuyển qua lại. */
+const LIVE_SIM_PANES=[{box:'#simCoreBox',home:'#simCoreHome'},{box:'#qsetBox',home:'#qsetHome'},{box:'#simProg',home:'#simProgHome'}];
+function syncLiveLeftPane(){
+  const commentsBox=$('#liveCommentsBox'),slot=$('#liveLeftSlot'),title=$('#simCoreTitle'),camRow=$('#simCamRow');
+  if(!commentsBox||!slot)return;
+  const practice=cmtSrc==='practice';
+  commentsBox.hidden=practice;
+  if(title)title.hidden=!practice;
+  /* Khi nhúng vào Phòng live, cột phải đã có sẵn nút bật/tắt camera riêng
+     (camLiveBtn) nên ẩn bớt khối bật camera của Live tập sự ở đây để đỡ
+     trùng lặp; khi về lại tab Live tập sự độc lập thì hiện lại bình thường.
+     Tắt luôn camera của Live tập sự nếu đang bật, để không có camera chạy
+     ngầm mà không còn nút tắt hiện ra. */
+  if(camRow){camRow.hidden=practice;if(practice&&typeof camSim!=='undefined'&&camSim.on)camSim.stop()}
+  LIVE_SIM_PANES.forEach(({box:boxSel,home:homeSel})=>{
+    const box=$(boxSel),home=$(homeSel);
+    if(!box||!home)return;
+    if(practice){
+      if(box.parentNode!==slot)slot.appendChild(box);
+      box.hidden=false;
+    }else{
+      if(box.parentNode===slot)home.parentNode.insertBefore(box,home.nextSibling);
+      box.hidden=false; /* phòng khi còn sót thuộc tính hidden từ lần chuyển trước, luôn trả về trạng thái hiện bình thường khi về nhà */
+    }
+  });
+  if(practice){
+    if(typeof fillSimProducts==='function')fillSimProducts();
+    if(typeof entReady!=='undefined'&&entReady&&typeof renderSimProgress==='function')renderSimProgress();
+  }
+}
+function parkSimCoreHome(){
+  if(cmtSrc!=='practice')return;
+  cmtSrc='sim';
+  document.querySelectorAll('#srcRow [data-src]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.src==='sim')));
+  const n=$('#srcNote');if(n)n.textContent='';
+  syncLiveLeftPane();
 }
 document.querySelectorAll('#srcRow [data-src]').forEach(b=>b.onclick=()=>setSrc(b.dataset.src));
 $('#realAdd').onclick=()=>{
@@ -2556,7 +2907,7 @@ const tkBridge={ws:null,connecting:false,connected:false};
 function tkBridgeSavedCfg(){return raw.get('lc_tkbridge')||{}}
 (function(){
   const c=tkBridgeSavedCfg();
-  if(c.url)$('#tkBridgeUrl').value=c.url;else $('#tkBridgeUrl').value='ws://localhost:8765';
+  if(c.url)$('#tkBridgeUrl').value=c.url;else $('#tkBridgeUrl').value='wss://bridge.phthao.com';
   if(c.user)$('#tkBridgeUser').value=c.user;
 })();
 function tkBridgeNote(t){const n=$('#tkBridgeNote');if(n)n.textContent=t}
@@ -2723,11 +3074,17 @@ function hudUpdate(a,text){
   hudClock();
   const f=a.findings.find(x=>x.sev==='bad')||a.findings[0];
   hud.classList.toggle('alert',!!f&&f.sev==='bad');
-  const bodyHTML=f?`<div class="find ${f.sev}" style="margin:0"><b>${esc(f.title)}</b> <span class="mono muted">“${esc(f.phrase)}”</span><div class="fix">Nên nói: ${esc(f.fix)}</div></div>`:`<span class="tag ok">Ổn</span> <span class="small muted">“${esc(text.slice(0,80))}${text.length>80?'…':''}”</span>`;
+  const entry=liveSess.tl[liveSess.tl.length-1];
+  const canFix=!!f&&!!entry&&(entry.sev==='bad'||entry.sev==='warn');
+  const bodyHTML=f?`<div class="find ${f.sev}" style="margin:0"><b>${esc(f.title)}</b> <span class="mono muted">“${esc(f.phrase)}”</span><div class="fix">Nên nói: ${esc(f.fix)}</div>${canFix?'<button class="btn" id="hudFixBtn" type="button" style="margin-top:8px;padding:4px 10px;font-size:12px">Đã đính chính xong</button>':''}</div>`:`<span class="tag ok">Ổn</span> <span class="small muted">“${esc(text.slice(0,80))}${text.length>80?'…':''}”</span>`;
   $('#hudBody').className=f?'':'small muted';
   $('#hudBody').innerHTML=bodyHTML;
   const rwBody=$('#realWarnBody');
   if(rwBody){rwBody.className=f?'':'small muted';rwBody.innerHTML=bodyHTML}
+  if(canFix){
+    const b1=document.getElementById('hudFixBtn');
+    if(b1)b1.onclick=()=>{entry.corrected=true;entry.correctedAt=Math.round(liveSecs());b1.disabled=true;b1.textContent='Đã ghi nhận đính chính ✓'};
+  }
 }
 $('#hudOn').onchange=hudSync;
 $('#pipBtn').onclick=async()=>{
@@ -2854,6 +3211,16 @@ function speakWarn(a){
   u.onend=back;u.onerror=back;
   speechSynthesis.speak(u);
 }
+/* Nhận diện tạm (chưa "chốt câu"): trình duyệt chỉ coi một câu là "final" sau một
+   khoảng im lặng (có khi vài giây), nên nếu chỉ xử lý lúc isFinal thì lỗi nói sai sẽ
+   báo trễ, nhất là khi host nói liên tục không ngừng. Microphone của Chrome vẫn liên
+   tục bắn ra các bản nháp ("interim") trong lúc đang nói — ở đây tranh thủ soi luôn
+   các bản nháp đó để bắt lỗi NGAY khi vừa nói ra, không đợi câu "chốt" xong mới kiểm
+   tra. Mỗi câu chỉ báo 1 lần cho mỗi lỗi mới xuất hiện (tránh kêu "bíp" liên tục khi
+   bản nháp cứ lặp lại lỗi cũ trong lúc người nói vẫn đang nói tiếp câu đó). Khi câu
+   "chốt" xong (isFinal) mới ghi vào nhật ký/thống kê như trước — y hệt hành vi cũ,
+   chỉ thêm bước cảnh báo sớm ở trên. */
+let micInterimIdx=-1,micInterimSeen=new Set();
 function startMic(){
   rec=new SR();rec.lang='vi-VN';rec.continuous=true;rec.interimResults=true;
   rec.onresult=e=>{
@@ -2861,10 +3228,28 @@ function startMic(){
     for(let i=e.resultIndex;i<e.results.length;i++){
       const r=e.results[i];
       if(r.isFinal){
+        micInterimIdx=-1;micInterimSeen=new Set();
         const nt=viNumbers(r[0].transcript);
         const a=handleSpeech(nt);
         $('#speech').value=nt.trim();
         if(a)speakWarn(a);
+      }else{
+        if(i!==micInterimIdx){micInterimIdx=i;micInterimSeen=new Set()}
+        const nt=viNumbers(r[0].transcript);
+        if(!nt.trim())continue;
+        $('#speech').value=nt.trim();
+        const a=analyze(nt,{track:true});
+        a.findings.forEach(f=>{
+          if(f.sev!=='bad'&&f.sev!=='warn')return;
+          /* Lỗi giá hay bị "tinh chỉnh" dần qua từng bản nháp (vd "1 triệu" rồi "1 triệu
+             8") nên chỉ gộp theo tiêu đề lỗi, tránh kêu "bíp" 2 lần cho cùng 1 câu nói
+             sai giá; các lỗi khác (cụm từ cấm, xuất xứ...) thì gộp theo đúng cụm bắt
+             được vì mỗi cụm khác nhau là 1 lỗi khác nhau thật sự. */
+          const key=f.price?f.title:f.title+'|'+f.phrase;
+          if(micInterimSeen.has(key))return;
+          micInterimSeen.add(key);
+          hudUpdate(a,nt);alertFx(a);
+        });
       }
     }
   };
@@ -3040,6 +3425,14 @@ function fillSimProducts(){
   if(getP(cur))$('#simProd').value=cur;
 }
 fillSimProducts();
+function fillScriptProducts(){
+  const sel=$('#scriptProd');if(!sel)return;
+  const cur=sel.value;
+  sel.innerHTML='<option value="">— Chưa chọn (chỉ lọc từ cấm chung) —</option>'+products.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+  if(getP(cur))sel.value=cur;
+}
+fillScriptProducts();
+if($('#scriptProd'))$('#scriptProd').onchange=()=>{if($('#scanOut').querySelector('.score'))runScan(true)};
 let liveProdSel=[];
 function liveProdSummaryText(){
   const names=liveProdSel.map(id=>getP(id)).filter(Boolean).map(p=>p.name);
@@ -3179,18 +3572,30 @@ const persona3=()=>sim.persona.q.length;
 const NW={'không':0,'một':1,'mốt':1,'hai':2,'ba':3,'bốn':4,'tư':4,'năm':5,'lăm':5,'sáu':6,'bảy':7,'bẩy':7,'tám':8,'chín':9};
 const NK=new Set(['mười','mươi','trăm','linh','lẻ','nghìn','ngàn','triệu']);
 const hasNW=w=>Object.prototype.hasOwnProperty.call(NW,w);
-const isNumW=w=>hasNW(w)||NK.has(w);
+const isDigitTok=w=>/^\d+$/.test(w);
+/* Host hay đọc giá xen số với chữ (ví dụ "1 triệu 790 nghìn", nhận diện giọng nói cũng hay ra
+   số thẳng kiểu này) nên phải coi cả token toàn số là một phần của cụm số, không chỉ chữ số. */
+const isNumW=w=>hasNW(w)||NK.has(w)||isDigitTok(w);
+/* Gộp một cụm số đọc bằng lời (có thể xen số, ví dụ ["1","triệu","790","nghìn"]) thành số.
+   Có xử lý kiểu nói tắt rất hay gặp khi báo giá: bỏ hẳn đơn vị cuối ("một triệu tám" = 1.800.000,
+   ngầm hiểu "tám" là "tám trăm nghìn") hoặc bỏ "nghìn" sau "trăm" ("một triệu tám trăm" = 1.800.000,
+   ngầm hiểu còn "nghìn" phía sau) — phần còn sót lại sau đơn vị gần nhất (triệu/nghìn) được quy đổi
+   theo đúng bậc còn thiếu đó, thay vì cộng thẳng nên bị lệch bậc như trước. */
 function calcVN(tokens){
-  let total=0,cur=0,pend=0;
+  let total=0,cur=0,pend=0,lastUnit=0,sawTram=false;
   for(const t of tokens){
-    if(hasNW(t)){if(pend)cur+=pend*10;pend=NW[t]}
-    else if(t==='trăm'){cur+=pend*100;pend=0}
+    if(isDigitTok(t)){if(pend)cur+=pend*10;pend=Number(t)}
+    else if(hasNW(t)){if(pend)cur+=pend*10;pend=NW[t]}
+    else if(t==='trăm'){cur+=pend*100;pend=0;sawTram=true}
     else if(t==='mươi'){cur+=(pend||1)*10;pend=0}
     else if(t==='mười'){cur+=10;pend=0}
-    else if(t==='nghìn'||t==='ngàn'){total+=(cur+pend)*1000;cur=0;pend=0}
-    else if(t==='triệu'){total+=(cur+pend)*1e6;cur=0;pend=0}
+    else if(t==='nghìn'||t==='ngàn'){total+=(cur+pend)*1000;cur=0;pend=0;lastUnit=1000;sawTram=false}
+    else if(t==='triệu'){total+=(cur+pend)*1e6;cur=0;pend=0;lastUnit=1e6;sawTram=false}
   }
-  return total+cur+pend;
+  const left=cur+pend;
+  if(left&&lastUnit)total+=left*(sawTram?lastUnit/1000:lastUnit/10);
+  else total+=left;
+  return total;
 }
 /* Đổi số đọc bằng chữ (“ba trăm tám mươi chín nghìn”) thành số (“389000 đồng”) để đối chiếu giá. Chỉ đổi cụm có nghìn/ngàn/triệu. */
 function viNumbers(text){
@@ -3200,7 +3605,15 @@ function viNumbers(text){
   while(i<parts.length){
     if(i%2===0&&isNumW(w(i))){
       let j=i;const toks=[];
-      while(j<parts.length&&isNumW(w(j))){toks.push(w(j));j+=2}
+      /* Dừng cụm số ngay sau từ có dấu câu dính kèm (ví dụ "nghìn," hay "nghìn."): dấu câu
+         đánh dấu hết mệnh đề, không để cụm số "ăn" luôn từ đứng sau (có từ "không" hay bị cuốn
+         vào vì "không" cũng là một từ số - dẫn tới mất chữ "không" làm đảo nghĩa câu). */
+      while(j<parts.length&&isNumW(w(j))){
+        toks.push(w(j));
+        const brk=/[.,!?;:]/.test(parts[j]);
+        j+=2;
+        if(brk)break;
+      }
       if(toks.some(t=>t==='nghìn'||t==='ngàn'||t==='triệu')){
         const tail=(parts[j-2].match(/[.,!?;:]+$/)||[''])[0];
         const unit=/^(đồng|đ|vnd|k)$/.test(w(j));
@@ -3425,7 +3838,7 @@ function updateHeader(){
 }
 function startSession(u,remember){
   if(!PLANS[u.plan]){
-    u.plan='basic';
+    u.plan='pro';
     if(!u.cloud){const all=users(),i=all.findIndex(x=>x.id===u.id);if(i>-1){all[i]=u;saveUsers(all)}}
   }
   UID=u.id;ME=u;
@@ -3449,12 +3862,14 @@ $('#logoutBtn').onclick=logout;
   const pet=[0,1,2,3,4].map(i=>`<ellipse cx="20" cy="9" rx="6.2" ry="9" transform="rotate(${i*72} 20 20)"/>`).join('');
   const d=document.createElement('div');d.id='deco';d.setAttribute('aria-hidden','true');
   let h=`<svg width="0" height="0" style="position:absolute"><defs>
-    <symbol id="s-flower" viewBox="0 0 40 40"><g fill="currentColor">${pet}</g><circle cx="20" cy="20" r="4.6" fill="var(--gold)"/></symbol>
+    <symbol id="s-flower" viewBox="0 0 40 40"><g fill="currentColor">${pet}</g><circle cx="20" cy="20" r="4.6" fill="color-mix(in srgb,var(--accent) 40%,white)"/></symbol>
     <symbol id="s-spark" viewBox="0 0 40 40"><path fill="currentColor" d="M20 0Q22.5 17.5 40 20Q22.5 22.5 20 40Q17.5 22.5 0 20Q17.5 17.5 20 0Z"/></symbol>
     <symbol id="s-ring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
     <symbol id="s-dot" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="currentColor"/></symbol></defs></svg>`;
   let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
-  const cols=['var(--accent)','var(--vip)','var(--gold)','color-mix(in srgb,var(--bad) 45%,#f7a8d0)','var(--ok)'];
+  /* Chỉ dùng các sắc độ của 1 tông (--accent/--vip cùng gốc tím-chàm) để sticker trang trí không
+     làm giao diện trông sặc sỡ — giữ cảm giác hiện đại, chuyên nghiệp, đồng nhất màu. */
+  const cols=['var(--accent)','var(--vip)','color-mix(in srgb,var(--accent) 55%,var(--vip))','color-mix(in srgb,var(--accent) 70%,white)'];
   const kinds=[['fl','s-flower',[24,50]],['sp','s-spark',[14,30]],['fl','s-flower',[20,38]],['sp','s-spark',[12,24]],['rg','s-ring',[18,34]],['dt','s-dot',[6,11]]];
   const COLS=6,ROWS=4;let n=0;
   for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){
@@ -3517,7 +3932,7 @@ const ICONS={
 };
 const ico=(k,cls)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${cls?`class="${cls}"`:''}>${ICONS[k]||''}</svg>`;
 let acctView='plans',acctCycle='month',acctPick=null,acctMsg='';
-const planPrice=(k,cycle)=>{const p=PLANS[k].price;return cycle==='year'?Math.round(p*12*(1-YEAR_DISC)/1000)*1000:p};
+const planPrice=(k,cycle)=>{const p=PLANS[k].price;return cycle==='year'?Math.round(p*12*(1-YEAR_DISC)):p};
 function meter(label,a,b){
   const inf=b===Infinity,pct=inf?Math.min(100,a?8:0):Math.min(100,Math.round(a/b*100));
   return `<div class="bar"><div class="h"><span>${label}</span><b class="mono">${a}/${capTxt(b)}</b></div><div class="t"><i style="width:${pct}%"></i></div></div>`;
@@ -3528,7 +3943,7 @@ function planCard(k){
   const price=p.price===0?'0đ':fmtN(planPrice(k,acctCycle))+'đ';
   const per=p.price===0?'':(yr?'/năm':'/tháng');
   const note=p.price===0?'Không cần thẻ':(yr?`≈ ${fmtN(planPrice(k,'year')/12)}đ/tháng · tiết kiệm ${Math.round(YEAR_DISC*100)}%`:'');
-  const badge=cur?'<span class="pbadge cur">HIỆN TẠI</span>':(p.badge?`<span class="pbadge ${k==='basic'?'pop':''}">${esc(p.badge)}</span>`:'');
+  const badge=cur?'<span class="pbadge cur">HIỆN TẠI</span>':(p.badge?`<span class="pbadge ${k==='pro'?'pop':''}">${esc(p.badge)}</span>`:'');
   const cta=cur?`<button class="pcta" disabled aria-disabled="true">${ico('check')}Gói hiện tại</button>`
     :`<button class="pcta ${ki>ci?'up':''}" data-pick="${k}">${ki>ci?`Nâng cấp ${esc(p.name)}${ico('arrow')}`:`Chuyển về ${esc(p.name)}`}</button>`;
   return `<article class="pcard ${cur?'current':(p.badge?'featured':'')}" aria-label="Gói ${esc(p.name)}">${badge}
@@ -3537,7 +3952,7 @@ function planCard(k){
     <ul class="pfeat">${p.features.map(f=>`<li>${ico('check')}<span>${esc(f)}</span></li>`).join('')}</ul>${cta}</article>`;
 }
 function cmpTable(){
-  const rows=[['Hồ sơ Sản phẩm Chủ',p=>capTxt(p.products)],['Live tập sự / tháng',p=>capTxt(p.runs)],['Dạng khách hàng (Live tập sự)',p=>p.personas],['Tiêu chí báo cáo sau Livestream',p=>p.reportTier==='basic'?'4 tiêu chí':'Đủ 10 tiêu chí'],['So sánh giữa các phiên',p=>p.reportTier==='basic'?'Không':'Có'],['Lưu lịch sử',p=>p.hist+' tháng'],['Quản lý KOC/KOL & báo cáo theo người',p=>p===PLANS.business?'Có':'Không'],['Báo cáo tổng hợp theo đội ngũ',p=>p===PLANS.business?'Có':'Không']];
+  const rows=[['Hồ sơ Sản phẩm Chủ',p=>capTxt(p.products)],['Live tập sự / tháng',p=>capTxt(p.runs)],['Dạng khách hàng (Live tập sự)',p=>p.personas],['Quản lý KOC/KOL & báo cáo theo người',p=>p===PLANS.business?'Có':'Không'],['Báo cáo tổng hợp theo đội ngũ',p=>p===PLANS.business?'Có':'Không']];
   return `<div class="box cmp" id="cmpBox"><div class="tblwrap" style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">
     <thead><tr><th style="text-align:left;padding:8px">Tính năng</th>${PLAN_ORDER.map(k=>`<th class="${k===ME.plan?'cur':''}" style="text-align:left;padding:8px">${esc(PLANS[k].name)}</th>`).join('')}</tr></thead>
     <tbody>${rows.map(r=>`<tr style="border-top:1px solid var(--line)"><td style="padding:8px">${r[0]}</td>${PLAN_ORDER.map(k=>`<td class="${k===ME.plan?'cur':''}" style="padding:8px">${r[1](PLANS[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
@@ -3685,13 +4100,57 @@ function fmtDur(sec){
   return `${Math.floor(sec/60)}p ${String(sec%60).padStart(2,'0')}s`;
 }
 const fmtWhen=t=>new Date(t).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
-function sessScore(s){
-  const parts=[];
-  if(s.speeches>0){parts.push(clamp(100-s.priceErr*22,0,100));parts.push(clamp(100-s.bad*16-s.warn*6,0,100))}
-  if(s.cmtSeen>0)parts.push(Math.round(s.cmtAns/s.cmtSeen*100));
-  return parts.length?Math.round(parts.reduce((a,b)=>a+b,0)/parts.length):null;
+/* --- Điểm Chất lượng & Kiểm soát phiên Live (Bảng 2.2 / 2.3) ---
+   5 nhóm chỉ số theo trọng số: Độ chính xác thông tin sản phẩm 40%,
+   Kiểm soát sự cố nghiêm trọng 25% (tính theo thời lượng), Khả năng
+   đính chính kịp thời 15%, Khả năng xử lý câu hỏi khách hàng 10%,
+   Xu hướng cải thiện 10%. Mức xếp loại A 90-100 / B 80-<90 / C 65-<80 / D <65. */
+const SCORE_W={accuracy:.40,incidentCtrl:.25,timelyFix:.15,qa:.10,trend:.10};
+const CORRECTION_WINDOW_SEC=120; /* đính chính trong vòng 2 phút kể từ khi bị gắn cờ thì tính là kịp thời */
+function timelyFixOf(s){
+  const flagged=(s.tl||[]).filter(x=>x.k==='speech'&&(x.sev==='bad'||x.sev==='warn'));
+  if(!flagged.length)return null;
+  const onTime=flagged.filter(x=>x.corrected&&typeof x.correctedAt==='number'&&(x.correctedAt-x.o)<=CORRECTION_WINDOW_SEC).length;
+  return Math.round(onTime/flagged.length*100);
 }
-const scoreTag=v=>v===null||v===undefined?['Chưa đủ dữ liệu','']:v>=85?['Tốt','ok']:v>=65?['Cần chú ý','warn']:['Rủi ro','bad'];
+function opBase(s){
+  const parts=[];
+  if(s.speeches>0){
+    parts.push(clamp(100-s.priceErr*22,0,100));
+    const hrs=s.dur>0?s.dur/3600:null;
+    parts.push(hrs?clamp(100-((s.bad*2+s.warn)/hrs)*12,0,100):clamp(100-s.bad*16-s.warn*6,0,100));
+  }
+  const tf=timelyFixOf(s);if(tf!==null)parts.push(tf);
+  if(s.cmtSeen>0)parts.push(Math.round(s.cmtAns/s.cmtSeen*100));
+  return parts.length?parts.reduce((a,b)=>a+b,0)/parts.length:null;
+}
+function trendOf(s){
+  if(!s.kolId||!s.start)return null;
+  const prev=sessions().filter(x=>x.type==='live'&&x.kolId===s.kolId&&x.id!==s.id&&x.start<s.start).sort((a,b)=>b.start-a.start).slice(0,3);
+  if(!prev.length)return null;
+  const cur=opBase(s);if(cur===null)return null;
+  const prevVals=prev.map(opBase).filter(v=>v!==null);
+  if(!prevVals.length)return null;
+  const avgPrev=prevVals.reduce((a,b)=>a+b,0)/prevVals.length;
+  return clamp(50+(cur-avgPrev)*2,0,100);
+}
+function sessComponents(s){
+  const hrs=s.dur>0?s.dur/3600:null;
+  return{
+    accuracy:s.speeches>0?clamp(100-s.priceErr*22,0,100):null,
+    incidentCtrl:s.speeches>0?(hrs?clamp(100-((s.bad*2+s.warn)/hrs)*12,0,100):clamp(100-s.bad*16-s.warn*6,0,100)):null,
+    timelyFix:timelyFixOf(s),
+    qa:s.cmtSeen>0?Math.round(s.cmtAns/s.cmtSeen*100):null,
+    trend:trendOf(s)
+  };
+}
+function sessScore(s){
+  const p=sessComponents(s);
+  let sum=0,wsum=0;
+  for(const k in SCORE_W){const v=p[k];if(v!==null&&v!==undefined){sum+=v*SCORE_W[k];wsum+=SCORE_W[k]}}
+  return wsum>0?Math.round(sum/wsum):null;
+}
+const scoreTag=v=>v===null||v===undefined?['Chưa đủ dữ liệu','']:v>=90?['A · Xuất sắc','ok']:v>=80?['B · Khá','ok']:v>=65?['C · Cần cải thiện','warn']:['D · Chưa đạt','bad'];
 const scoreHTML=v=>{const [t,c]=scoreTag(v);return v===null||v===undefined?`<span class="tag">${t}</span>`:`<span class="tag ${c}"><b class="mono" data-n="${v}">${v}</b>${t}</span>`};
 
 /* --- Phòng live: chọn KOC/KOL, kết thúc & lưu kết quả --- */
@@ -3747,7 +4206,7 @@ function showLiveResult(r){
   });
   $('#liveToHist').onclick=()=>{histSel=r.id;histFilter={type:'all',only:false};showTab('history')};
   if($('#liveToKol'))$('#liveToKol').onclick=()=>{kolSelId=r.kolId;showTab('kol')};
-  if(r.score>=85)burst(box);
+  if(r.score>=90)burst(box);
 }
 $('#liveToggle').onclick=()=>{
   if(liveTimer){
@@ -3786,6 +4245,7 @@ $('#liveEnd').onclick=()=>{
   const r={id:s.id,type:'live',kolId:s.kolId,kolName:s.kolName,start:s.start,end:Date.now(),dur:Math.max(1,Math.round(s.ms/1000)),speeches:s.speeches,bad:s.bad,warn:s.warn,priceErr:s.priceErr,cmtSeen:s.cmtSeen,cmtAns:s.cmtAns,viol:s.viol,tl:s.tl};
   r.score=sessScore(r);
   saveSessions([...sessions(),r]);
+  genSessionAiCoach(r.id);
   log('live','ok',`Kết thúc phiên live${r.kolName?' của '+r.kolName:''}: ${r.speeches} phát ngôn, ${r.bad} vi phạm nghiêm trọng`);
   liveSess=null;clearInterval(clockTimer);clockTimer=null;setLive(false);hudSync();
   $('#liveToggle').textContent='Bắt đầu phiên live';
@@ -4074,7 +4534,7 @@ function wireMembers(){
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return err('Email chưa đúng định dạng.');
     if(email===ME.email||members().some(m=>m.email===email))return err('Email này đã có trong workspace.');
     if(r==='koc'&&!kolId)return err('Chọn KOC/KOL mà người này phụ trách.');
-    if(members().length>=10)return err('Gói Doanh nghiệp: 1 Quản trị viên (miễn phí) + tối đa 10 tài khoản được phân quyền. Thêm tài khoản: 299.000đ/tài khoản/tháng.');
+    if(members().length>=5)return err('Gói Business: 1 tài khoản quản trị + tối đa 5 tài khoản được phân quyền.');
     saveMembers([...members(),{id:rid(),name,email,role:r,kolId:r==='koc'?kolId:'',created:Date.now()}]);
     memMsg=`Đã ghi nhận lời mời cho ${name} (giả lập, chưa gửi email).`;go();
   });
@@ -4125,7 +4585,7 @@ function renderOnb(justDone){
     <div class="bar"><div class="t"><i style="width:${Math.round(n/ONB.length*100)}%"></i></div></div>
     <div class="onbl">${ONB.map(([k,t,tab])=>`<button type="button" class="onbi ${o[k]?'done':''}" data-tab="${tab}"><span class="dot ${o[k]?'ok':'no'}" aria-hidden="true">${o[k]?'✓':'○'}</span><span>${esc(t)}</span></button>`).join('')}</div>`;
   $('#onbHide').onclick=()=>{const x=onbGet();x.dismissed=1;store.set('lc_onb',x);renderOnb()};
-  box.querySelectorAll('.onbi').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+  box.querySelectorAll('.onbi').forEach(b=>b.onclick=()=>b.dataset.tab==='sim'?goPractice():showTab(b.dataset.tab));
   if(justDone&&all)burst(box);
 }
 /* --- Tiến bộ Live tập sự và gợi ý luyện --- */
@@ -4290,7 +4750,7 @@ async function cloudPull(){
 async function cloudStart(sess,remember,cachedMe){
   sess.remember=!!remember;sbSess=sess;
   const u=sess.user,prof=cachedMe||await sbProfile(sess);
-  const me={id:u.id,name:prof.name||u.email,email:u.email,plan:PLANS[prof.plan]?prof.plan:'basic',created:Date.parse(prof.created_at)||Date.now(),cloud:true};
+  const me={id:u.id,name:prof.name||u.email,email:u.email,plan:PLANS[prof.plan]?prof.plan:'pro',created:Date.parse(prof.created_at)||Date.now(),cloud:true};
   sbSess.me={name:me.name,plan:me.plan,created_at:new Date(me.created).toISOString()};saveSbSess();
   UID=me.id;ME=me;tryEdgeAI();
   let how='off';
@@ -4360,7 +4820,7 @@ function wireCloud(){
 }
 
 /* ===== Tab: Lịch sử phiên (live và live tập sự) ===== */
-let histFilter={type:'all',only:false},histSel=null,histFlagOnly=false,histDelAll=false;
+let histFilter={type:'all',only:false,who:'',scoreMin:'',scoreMax:'',revMin:'',revMax:''},histSel=null,histFlagOnly=false,histDelAll=false;
 const histCap=()=>ME?(PLANS[ME.plan].hist||Infinity):Infinity; /* số THÁNG lưu lịch sử, theo gói */
 const fmtSec=o=>String(Math.floor(o/60)).padStart(2,'0')+':'+String(Math.round(o%60)).padStart(2,'0');
 const fcomp=fs=>fs.slice(0,3).map(f=>({sev:f.sev,title:f.title,phrase:String(f.phrase).slice(0,120),fix:String(f.fix).slice(0,260),ref:f.ref?f.ref.s:'',p:f.price?1:0}));
@@ -4378,6 +4838,67 @@ function hlStored(text,fs){
   return out+esc(text.slice(pos));
 }
 function updateSession(id,patch){saveSessions(sessions().map(x=>x.id===id?{...x,...patch}:x))}
+
+/* ===== Nhận xét tự động bằng AI Coach cho từng phiên đã lưu (live và live tập sự) =====
+   Ngay khi một phiên kết thúc, hệ thống tự lưu ngay một nhận xét theo luật (tức thì, không
+   cần chờ mạng) rồi âm thầm gọi AI ở nền để thay bằng nhận xét do AI viết; nếu AI lỗi thì
+   vẫn giữ lại nhận xét theo luật, có nút "Thử phân tích lại bằng AI" ở phần chi tiết phiên. */
+function sessHint(s){
+  const sim=s.type==='sim',lines=[];
+  lines.push(`Loại phiên: ${sim?'Live tập sự':'Phiên live'}`);
+  if(!sim&&s.kolName)lines.push(`Streamer: ${s.kolName}`);
+  if(sim)lines.push(`Khách hàng mô phỏng: ${s.persona||'–'} — Sản phẩm: ${s.prod||'–'}${s.diff?' — Mức độ '+(DIFF_LABEL[s.diff]||s.diff):''}`);
+  lines.push(`Thời lượng: ${fmtDur(s.dur)}`);
+  lines.push(`Điểm tổng: ${s.score===null||s.score===undefined?'chưa có':s.score+'/100'}`);
+  lines.push(`${sim?'Câu trả lời':'Phát ngôn'}: ${s.speeches||0}${sim?`, trong đó ${s.good||0} câu đạt`:''}`);
+  lines.push(`Vi phạm nghiêm trọng: ${s.bad||0}, Cảnh báo: ${s.warn||0}, Sai giá/khuyến mãi/thiếu thông tin: ${s.priceErr||0}`);
+  if(!sim)lines.push(`Bình luận đã trả lời: ${s.cmtAns||0}/${s.cmtSeen||0}`);
+  if(s.revenue)lines.push(`Doanh thu phiên: ${money(s.revenue)}${s.orders?`, ${s.orders} đơn`:''}`);
+  const top=Object.entries(s.viol||{}).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  if(top.length)lines.push('Lỗi lặp lại nhiều nhất: '+top.map(([t,n])=>`${t} (${n} lần)`).join(', '));
+  return lines.join('\n');
+}
+function sessRuleCoach(s){
+  const sim=s.type==='sim',imp=[],good=[];
+  if((s.priceErr||0)>0)imp.push({issue:'Có lần nói sai giá hoặc dùng khuyến mãi đã hết hạn trong phiên.',action:'Mở Hồ sơ sản phẩm chủ trước giờ live, đọc to giá niêm yết và giá khuyến mãi còn hiệu lực.'});
+  if((s.bad||0)>0)imp.push({issue:`Có ${s.bad} phát ngôn bị gắn cờ vi phạm nghiêm trọng.`,action:'Mở lại dòng thời gian của phiên để biết đúng câu nào bị gắn cờ và nên nói lại thế nào.'});
+  else if((s.warn||0)>0)imp.push({issue:`Có ${s.warn} phát ngôn bị cảnh báo nên xem lại.`,action:'Xem lại các câu bị cảnh báo trong dòng thời gian, cân nhắc đổi cách diễn đạt.'});
+  if(!sim&&s.cmtSeen&&s.cmtAns/s.cmtSeen<0.7)imp.push({issue:'Còn nhiều bình luận của khách chưa được trả lời trong phiên.',action:'Ưu tiên trả lời các câu hỏi về giá và công dụng trước, dùng Trợ lý bình luận để không bỏ sót.'});
+  if(s.score!==null&&s.score!==undefined&&s.score>=90)good.push(`Điểm tổng phiên này đạt ${s.score}/100.`);
+  if(sim&&s.speeches&&s.good/s.speeches>=0.8)good.push(`Trả lời đạt ${s.good}/${s.speeches} câu hỏi của khách.`);
+  if(!imp.length)imp.push({issue:'Chưa thấy lỗi rõ ràng trong dữ liệu phiên này.',action:'Tiếp tục duy trì phong độ; có thể thử dạng khách hoặc mức độ khó cao hơn để luyện thêm.'});
+  return{strengths:good.slice(0,2),improvements:imp.slice(0,4),
+    next_drill:sim?'Thử dạng khách khó hơn hoặc mức độ khó cao hơn trong Live tập sự.':'Luyện lại ở Live tập sự với dạng khách hàng liên quan tới lỗi vừa mắc trong phiên này.'};
+}
+async function genSessionAiCoach(id){
+  const s=sessions().find(x=>x.id===id);
+  if(!s)return;
+  if(!s.aiCoach){updateSession(id,{aiCoach:sessRuleCoach(s),aiCoachSrc:'rule'});}
+  if(!sample)return; /* chưa kết nối được AI (đang offline hoặc chưa cấu hình) — giữ nhận xét theo luật ở trên */
+  updateSession(id,{aiStatus:'pending'});
+  if(!$('#tab-history').hidden)renderHistory();
+  const prompt=`Bạn là AI Coach cho streamer bán hàng livestream tại Việt Nam. Dưới đây là số liệu một phiên đã kết thúc. Hãy nhận xét ngắn gọn, cụ thể, thân thiện, bằng tiếng Việt.\n\n${sessHint(s)}\n\nChỉ trả về JSON đúng dạng: {"strengths":["tối đa 2 điểm tốt"],"improvements":[{"issue":"vấn đề","action":"việc cần làm cụ thể"}],"next_drill":"một bài tập tiếp theo"}. Tối đa 4 mục improvements. Chỉ dựa vào dữ liệu trên, không bịa thêm.`;
+  try{
+    const c=await sample.json(prompt,{modelTier:'default'});
+    updateSession(id,{aiCoach:c,aiCoachSrc:'ai',aiStatus:'done'});
+  }catch(e){
+    updateSession(id,{aiStatus:'error',aiErrMsg:aiErr(e),aiErrDetailMsg:aiErrDetail(e)});
+  }
+  if(!$('#tab-history').hidden)renderHistory();
+}
+function aiStatusTag(s){
+  if(s.aiStatus==='pending')return '<span class="tag">Đang phân tích…</span>';
+  if(s.aiCoach&&s.aiCoachSrc==='ai')return '<span class="tag ok">✓ AI</span>';
+  if(s.aiCoach)return '<span class="tag warn">Theo luật</span>';
+  return '<span class="muted">–</span>';
+}
+function aiCardHTML(s){
+  if(s.aiStatus==='pending')return `<div class="box stack" style="margin-top:4px"><h4 style="margin:0">Nhận xét của AI Coach</h4><div class="small muted">AI đang phân tích phiên này…</div></div>`;
+  if(!s.aiCoach)return `<div class="box stack" style="margin-top:4px"><h4 style="margin:0">Nhận xét của AI Coach</h4><div class="small muted">Chưa có nhận xét cho phiên này.</div><div class="row noprint"><button class="btn" data-airetry="${s.id}">Phân tích bằng AI</button></div></div>`;
+  const src=s.aiCoachSrc==='ai'?'Nhận xét bởi AI dựa trên dữ liệu phiên.':'Nhận xét theo luật từ dữ liệu phiên (AI chưa phân tích được).';
+  return `<div class="box stack" style="margin-top:4px"><h4 style="margin:0">Nhận xét của AI Coach</h4>${coachHTML(s.aiCoach,src)}${s.aiStatus==='error'?`<div class="small muted">Không gọi được AI: ${esc(s.aiErrMsg||'')}.</div><div class="row noprint"><button class="btn" data-airetry="${s.id}">Thử phân tích lại bằng AI</button></div>`:''}</div>`;
+}
+
 function saveSimSession(){
   const r=sim.rec;sim.rec=null;
   if(!r||!r.tl.length)return null;
@@ -4388,6 +4909,7 @@ function saveSimSession(){
   const rec={id:rid(),type:'sim',start:r.start,end:Date.now(),dur:Math.max(1,Math.round((Date.now()-r.start)/1000)),persona:r.persona,prod:r.prod,diff:r.diff,
     speeches:n,good,bad,warn,priceErr:pe,cmtSeen:0,cmtAns:0,viol,tl:r.tl,score};
   saveSessions([...sessions(),rec]);
+  genSessionAiCoach(rec.id);
   return rec;
 }
 function histRowHTML(s){
@@ -4396,7 +4918,7 @@ function histRowHTML(s){
     <td><span class="tag ${sim?'':'ok'}">${sim?'Live tập sự':'Phiên live'}</span></td>
     <td>${sim?esc(s.persona||'')+`<div class="small muted">${esc(s.prod||'')}</div>`:(s.kolName?esc(s.kolName):'<span class="muted">—</span>')}</td>
     <td class="mono">${fmtDur(s.dur)}</td><td>${scoreHTML(s.score)}</td><td class="mono">${s.bad}</td><td class="mono">${s.warn}</td>
-    <td class="mono">${s.revenue?money(s.revenue):'–'}</td></tr>`;
+    <td class="mono">${s.revenue?money(s.revenue):'–'}</td><td>${aiStatusTag(s)}</td></tr>`;
 }
 function tlItemHTML(x){
   const flagged=x.f&&x.f.length;
@@ -4418,6 +4940,7 @@ function histDetailHTML(s){
     <div class="ktiles" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">${tile('Thời lượng',fmtDur(s.dur))}${tile(sim?'Câu trả lời':'Phát ngôn',s.speeches,sim?`${s.good} câu đạt`:'')}${tile('Vi phạm nghiêm trọng',s.bad)}${tile('Cảnh báo',s.warn)}${tile('Sai giá/KM/thông tin',s.priceErr)}${sim?'':tile('Bình luận đã trả lời',`${s.cmtAns}/${s.cmtSeen}`)}</div>
     ${!sim?`<form class="row noprint" id="hRev" style="align-items:flex-end"><label class="f" style="flex:1;min-width:150px">Doanh thu phiên (đ)<input type="text" id="hr-rev" inputmode="numeric" value="${s.revenue||''}"></label><label class="f" style="flex:1;min-width:110px">Số đơn<input type="text" id="hr-ord" inputmode="numeric" value="${s.orders||''}"></label><button class="btn" type="submit">Lưu doanh thu</button><span class="tag ok" id="hr-ok" hidden>Đã lưu</span></form>`:''}
     ${top.length?`<div class="stack"><h4>Lỗi lặp lại trong phiên</h4>${top.map(([t,n])=>`<div class="bar"><div class="h"><span>${esc(t)}</span><b class="mono">${n}</b></div><div class="t"><i style="width:${Math.round(n/mx*100)}%"></i></div></div>`).join('')}</div>`:''}
+    ${aiCardHTML(s)}
     ${s.sample?'<div class="find warn"><b>Dữ liệu mẫu</b><div class="fix">Đây là phiên mẫu để xem thử, chỉ hiển thị trích đoạn lời nói.</div></div>':''}
     <div class="row"><h4 style="margin-right:auto">Dòng thời gian (${tl.length} mục)</h4><label class="row small muted noprint" for="hFlag" style="gap:6px"><input type="checkbox" id="hFlag" ${histFlagOnly?'checked':''}> Chỉ hiện mục có lỗi</label></div>
     <div class="tl">${tl.length?tl.map(tlItemHTML).join(''):'<div class="empty">Không có mục nào để hiển thị.</div>'}</div></div>`;
@@ -4426,30 +4949,62 @@ function renderHistory(){
   if(!ME)return;
   const all=visSessions().sort((a,b)=>b.start-a.start),cap=histCap();
   const cutoff=cap!==Infinity?Date.now()-cap*30*86400000:-Infinity;
-  let list=all.filter(s=>s.start>=cutoff).filter(s=>histFilter.type==='all'||(s.type||'live')===histFilter.type).filter(s=>!histFilter.only||s.bad+s.warn>0);
+  const who=(histFilter.who||'').trim().toLowerCase();
+  const sMin=histFilter.scoreMin===''?null:Number(histFilter.scoreMin),sMax=histFilter.scoreMax===''?null:Number(histFilter.scoreMax);
+  const rMin=histFilter.revMin===''?null:Number(histFilter.revMin),rMax=histFilter.revMax===''?null:Number(histFilter.revMax);
+  let list=all.filter(s=>s.start>=cutoff)
+    .filter(s=>histFilter.type==='all'||(s.type||'live')===histFilter.type)
+    .filter(s=>!histFilter.only||s.bad+s.warn>0)
+    .filter(s=>!who||(s.kolName||s.persona||'').toLowerCase().includes(who))
+    .filter(s=>{if(sMin===null&&sMax===null)return true;if(s.score===null||s.score===undefined)return false;return(sMin===null||s.score>=sMin)&&(sMax===null||s.score<=sMax)})
+    .filter(s=>{if(rMin===null&&rMax===null)return true;if(s.revenue===null||s.revenue===undefined)return false;return(rMin===null||s.revenue>=rMin)&&(rMax===null||s.revenue<=rMax)});
   const capped=cap!==Infinity&&all.some(s=>s.start<cutoff);
+  const filtered=histFilter.type!=='all'||histFilter.only||who||sMin!==null||sMax!==null||rMin!==null||rMax!==null;
   if(!list.some(s=>s.id===histSel))histSel=null;
   const sel=list.find(s=>s.id===histSel);
   const chip=(k,t)=>`<button data-hf="${k}" aria-pressed="${histFilter.type===k}">${t}</button>`;
-  $('#histBody').innerHTML=`<div class="phead"><div><h2>Lịch sử phiên</h2><p class="muted">Xem lại từng câu đã nói, lỗi ở đâu và nên nói thế nào. Mỗi lần bấm “Kết thúc & lưu kết quả” (Phòng live) hoặc “Kết thúc” (Live tập sự), phiên được lưu tại đây.</p></div>
+  $('#histBody').innerHTML=`<div class="phead"><div><h2>Lịch sử phiên</h2><p class="muted">Xem lại từng câu đã nói, lỗi ở đâu và nên nói thế nào. Mỗi lần bấm “Kết thúc & lưu kết quả” (Phòng live) hoặc “Kết thúc” (Live tập sự), phiên được lưu tại đây — mỗi phiên tự có nhận xét của AI Coach.</p></div>
     <div class="row"><div class="cycle" role="group" aria-label="Loại phiên"><span>Loại:</span>${chip('all','Tất cả')}${chip('live','Phiên live')}${chip('sim','Live tập sự')}</div></div></div>
+    <form class="row" id="hFilterForm" style="flex-wrap:wrap;gap:10px 14px;margin:10px 0;align-items:flex-end">
+      <label class="f" style="min-width:180px;flex:1">Tên streamer / khách hàng<input type="text" id="hWho" value="${esc(histFilter.who)}" placeholder="VD: Quốc Bảo"></label>
+      <label class="f" style="min-width:80px">Điểm từ<input type="number" id="hScoreMin" inputmode="numeric" min="0" max="100" value="${esc(histFilter.scoreMin)}"></label>
+      <label class="f" style="min-width:80px">đến<input type="number" id="hScoreMax" inputmode="numeric" min="0" max="100" value="${esc(histFilter.scoreMax)}"></label>
+      <label class="f" style="min-width:150px">Doanh thu từ (đ)<input type="number" id="hRevMin" inputmode="numeric" min="0" value="${esc(histFilter.revMin)}"></label>
+      <label class="f" style="min-width:150px">đến (đ)<input type="number" id="hRevMax" inputmode="numeric" min="0" value="${esc(histFilter.revMax)}"></label>
+      <button class="btn primary" type="submit">Lọc</button>
+      <button class="btn" type="button" id="hFilterClear">Xóa bộ lọc</button>
+    </form>
     <div class="row" style="margin-bottom:12px"><label class="row small muted" for="hOnly" style="gap:6px"><input type="checkbox" id="hOnly" ${histFilter.only?'checked':''}> Chỉ phiên có lỗi</label>
-      <span class="muted small" style="margin-left:auto">${all.length} phiên đã lưu</span>${all.length?`<button class="btn danger" id="hDelAll">${histDelAll?'Bấm lần nữa để xóa hết':'Xóa toàn bộ lịch sử'}</button>`:''}</div>
+      <span class="muted small" style="margin-left:auto">${filtered?`${list.length}/${all.length} phiên khớp bộ lọc`:`${all.length} phiên đã lưu`}</span>${all.length?`<button class="btn danger" id="hDelAll">${histDelAll?'Bấm lần nữa để xóa hết':'Xóa toàn bộ lịch sử'}</button>`:''}</div>
     ${capped?`<div class="confirm" role="status"><span style="margin-right:auto">Gói ${esc(PLANS[ME.plan].name)} chỉ lưu lịch sử ${cap} tháng gần nhất. Nâng cấp để xem các phiên cũ hơn.</span><button class="btn primary" id="hUp">Xem các gói</button></div>`:''}
-    ${list.length?`<div class="box" style="padding:0"><div style="overflow-x:auto"><table class="ktable"><thead><tr><th>Thời điểm</th><th>Loại</th><th>Người live / tình huống</th><th>Thời lượng</th><th>Điểm</th><th>Vi phạm</th><th>Cảnh báo</th><th>Doanh thu</th></tr></thead><tbody>${list.map(histRowHTML).join('')}</tbody></table></div></div>`
+    ${list.length?`<div class="box" style="padding:0"><div style="overflow-x:auto"><table class="ktable"><thead><tr><th>Thời điểm</th><th>Loại</th><th>Người live / tình huống</th><th>Thời lượng</th><th>Điểm</th><th>Vi phạm</th><th>Cảnh báo</th><th>Doanh thu</th><th>Nhận xét AI</th></tr></thead><tbody>${list.map(histRowHTML).join('')}</tbody></table></div></div>`
       :`<div class="empty">Chưa có phiên nào${all.length?' khớp bộ lọc':''}. Vào <a href="#" id="hGoLive">Phòng live</a> bấm “Bắt đầu phiên live” rồi “Kết thúc & lưu kết quả”, hoặc luyện ở <a href="#" id="hGoSim">Live tập sự</a>.</div>`}
     ${sel?histDetailHTML(sel):''}`;
   const B=$('#histBody');
   B.querySelectorAll('[data-hf]').forEach(b=>b.onclick=()=>{histFilter.type=b.dataset.hf;renderHistory()});
   if($('#hOnly'))$('#hOnly').onchange=e=>{histFilter.only=e.target.checked;renderHistory()};
+  if($('#hFilterForm'))$('#hFilterForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    histFilter.who=$('#hWho').value;
+    histFilter.scoreMin=$('#hScoreMin').value;
+    histFilter.scoreMax=$('#hScoreMax').value;
+    histFilter.revMin=$('#hRevMin').value;
+    histFilter.revMax=$('#hRevMax').value;
+    renderHistory();
+  });
+  if($('#hFilterClear'))$('#hFilterClear').onclick=()=>{
+    histFilter.who='';histFilter.scoreMin='';histFilter.scoreMax='';histFilter.revMin='';histFilter.revMax='';
+    renderHistory();
+  };
   B.querySelectorAll('tr[data-h]').forEach(tr=>{const go=()=>{histSel=tr.dataset.h;histFlagOnly=false;renderHistory();const d=$('#histDetail');d&&d.scrollIntoView({block:'nearest'})};tr.onclick=go;tr.onkeydown=e=>{if(e.key==='Enter')go()}});
   if($('#hGoLive'))$('#hGoLive').onclick=e=>{e.preventDefault();showTab('live')};
-  if($('#hGoSim'))$('#hGoSim').onclick=e=>{e.preventDefault();showTab('sim')};
+  if($('#hGoSim'))$('#hGoSim').onclick=e=>{e.preventDefault();goPractice()};
   if($('#hUp'))$('#hUp').onclick=()=>{acctView='plans';showTab('account')};
   if($('#hDelAll'))$('#hDelAll').onclick=()=>{if(!histDelAll){histDelAll=true;renderHistory();return}histDelAll=false;saveSessions([]);histSel=null;renderHistory()};
   if($('#hFlag'))$('#hFlag').onchange=e=>{histFlagOnly=e.target.checked;renderHistory()};
   if($('#hPrint'))$('#hPrint').onclick=()=>window.print();
   const dl=B.querySelector('[data-delsess]');if(dl)dl.onclick=()=>{saveSessions(sessions().filter(x=>x.id!==dl.dataset.delsess));histSel=null;renderHistory()};
+  const ar=B.querySelector('[data-airetry]');if(ar)ar.onclick=()=>{updateSession(ar.dataset.airetry,{aiStatus:null});genSessionAiCoach(ar.dataset.airetry)};
   if($('#hRev'))$('#hRev').addEventListener('submit',e=>{
     e.preventDefault();
     const n=v=>Number(String(v).replace(/[^\d]/g,''))||0;
@@ -4472,3 +5027,4 @@ function renderHistory(){
 </script>
 </body>
 </html>
+

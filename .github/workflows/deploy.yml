@@ -1,11 +1,11 @@
-# Tự động deploy LiveCore AI lên VPS mỗi khi push vào nhánh main.
-# Đặt file này ở: .github/workflows/deploy.yml trong repo.
+# Tự động deploy giao diện LiveCore AI lên VPS mỗi khi push vào nhánh main.
+# Chép các file web trong repo vào /opt/livecore/site trên VPS — Caddy phục vụ
+# trực tiếp thư mục này nên KHÔNG cần restart gì. Worker/bridge không bị đụng tới.
 #
-# Cần tạo trong repo: Settings → Secrets and variables → Actions
-#   Secrets:   VPS_HOST     (IP hoặc domain VPS)
-#              VPS_USER     (user SSH trên VPS)
-#              VPS_SSH_KEY  (private key dành riêng cho deploy)
-#   Variables: APP_DIR      (thư mục repo trên VPS, mặc định /opt/livecore)
+# Cần tạo trong repo: Settings → Secrets and variables → Actions → Secrets
+#   VPS_HOST     IP hoặc domain VPS
+#   VPS_USER     user SSH trên VPS (vd root)
+#   VPS_SSH_KEY  private key dành riêng cho deploy
 
 name: Deploy to VPS
 
@@ -18,31 +18,40 @@ concurrency:
   group: deploy-vps
   cancel-in-progress: false
 
+env:
+  SITE_DIR: /opt/livecore/site
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
-      - name: SSH vào VPS và cập nhật
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          script: |
-            set -e
-            APP_DIR="${{ vars.APP_DIR || '/opt/livecore' }}"
-            cd "$APP_DIR"
+      - uses: actions/checkout@v4
 
-            echo "==> Lấy code mới nhất"
-            git fetch origin main
-            git reset --hard origin/main   # file không được git theo dõi (vd .env) vẫn giữ nguyên
+      - name: Chuẩn bị khoá SSH
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$VPS_HOST" >> ~/.ssh/known_hosts
 
-            # Nếu có docker-compose thì build lại worker/bridge, Caddy tự nhận file web mới
-            if [ -f docker-compose.yml ] || [ -f compose.yml ] || [ -f compose.yaml ]; then
-              echo "==> Build lại các container đã thay đổi"
-              docker compose up -d --build --remove-orphans
-              docker image prune -f
-            fi
+      - name: Sao lưu bản đang chạy (giữ 5 bản gần nhất)
+        env:
+          TARGET: ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}
+        run: |
+          ssh -i ~/.ssh/deploy_key "$TARGET" "set -e
+            cp -a $SITE_DIR $SITE_DIR.bak-\$(date +%Y%m%d-%H%M%S)
+            ls -dt $SITE_DIR.bak-* | tail -n +6 | xargs -r rm -rf"
 
-            echo "==> Deploy xong: $(git log -1 --pretty='%h %s')"
+      - name: Chép file web lên VPS
+        env:
+          TARGET: ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}
+        run: |
+          rsync -az --itemize-changes \
+            --exclude '.git*' --exclude 'README.md' --exclude 'supabase/' \
+            -e "ssh -i ~/.ssh/deploy_key" \
+            ./ "$TARGET:$SITE_DIR/"
+          echo "Deploy xong: $(git log -1 --pretty='%h %s')"

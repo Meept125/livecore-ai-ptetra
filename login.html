@@ -13,7 +13,7 @@
 <div id="auth" class="auth">
   <div class="auth-pitch">
     <div class="brand">
-      <svg viewBox="0 0 40 40" aria-hidden="true" style="width:38px;height:38px"><circle cx="20" cy="20" r="17" fill="none" stroke="var(--accent)" stroke-width="2"/><circle cx="20" cy="20" r="6" fill="var(--accent)"/><circle cx="8" cy="14" r="2.5" fill="var(--accent)"/><circle cx="31" cy="9" r="2.5" fill="var(--accent)"/><circle cx="33" cy="27" r="2.5" fill="var(--accent)"/><path d="M20 20L8 14M20 20L31 9M20 20L33 27" stroke="var(--accent)" stroke-width="1.5"/></svg>
+      <img src="logo-icon.png" alt="LiveCore AI" class="brand-logo">
       <div><b>LiveCore AI</b><span>Chuẩn an toàn – Vàng doanh số</span></div>
     </div>
     <h1>Một nguồn dữ liệu chuẩn cho mọi phiên livestream</h1>
@@ -118,7 +118,7 @@ $('#loginForm').addEventListener('submit',async e=>{
       return err('Email hoặc mật khẩu chưa đúng.');
     }
     setLoginGuard({fails:0,lockUntil:0});err('');$('#lg-pw').value='';
-    if(!PLANS[u.plan]){u.plan='basic';const all=users(),i=all.findIndex(x=>x.id===u.id);if(i>-1){all[i]=u;saveUsers(all)}}
+    if(!PLANS[u.plan]){u.plan='pro';const all=users(),i=all.findIndex(x=>x.id===u.id);if(i>-1){all[i]=u;saveUsers(all)}}
     raw.del('lc_session');
     raw.set('lc_session',{uid:u.id},remember?'local':'session');
     location.href='app.html';
@@ -127,3 +127,4 @@ $('#loginForm').addEventListener('submit',async e=>{
 </script>
 </body>
 </html>
+
