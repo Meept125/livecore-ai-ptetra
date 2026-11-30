@@ -1,0 +1,48 @@
+# Tự động deploy LiveCore AI lên VPS mỗi khi push vào nhánh main.
+# Đặt file này ở: .github/workflows/deploy.yml trong repo.
+#
+# Cần tạo trong repo: Settings → Secrets and variables → Actions
+#   Secrets:   VPS_HOST     (IP hoặc domain VPS)
+#              VPS_USER     (user SSH trên VPS)
+#              VPS_SSH_KEY  (private key dành riêng cho deploy)
+#   Variables: APP_DIR      (thư mục repo trên VPS, mặc định /opt/livecore)
+
+name: Deploy to VPS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # cho phép bấm chạy tay trong tab Actions
+
+concurrency:
+  group: deploy-vps
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: SSH vào VPS và cập nhật
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            set -e
+            APP_DIR="${{ vars.APP_DIR || '/opt/livecore' }}"
+            cd "$APP_DIR"
+
+            echo "==> Lấy code mới nhất"
+            git fetch origin main
+            git reset --hard origin/main   # file không được git theo dõi (vd .env) vẫn giữ nguyên
+
+            # Nếu có docker-compose thì build lại worker/bridge, Caddy tự nhận file web mới
+            if [ -f docker-compose.yml ] || [ -f compose.yml ] || [ -f compose.yaml ]; then
+              echo "==> Build lại các container đã thay đổi"
+              docker compose up -d --build --remove-orphans
+              docker image prune -f
+            fi
+
+            echo "==> Deploy xong: $(git log -1 --pretty='%h %s')"
