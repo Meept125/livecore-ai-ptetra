@@ -598,3 +598,25 @@ th,.ktable th{background:none;border-bottom-color:var(--line)}
 .hint .btn,.box .box .btn{background:var(--surface)}
 .top .btn:hover{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.6)}
 .top .btn.primary:hover{background:#E7EBFC;color:var(--bar);border-color:#E7EBFC}
+
+/* ===== Tông màu gốc của LiveCore (chàm–tím) trên bố cục tinh giản ===== */
+:root{
+  --bg:#F6F7FB;--surface:#FFFFFF;--field:#F1F2F8;--ink:#13152B;--muted:#636A82;--line:#E2E5F0;
+  --accent:#4338CA;--accent-ink:#FFFFFF;--accent-soft:#ECEBFC;
+  --ok:#0D9467;--ok-soft:#DFF6EC;--warn:#C2760A;--warn-soft:#FDF0D9;--bad:#D7352E;--bad-soft:#FBE3E1;
+  --vip:#312E81;--vip-ink:#FFFFFF;--vip-soft:#E8E7F8;--gold:#A1620A;--gold-soft:#FBF0D9;--gold-line:#E8C374;
+  --bar:#312E81;--bar-2:#3B37A0;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0D0E1C;--surface:#161830;--field:#12142A;--ink:#ECEDF7;--muted:#9BA0BC;--line:#282B48;
+  --accent:#8A84F5;--accent-ink:#13152B;--accent-soft:#24234A;
+  --ok:#3DD2A0;--ok-soft:#102E24;--warn:#F0AD4E;--warn-soft:#332410;--bad:#F2726A;--bad-soft:#3A1816;
+  --vip:#ADA8FA;--vip-ink:#13152B;--vip-soft:#2A2958;--bar:#24216A;--bar-2:#2E2A80}}
+:root[data-theme="dark"]{
+  --bg:#0D0E1C;--surface:#161830;--field:#12142A;--ink:#ECEDF7;--muted:#9BA0BC;--line:#282B48;
+  --accent:#8A84F5;--accent-ink:#13152B;--accent-soft:#24234A;
+  --ok:#3DD2A0;--ok-soft:#102E24;--warn:#F0AD4E;--warn-soft:#332410;--bad:#F2726A;--bad-soft:#3A1816;
+  --vip:#ADA8FA;--vip-ink:#13152B;--vip-soft:#2A2958;--bar:#24216A;--bar-2:#2E2A80}
+.banner{background:var(--vip)}
+.banner .btn.primary,#acctBody .banner .btn.primary{color:var(--vip)}
+.top .btn.primary:hover{background:#ECEBFC}
