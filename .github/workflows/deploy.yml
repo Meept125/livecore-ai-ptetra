@@ -57,7 +57,7 @@ jobs:
         env:
           TARGET: ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}
         run: |
-          rsync -az --itemize-changes \
+          rsync -az --no-owner --no-group --itemize-changes \
             --exclude '.git*' --exclude 'README.md' --exclude 'supabase/' \
             -e "ssh -i ~/.ssh/deploy_key" \
             ./ "$TARGET:$SITE_DIR/"
