@@ -389,7 +389,7 @@
             <li><b>Tổng hợp</b> = trung bình cộng các tiêu chí có số.</li>
           </ul></div>
         <div class="mrow"><b>4. Điểm một phiên live (ở tab Lịch sử)</b><p>Trung bình có trọng số: chính xác thông tin 40% · kiểm soát sự cố (vi phạm quy đổi theo giờ live) 25% · đính chính kịp thời trong 2 phút 15% · trả lời bình luận 10% · xu hướng so với 3 phiên trước 10%. Thành phần nào thiếu dữ liệu thì bỏ ra và chia lại trọng số. Xếp loại: A ≥ 90 · B ≥ 80 · C ≥ 65 · D dưới 65.</p></div>
-        <div class="mrow"><b>5. AI Coach</b><p>Mặc định là <b>nhận xét theo luật</b>: các quy tắc “nếu – thì” đọc số liệu ở trên (ví dụ sai giá → nhắc đọc lại giá khuyến mãi trước giờ live). Khi bấm “Nhờ AI Coach nhận xét”, số liệu và nhật ký phiên được gửi tới mô hình ngôn ngữ <b>Google Gemini</b> qua máy chủ nhóm để viết nhận xét; kết quả AI chỉ mang tính gợi ý luyện tập, không thay đổi điểm số.</p></div>
+        <div class="mrow"><b>5. AI Coach</b><p>Mặc định là <b>nhận xét theo luật</b>: các quy tắc “nếu – thì” đọc số liệu ở trên (ví dụ sai giá → nhắc đọc lại giá khuyến mãi trước giờ live). Khi bấm “Nhờ AI Coach nhận xét”, số liệu và nhật ký phiên được gửi tới mô hình ngôn ngữ <b>Claude (Anthropic)</b> qua máy chủ nhóm để viết nhận xét (nếu máy chủ chưa cấu hình Claude thì tự dùng Google Gemini); kết quả AI chỉ mang tính gợi ý luyện tập, không thay đổi điểm số.</p></div>
       </div>
     </details>
     <div id="demoReport" hidden></div>
@@ -2551,7 +2551,7 @@ function makeEdgeBridge(cfg){
   fn.json=async(prompt,opts={})=>{
     let images=null;
     if(opts.images){const files=Array.isArray(opts.images)?opts.images:[opts.images];images=await Promise.all(files.map(fileToB64))}
-    const j=await callEdge({mode:'json',prompt,images,modelTier:opts.modelTier});
+    const j=await callEdge({mode:'json',prompt,images,modelTier:opts.modelTier,...(opts.provider?{provider:opts.provider}:{})});
     if(!j||j.data===undefined){const err=new Error('upstream_error');err.code='upstream_error';err.detail='ai-bridge trả về JSON nhưng thiếu trường "data" như hợp đồng mong đợi.';throw err}
     return j.data;
   };
@@ -3809,14 +3809,22 @@ $('#coachBtn').onclick=async()=>{
   /* Bấm là có nhận xét ngay: dùng model nhanh (flash-lite), nhận xét theo luật vẫn hiện trong lúc chờ,
      cùng dữ liệu thì dùng lại kết quả AI đã có, quá 12 giây thì báo chậm nhưng vẫn nhận kết quả khi AI trả về. */
   const sig=prompt.length+':'+prompt.slice(-400);
-  if(coachCache&&coachCache.sig===sig){$('#coach').innerHTML=coachHTML(coachCache.c,'Nhận xét bởi AI dựa trên dữ liệu phiên.');return}
+  if(coachCache&&coachCache.sig===sig){$('#coach').innerHTML=coachHTML(coachCache.c,coachCache.src);return}
   $('#coach').querySelectorAll('.coachMsg').forEach(x=>x.remove());
   btn.disabled=true;btn.innerHTML='AI Coach đang viết nhận xét <span class="typing"><i></i><i></i><i></i></span>';
   const slow=setTimeout(()=>{if(btn.disabled)$('#coach').insertAdjacentHTML('afterbegin','<div class="find coachMsg" style="margin-bottom:10px"><b>AI đang phản hồi chậm hơn thường lệ.</b><div class="fix">Trong lúc chờ, bạn xem nhận xét theo luật bên dưới; nhận xét của AI sẽ tự hiện khi xong.</div></div>')},12000);
   try{
-    const c=await sample.json(prompt,{modelTier:'quick'});
-    coachCache={sig,c};
-    $('#coach').innerHTML=coachHTML(c,'Nhận xét bởi AI dựa trên dữ liệu phiên.');
+    let c,src='Nhận xét bởi Claude (Anthropic) dựa trên dữ liệu phiên.';
+    if(aiBackend==='edge'){
+      try{c=await sample.json(prompt,{modelTier:'quick',provider:'claude'})}
+      catch(e1){
+        const d1=String((e1&&e1.detail)||'');
+        if(/claude_not_configured|claude_no_credit|claude_auth/.test(d1)){c=await sample.json(prompt,{modelTier:'quick'});src='Nhận xét bởi Gemini (Claude chưa sẵn sàng trên máy chủ: '+(/no_credit/.test(d1)?'hết credit':/auth/.test(d1)?'khoá API không hợp lệ':'chưa đặt khoá API')+').'}
+        else throw e1;
+      }
+    }else{c=await sample.json(prompt,{modelTier:'quick'})}
+    coachCache={sig,c,src};
+    $('#coach').innerHTML=coachHTML(c,src);
   }catch(e){
     const d=aiErrDetail(e);
     $('#coach').querySelectorAll('.coachMsg').forEach(x=>x.remove());
