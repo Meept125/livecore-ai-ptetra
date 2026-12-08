@@ -783,3 +783,10 @@ body:has(.auth)::before{content:'';position:absolute;inset:-160px 0 auto 0;heigh
 #histBody .phead h2,#kolBody .phead h2{font-size:18px}
 #histBody .box,#kolBody .box{box-shadow:var(--sh-1)}
 #tab-policy>:not(.box):not(details) label{color:rgba(255,255,255,.9)}
+
+/* Camera & chia sẻ màn hình: luôn nằm gọn trong khung (khôi phục kích thước bị mất khi đổi giao diện) */
+.camwrap{position:relative;width:220px;max-width:100%;overflow:hidden;background:#05080D}
+.camvid{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transform:scaleX(-1);background:#05080D}
+.camwrap .livebadge{position:absolute;left:8px;top:8px}
+.scrwrap{position:relative;width:100%;max-width:100%;overflow:hidden;background:#05080D;margin-top:10px}
+.scrvid{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;max-height:min(56vh,520px);object-fit:contain;background:#05080D}
