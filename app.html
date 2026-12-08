@@ -3806,16 +3806,25 @@ $('#coachBtn').onclick=async()=>{
   if(!sample)return;
   const mAll=metrics(),unlocked=!ME||PLANS[ME.plan].reportTier!=='basic',m=unlocked?mAll:mAll.filter(x=>x.tier==='basic'),btn=$('#coachBtn');
   const prompt=`Bạn là AI Coach cho streamer bán hàng livestream tại Việt Nam. Dưới đây là số liệu và nhật ký một phiên luyện tập. Hãy nhận xét ngắn gọn, cụ thể, thân thiện, bằng tiếng Việt.\n\nĐiểm các tiêu chí (${m.length} tiêu chí mở theo gói hiện tại):\n${m.map(x=>`- ${x.name}: ${x.v===null?'chưa có dữ liệu':x.v+'/100'} (${x.hint})`).join('\n')}\n\nNhật ký (mới nhất ở cuối):\n${events.slice(-30).map(e=>`[${e.sev}] ${e.text}`).join('\n')}\n\nChỉ trả về JSON đúng dạng: {"strengths":["tối đa 2 điểm tốt"],"improvements":[{"issue":"vấn đề","action":"việc cần làm cụ thể"}],"next_drill":"một bài tập tiếp theo"}. Tối đa 4 mục improvements. Chỉ dựa vào dữ liệu trên, không bịa thêm.`;
-  btn.disabled=true;btn.textContent='AI Coach đang phân tích…';
+  /* Bấm là có nhận xét ngay: dùng model nhanh (flash-lite), nhận xét theo luật vẫn hiện trong lúc chờ,
+     cùng dữ liệu thì dùng lại kết quả AI đã có, quá 12 giây thì báo chậm nhưng vẫn nhận kết quả khi AI trả về. */
+  const sig=prompt.length+':'+prompt.slice(-400);
+  if(coachCache&&coachCache.sig===sig){$('#coach').innerHTML=coachHTML(coachCache.c,'Nhận xét bởi AI dựa trên dữ liệu phiên.');return}
+  $('#coach').querySelectorAll('.coachMsg').forEach(x=>x.remove());
+  btn.disabled=true;btn.innerHTML='AI Coach đang viết nhận xét <span class="typing"><i></i><i></i><i></i></span>';
+  const slow=setTimeout(()=>{if(btn.disabled)$('#coach').insertAdjacentHTML('afterbegin','<div class="find coachMsg" style="margin-bottom:10px"><b>AI đang phản hồi chậm hơn thường lệ.</b><div class="fix">Trong lúc chờ, bạn xem nhận xét theo luật bên dưới; nhận xét của AI sẽ tự hiện khi xong.</div></div>')},12000);
   try{
-    const c=await sample.json(prompt,{modelTier:'default'});
+    const c=await sample.json(prompt,{modelTier:'quick'});
+    coachCache={sig,c};
     $('#coach').innerHTML=coachHTML(c,'Nhận xét bởi AI dựa trên dữ liệu phiên.');
   }catch(e){
     const d=aiErrDetail(e);
-    $('#coach').insertAdjacentHTML('afterbegin',`<div class="find bad" style="margin-bottom:10px"><b>${esc(aiErr(e))}</b>${d?`<div class="fix">Chi tiết kỹ thuật (để đối chiếu với nhật ký Supabase Edge Function “ai-bridge”): ${esc(d)}</div>`:''}</div>`);
+    $('#coach').querySelectorAll('.coachMsg').forEach(x=>x.remove());
+    $('#coach').insertAdjacentHTML('afterbegin',`<div class="find bad coachMsg" style="margin-bottom:10px"><b>${esc(aiErr(e))}</b>${d?`<div class="fix">Chi tiết kỹ thuật (để đối chiếu với nhật ký Supabase Edge Function “ai-bridge”): ${esc(d)}</div>`:''}</div>`);
   }
-  btn.disabled=false;btn.textContent='Nhờ AI Coach nhận xét';
+  clearTimeout(slow);btn.disabled=false;btn.textContent='Nhờ AI Coach nhận xét';
 };
+let coachCache=null;
 if(FILE_NOTE)$('#micBtn').title+=' — '+FILE_NOTE;
 runScan(true);
 
