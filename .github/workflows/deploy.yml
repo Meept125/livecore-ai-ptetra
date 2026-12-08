@@ -9,10 +9,11 @@
 
 name: Deploy to VPS
 
+# VPS đã hết hạn (12/2026): tắt tự chạy khi push để không báo lỗi đỏ mỗi lần cập nhật.
+# Web hiện chạy miễn phí trên GitHub Pages (tự build từ nhánh main).
+# Khi có VPS lại: thêm lại khối "push: branches: [main]" bên dưới.
 on:
-  push:
-    branches: [main]
-  workflow_dispatch: # cho phép bấm chạy tay trong tab Actions
+  workflow_dispatch: # chỉ chạy khi bấm tay trong tab Actions
 
 concurrency:
   group: deploy-vps
