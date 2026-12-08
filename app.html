@@ -5052,6 +5052,72 @@ function renderHistory(){
   if(sb){sync();sb.addEventListener('click',()=>{root.classList.toggle('side-min');try{localStorage.setItem('lc_side_min',root.classList.contains('side-min')?'1':'0')}catch(e){}sync()})}
 })();
 </script>
+<script>
+/* ===== Giữ dữ liệu khi tải lại trang (F5) =====
+   1) Kịch bản đang gõ ở "Rà soát kịch bản" được lưu tự động, không cần bấm Rà soát.
+   2) Nhớ tab đang mở.
+   3) Phiên live chưa kết thúc được lưu tạm mỗi vài giây; mở lại trang sẽ hỏi có khôi phục không.
+      (Camera, micro, chia sẻ màn hình và kết nối TikTok phải bật lại — trình duyệt không cho tự bật.) */
+(function(){
+  if(typeof store==='undefined')return;
+  /* 1. kịch bản */
+  var si=document.getElementById('scriptIn'),t1=null;
+  if(si)si.addEventListener('input',function(){clearTimeout(t1);t1=setTimeout(function(){if(typeof UID!=='undefined'&&UID)store.set('lc_script',si.value)},400)});
+  /* 2. tab */
+  document.querySelectorAll('.side [role=tab]').forEach(function(b){b.addEventListener('click',function(){try{sessionStorage.setItem('lc_tab',b.id.slice(2))}catch(e){}})});
+  function restoreTab(){try{var t=sessionStorage.getItem('lc_tab');if(t&&t!=='profile'&&document.getElementById('t-'+t)&&typeof showTab==='function'&&!document.getElementById('app').hidden)showTab(t)}catch(e){}}
+  /* 3. phiên live */
+  var KEY='lc_livedraft',MAXAGE=6*3600e3;
+  function snap(){
+    if(typeof liveSess==='undefined'||!liveSess||!UID)return;
+    var s=JSON.parse(JSON.stringify(liveSess));
+    if(s.t0){s.ms+=Date.now()-s.t0;s.t0=null}
+    try{store.set(KEY,{at:Date.now(),sess:s,cm:cm.slice(-300),cmAll:cmAll.slice(-1000),events:events.slice(-500),stats:Object.assign({},stats),prod:(typeof liveProdSel!=='undefined'?liveProdSel:[])})}catch(e){}
+  }
+  setInterval(snap,3000);
+  addEventListener('pagehide',snap);
+  var endBtn=document.getElementById('liveEnd');
+  if(endBtn)endBtn.addEventListener('click',function(){setTimeout(function(){if(!liveSess)store.set(KEY,null)},0)});
+  function offerRestore(){
+    var d=store.get(KEY);
+    if(!d||!d.sess||Date.now()-d.at>MAXAGE||liveSess){return}
+    var box=document.createElement('div');
+    box.className='find warn restoreBar';box.setAttribute('role','status');
+    var st=new Date(d.sess.start),hm=('0'+st.getHours()).slice(-2)+':'+('0'+st.getMinutes()).slice(-2);
+    box.innerHTML='<b>Có một phiên live chưa kết thúc</b> (bắt đầu lúc '+hm+(d.sess.kolName?', '+d.sess.kolName.replace(/[<>&]/g,''):'')+', '+(d.cmAll||[]).length+' bình luận). '+
+      '<span class="row" style="margin-top:8px;gap:8px"><button type="button" class="btn primary" data-a="ok">Khôi phục phiên</button><button type="button" class="btn" data-a="no">Bỏ phiên này</button></span>';
+    var panel=document.getElementById('tab-live');
+    panel.insertBefore(box,panel.children[1]||null);
+    box.addEventListener('click',function(e){
+      var a=e.target.getAttribute('data-a');if(!a)return;
+      if(a==='no'){store.set(KEY,null);box.remove();return}
+      try{
+        liveSess=d.sess;liveSess.t0=null;
+        cm.length=0;(d.cm||[]).forEach(function(x){cm.push(x)});
+        cmAll.length=0;(d.cmAll||[]).forEach(function(x){cmAll.push(x)});
+        events.length=0;(d.events||[]).forEach(function(x){events.push(x)});
+        Object.assign(stats,d.stats||{});
+        if(d.prod&&typeof liveProdSel!=='undefined'){liveProdSel=d.prod;if(liveProdSel[0]&&typeof getP==='function')spokenP=getP(liveProdSel[0])||spokenP}
+        if(!clockTimer)clockTimer=setInterval(tickClock,1000);
+        setLive(false);
+        document.getElementById('liveToggle').textContent='Tiếp tục phiên live';
+        renderFeed();if(typeof renderSuggest==='function')renderSuggest();if(typeof updateBadge==='function')updateBadge();
+        liveUI();tickClock();if(typeof hudSync==='function')hudSync();
+        box.className='find ok restoreBar';
+        box.innerHTML='<b>Đã khôi phục phiên live.</b> Bấm “Tiếp tục phiên live” rồi bật lại camera, micro, chia sẻ màn hình hoặc kết nối bình luận nếu cần.';
+        setTimeout(function(){box.remove()},9000);
+      }catch(err){box.className='find bad restoreBar';box.textContent='Không khôi phục được phiên này: '+err.message}
+    });
+    if(typeof showTab==='function')showTab('live');
+  }
+  /* chạy sau khi app đã đăng nhập và nạp dữ liệu */
+  var tries=0;(function wait(){
+    var app=document.getElementById('app');
+    if(app&&!app.hidden&&typeof UID!=='undefined'&&UID){restoreTab();offerRestore();return}
+    if(++tries<60)setTimeout(wait,250);
+  })();
+})();
+</script>
 <script src="ui-compact.js"></script>
 </body>
 </html>
