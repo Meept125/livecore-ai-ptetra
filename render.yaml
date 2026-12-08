@@ -1,0 +1,17 @@
+# Render Blueprint — chạy TikTok LIVE Bridge (bridge/tiktok_bridge.py) miễn phí trên Render.
+# Cách dùng: render.com → New → Blueprint → chọn repo này → Apply. Xem bridge/README.md.
+services:
+  - type: web
+    name: livecore-bridge
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: bridge
+    buildCommand: pip install -r requirements.txt
+    startCommand: python tiktok_bridge.py
+    autoDeploy: true
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PYTHON_VERSION
+        value: 3.11.9

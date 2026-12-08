@@ -191,7 +191,7 @@
             <p class="small muted" style="margin:0">Trình duyệt không tự kết nối được vào TikTok LIVE, cần chạy trước một máy chủ cầu nối nhỏ trên máy bạn: mở <code>tiktok_bridge.py</code> (đi kèm tool "TikTok LIVE Comment Collector"), giữ cửa sổ đó đang chạy, rồi nhập username bên dưới — bình luận, quà tặng, theo dõi, chia sẻ, thích thật sẽ tự hiện vào danh sách, không cần xuất/tải CSV thủ công nữa.</p>
             <div class="row" style="flex-wrap:wrap;align-items:flex-end">
               <label class="f" style="flex:1;min-width:160px">Username TikTok đang LIVE<input type="text" id="tkBridgeUser" placeholder="vd: tenshop hoặc @tenshop"></label>
-              <label class="f" style="flex:1;min-width:170px">Địa chỉ bridge<input type="text" id="tkBridgeUrl" placeholder="wss://bridge.phthao.com"></label>
+              <label class="f" style="flex:1;min-width:170px">Địa chỉ bridge<input type="text" id="tkBridgeUrl" placeholder="wss://livecore-bridge.onrender.com"></label>
               <button class="btn primary" type="button" id="tkBridgeGo">Kết nối</button>
               <button class="btn" type="button" id="tkBridgeStop" hidden>Ngắt kết nối</button>
             </div>
@@ -2936,11 +2936,15 @@ $('#platSel').onchange=e=>setPlat(e.target.value);
    máy chủ WebSocket nhỏ chạy trên máy người dùng (tiktok_bridge.py, dùng thư
    viện TikTokLive) làm cầu nối. Trang này chỉ mở kết nối WebSocket tới đó và
    đổ thẳng sự kiện nhận được vào addComment()/addEvent() sẵn có. */
-const tkBridge={ws:null,connecting:false,connected:false};
+/* Bridge lấy bình luận TikTok thật: mặc định chạy miễn phí trên Render (xem bridge/README.md).
+   Render cho dịch vụ miễn phí ngủ khi không dùng — lần đầu mở mất ~1 phút để thức dậy, và có thể
+   ngắt kết nối định kỳ, nên ở đây tự nối lại (và tự gửi lại lệnh kết nối TikTok) khi bị rớt. */
+const BRIDGE_DEFAULT='wss://livecore-bridge.onrender.com';
+const tkBridge={ws:null,connecting:false,connected:false,want:false,tries:0,timer:null,wakeT:null};
 function tkBridgeSavedCfg(){return raw.get('lc_tkbridge')||{}}
 (function(){
   const c=tkBridgeSavedCfg();
-  if(c.url)$('#tkBridgeUrl').value=c.url;else $('#tkBridgeUrl').value='wss://bridge.phthao.com';
+  if(c.url&&!/bridge\.phthao\.com/.test(c.url))$('#tkBridgeUrl').value=c.url;else $('#tkBridgeUrl').value=BRIDGE_DEFAULT;
   if(c.user)$('#tkBridgeUser').value=c.user;
 })();
 function tkBridgeNote(t){const n=$('#tkBridgeNote');if(n)n.textContent=t}
@@ -2980,8 +2984,8 @@ function tkBridgeRoute(msg){
   if(msg.type==='status'){
     if(msg.state==='connected'){tkBridge.connecting=false;tkBridge.connected=true;tkBridgeNote(msg.message||'Đã kết nối.');tkBridgeUI()}
     else if(msg.state==='connecting'){tkBridgeNote(msg.message||'Đang kết nối…')}
-    else if(msg.state==='disconnected'){tkBridge.connecting=false;tkBridge.connected=false;tkBridgeNote(msg.message||'Đã ngắt kết nối.');tkBridgeUI()}
-    else if(msg.state==='error'){tkBridge.connecting=false;tkBridge.connected=false;tkBridgeNote('Lỗi: '+(msg.message||'không rõ nguyên nhân.'));tkBridgeUI()}
+    else if(msg.state==='disconnected'){tkBridge.want=false;tkBridge.connecting=false;tkBridge.connected=false;tkBridgeNote(msg.message||'Đã ngắt kết nối.');tkBridgeUI()}
+    else if(msg.state==='error'){tkBridge.want=false;tkBridge.connecting=false;tkBridge.connected=false;tkBridgeNote('Lỗi: '+(msg.message||'không rõ nguyên nhân.'));tkBridgeUI()}
     return;
   }
   if(msg.type==='event'){
@@ -2990,26 +2994,43 @@ function tkBridgeRoute(msg){
     else if(['gift','follow','share','like'].includes(msg.kind))addEvent(msg.kind,u,msg.content||'',time);
   }
 }
-function tkBridgeConnect(){
+function tkBridgeConnect(isRetry){
   if(tkBridge.connecting||tkBridge.connected)return;
-  const url=$('#tkBridgeUrl').value.trim()||'ws://localhost:8765',user=$('#tkBridgeUser').value.trim();
+  const url=$('#tkBridgeUrl').value.trim()||BRIDGE_DEFAULT,user=$('#tkBridgeUser').value.trim();
   if(!user){tkBridgeNote('Nhập username TikTok đang LIVE trước.');return}
   raw.set('lc_tkbridge',{url,user});
+  if(isRetry!==true){tkBridge.want=true;tkBridge.tries=0}
+  clearTimeout(tkBridge.timer);clearTimeout(tkBridge.wakeT);
   let ws;
-  try{ws=new WebSocket(url)}catch(e){tkBridgeNote('Địa chỉ bridge không hợp lệ: '+url);return}
-  tkBridge.ws=ws;tkBridge.connecting=true;tkBridgeNote('Đang mở kết nối tới bridge…');tkBridgeUI();
-  ws.onopen=()=>{tkBridgeNote('Đã nối bridge, đang kết nối TikTok LIVE cho '+user+'…');ws.send(JSON.stringify({cmd:'connect',username:user}))};
+  try{ws=new WebSocket(url)}catch(e){tkBridge.want=false;tkBridgeNote('Địa chỉ bridge không hợp lệ: '+url);return}
+  const cloud=/onrender\.com/i.test(url);
+  tkBridge.ws=ws;tkBridge.connecting=true;
+  tkBridgeNote(tkBridge.tries?'Đang nối lại bridge (lần '+(tkBridge.tries+1)+')…':'Đang mở kết nối tới bridge…');tkBridgeUI();
+  if(cloud)tkBridge.wakeT=setTimeout(()=>{if(tkBridge.connecting)tkBridgeNote('Máy chủ bridge đang khởi động (gói miễn phí ngủ khi không dùng, mất khoảng 1 phút). Cứ để nguyên, trang sẽ tự kết nối…')},4000);
+  ws.onopen=()=>{clearTimeout(tkBridge.wakeT);tkBridge.tries=0;tkBridgeNote('Đã nối bridge, đang kết nối TikTok LIVE cho '+user+'…');ws.send(JSON.stringify({cmd:'connect',username:user}))};
   ws.onmessage=e=>{let m=null;try{m=JSON.parse(e.data)}catch(err){return}tkBridgeRoute(m)};
-  ws.onerror=()=>{tkBridgeNote('Không nối được tới bridge tại '+url+'. Kiểm tra đã chạy tiktok_bridge.py trên máy chưa.')};
-  ws.onclose=()=>{tkBridge.ws=null;tkBridge.connecting=false;tkBridge.connected=false;tkBridgeUI()};
+  ws.onerror=()=>{};
+  ws.onclose=()=>{
+    clearTimeout(tkBridge.wakeT);
+    const was=tkBridge.connected;
+    tkBridge.ws=null;tkBridge.connecting=false;tkBridge.connected=false;tkBridgeUI();
+    if(!tkBridge.want)return;
+    tkBridge.tries++;
+    const maxTries=cloud?30:5;
+    if(tkBridge.tries>maxTries){tkBridge.want=false;tkBridgeNote(cloud?'Không nối được bridge trên Render sau nhiều lần thử. Kiểm tra dịch vụ trên dashboard Render, hoặc chạy run_bridge.bat trên máy và đổi địa chỉ thành ws://localhost:8765.':'Không nối được tới bridge tại '+url+'. Kiểm tra đã chạy tiktok_bridge.py trên máy chưa.');return}
+    const wait=Math.min(10000,1500*tkBridge.tries);
+    tkBridgeNote((was?'Mất kết nối bridge, ':'')+(cloud&&!was?'Máy chủ bridge đang khởi động, ':'')+'tự thử lại sau '+Math.round(wait/1000)+' giây…');
+    tkBridge.timer=setTimeout(()=>tkBridgeConnect(true),wait);
+  };
 }
 function tkBridgeDisconnect(silent){
+  tkBridge.want=false;clearTimeout(tkBridge.timer);clearTimeout(tkBridge.wakeT);
   if(tkBridge.ws){try{tkBridge.ws.send(JSON.stringify({cmd:'disconnect'}))}catch(e){}try{tkBridge.ws.close()}catch(e){}}
   tkBridge.ws=null;tkBridge.connecting=false;tkBridge.connected=false;
   if(!silent)tkBridgeNote('Đã ngắt kết nối.');
   tkBridgeUI();
 }
-$('#tkBridgeGo').onclick=tkBridgeConnect;
+$('#tkBridgeGo').onclick=()=>tkBridgeConnect();
 $('#tkBridgeStop').onclick=()=>tkBridgeDisconnect();
 /* Chia sẻ màn hình đang live trên TikTok để tự xem lại ngay trong trang — chỉ là màn hình xem trước
    (giống camera), không tự đọc bình luận từ ảnh nữa (đã bỏ nhận diện tự động qua AI ở bản trước). */
