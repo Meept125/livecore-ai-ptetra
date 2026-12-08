@@ -374,13 +374,31 @@
         </ol>
       </div>
     </div>
-    <div class="row noprint" style="margin-bottom:12px"><button class="btn" id="rPrint">In / lưu PDF báo cáo</button></div>
-    <div class="box stack" style="margin-bottom:10px"><h3>Độ chính xác của hệ thống cảnh báo</h3><p class="small muted" style="margin:0">Đo trên bộ câu kiểm định độc lập (chưa dùng để soạn quy tắc): cảnh báo đúng bao nhiêu, bỏ sót bao nhiêu, báo nhầm bao nhiêu.</p><div id="sysAcc"></div></div>
-    <div class="grid2">
+    <div class="row noprint" style="margin-bottom:12px"><button class="btn" id="rPrint">In / lưu PDF báo cáo</button><button class="btn" id="rDemoBtn" aria-pressed="false">Xem báo cáo mẫu</button></div>
+    <details class="box method cx-keep" id="rMethod" style="margin-bottom:10px">
+      <summary>Báo cáo này được tính theo mô hình nào?</summary>
+      <div class="stack" style="margin-top:12px">
+        <div class="mrow"><b>1. Bộ máy phát hiện lỗi (lõi của mọi con số)</b><p>Bộ quy tắc tất định chạy ngay trên trình duyệt (hàm <code>analyze()</code>), <u>không dùng AI để chấm</u>. Mỗi câu nói được so với Hồ sơ sản phẩm chủ (giá, khuyến mãi, xuất xứ, thông số, tên) và danh sách từ ngữ cấm theo ngành hàng (cam kết tuyệt đối, công dụng như thuốc, so sánh tuyệt đối, khan hiếm giả…). Cùng một câu luôn cho cùng một kết quả.</p></div>
+        <div class="mrow"><b>2. Độ chính xác của hệ thống cảnh báo</b><p>Đo trên bộ kiểm định 136 câu được giữ riêng, không dùng khi soạn quy tắc. <i>Precision</i> = cảnh báo đúng ÷ tổng số lần cảnh báo; <i>Recall</i> = lỗi bắt được ÷ tổng số câu có lỗi. Hệ thống được chỉnh theo hướng “thà bỏ sót còn hơn báo nhầm”.</p></div>
+        <div class="mrow"><b>3. Điểm từng tiêu chí (thang 100)</b>
+          <ul>
+            <li><b>Chính xác thông tin</b> = 100 − 22 × số lần nói sai giá / dùng khuyến mãi hết hạn.</li>
+            <li><b>Mức độ tuân thủ</b> = 100 − 16 × vi phạm nghiêm trọng − 6 × cảnh báo.</li>
+            <li><b>Xử lý bình luận</b> = bình luận đã trả lời ÷ bình luận đã thấy × 100.</li>
+            <li>7 tiêu chí còn lại (tư vấn, phản đối, trình bày, tương tác, thúc đẩy mua, tốc độ phản hồi, mạch nội dung) <b>bản demo chưa đo được</b>, nên hiện “–” thay vì tự sinh số.</li>
+            <li><b>Tổng hợp</b> = trung bình cộng các tiêu chí có số.</li>
+          </ul></div>
+        <div class="mrow"><b>4. Điểm một phiên live (ở tab Lịch sử)</b><p>Trung bình có trọng số: chính xác thông tin 40% · kiểm soát sự cố (vi phạm quy đổi theo giờ live) 25% · đính chính kịp thời trong 2 phút 15% · trả lời bình luận 10% · xu hướng so với 3 phiên trước 10%. Thành phần nào thiếu dữ liệu thì bỏ ra và chia lại trọng số. Xếp loại: A ≥ 90 · B ≥ 80 · C ≥ 65 · D dưới 65.</p></div>
+        <div class="mrow"><b>5. AI Coach</b><p>Mặc định là <b>nhận xét theo luật</b>: các quy tắc “nếu – thì” đọc số liệu ở trên (ví dụ sai giá → nhắc đọc lại giá khuyến mãi trước giờ live). Khi bấm “Nhờ AI Coach nhận xét”, số liệu và nhật ký phiên được gửi tới mô hình ngôn ngữ <b>Google Gemini</b> qua máy chủ nhóm để viết nhận xét; kết quả AI chỉ mang tính gợi ý luyện tập, không thay đổi điểm số.</p></div>
+      </div>
+    </details>
+    <div id="demoReport" hidden></div>
+    <div class="box stack rReal" style="margin-bottom:10px"><h3>Độ chính xác của hệ thống cảnh báo</h3><p class="small muted" style="margin:0">Đo trên bộ câu kiểm định độc lập (chưa dùng để soạn quy tắc): cảnh báo đúng bao nhiêu, bỏ sót bao nhiêu, báo nhầm bao nhiêu.</p><div id="sysAcc"></div></div>
+    <div class="grid2 rReal">
       <div class="box stack"><h3>Tiêu chí đánh giá</h3><div class="bars" id="bars"></div><div id="reportCmp" style="margin-top:4px"></div></div>
       <div class="box stack"><h3>AI Coach</h3><div id="coach"></div><button class="btn primary" id="coachBtn">Nhờ AI Coach nhận xét</button></div>
     </div>
-    <div class="box" style="margin-top:10px"><h3>Nhật ký phiên</h3><div class="log" id="log"></div></div>
+    <div class="box rReal" style="margin-top:10px"><h3>Nhật ký phiên</h3><div class="log" id="log"></div></div>
   </section>
 
   <!-- 5b. KOC/KOL -->
@@ -5116,6 +5134,72 @@ function renderHistory(){
     if(app&&!app.hidden&&typeof UID!=='undefined'&&UID){restoreTab();offerRestore();return}
     if(++tries<60)setTimeout(wait,250);
   })();
+})();
+</script>
+<script>
+/* ===== Báo cáo mẫu: một phiên live minh họa, dựng đúng theo công thức của mục "mô hình" ===== */
+(function(){
+  var btn=document.getElementById('rDemoBtn'),box=document.getElementById('demoReport');if(!btn||!box)return;
+  var E=function(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  /* Số liệu phiên mẫu → điểm được TÍNH bằng công thức thật, không gõ tay */
+  var D={kol:'Mai Linh',plat:'TikTok Shop',date:'08/12/2026',from:'20:00',to:'20:46',mins:46,
+    prods:['Serum Vitamin C Lumi 30ml','Kem chống nắng nâng tông Sunly SPF50 PA+++','Máy xay mini Blendy 350ml'],
+    speeches:132,priceErr:1,bad:1,warn:3,cmtSeen:214,cmtAns:171,medianReply:38,fixed:3,flagged:5};
+  var clamp=function(v){return Math.max(0,Math.min(100,Math.round(v)))};
+  var crit=[
+    ['Mức độ chính xác thông tin',clamp(100-22*D.priceErr),D.priceErr+' lần sai giá so với hồ sơ','đo'],
+    ['Năng lực tư vấn',84,'Trả lời đủ ý 31/37 câu hỏi về công dụng, cách dùng','minh họa'],
+    ['Năng lực xử lý bình luận',clamp(D.cmtAns/D.cmtSeen*100),'Đã trả lời '+D.cmtAns+'/'+D.cmtSeen+' bình luận','đo'],
+    ['Năng lực xử lý phản đối',72,'4/6 lần khách chê giá được giải thích bằng giá trị sản phẩm','minh họa'],
+    ['Mức độ tuân thủ',clamp(100-16*D.bad-6*D.warn),D.bad+' vi phạm nghiêm trọng, '+D.warn+' cảnh báo','đo'],
+    ['Khả năng trình bày',82,'Giới thiệu đủ 3 sản phẩm theo đúng thứ tự kịch bản','minh họa'],
+    ['Mức độ tương tác',76,'Gọi tên khách 58 lần, 9 lần kêu gọi bình luận','minh họa'],
+    ['Khả năng thúc đẩy tín hiệu mua hàng',70,'12 lời kêu gọi chốt đơn, 47 bình luận “chốt/mua”','minh họa'],
+    ['Tốc độ phản hồi',85,'Trung vị '+D.medianReply+' giây từ lúc khách hỏi đến lúc trả lời','minh họa'],
+    ['Khả năng duy trì mạch nội dung',88,'Bám 88% các ý chính trong kịch bản','minh họa']];
+  var avg=Math.round(crit.reduce(function(a,c){return a+c[1]},0)/crit.length);
+  var grade=avg>=90?['A · Xuất sắc','ok']:avg>=80?['B · Khá','ok']:avg>=65?['C · Cần cải thiện','warn']:['D · Chưa đạt','bad'];
+  var tl=[
+    ['20:04','warn','So sánh tuyệt đối','“Serum này là số 1 thị trường luôn đó cả nhà”','“Một trong những serum được khách quay lại mua nhiều nhất của shop.”',null],
+    ['20:11','bad','Cam kết thời gian hiệu quả','“Dùng 3 ngày là hết thâm, cam kết luôn”','“Nhiều khách thấy da đều màu hơn sau 4–6 tuần dùng đều, tùy cơ địa.”','Đã đính chính sau 40 giây'],
+    ['20:18','bad','Sai giá so với hồ sơ','“Kem chống nắng hôm nay chỉ 199k”','Hồ sơ ghi giá khuyến mãi 219.000đ — “Giá ưu đãi hôm nay là 219 nghìn.”','Đã đính chính sau 25 giây'],
+    ['20:26','warn','Khan hiếm chưa có căn cứ','“Chỉ còn đúng 5 hộp cuối thôi”','“Số lượng ưu đãi trong phiên có hạn.”',null],
+    ['20:33','warn','Không khớp thông số','“Máy xay bảo hành trọn đời”','Hồ sơ ghi bảo hành 12 tháng — “Máy được bảo hành 12 tháng.”','Đã đính chính sau 1 phút 30'],
+    ['20:39','ok','Trả lời đúng hồ sơ','“Serum sản xuất tại Việt Nam theo công thức Hàn Quốc”','',null]];
+  var sevName={bad:'Vi phạm',warn:'Cảnh báo',ok:'Ổn'};
+  function render(){
+    box.innerHTML=
+    '<div class="find warn demoNote"><b>Báo cáo mẫu — dữ liệu minh họa</b><div class="fix">Đây là một phiên live giả định để xem báo cáo đầy đủ trông thế nào. 3 tiêu chí có nhãn “đo” được tính bằng đúng công thức của hệ thống từ số liệu phiên mẫu; 7 tiêu chí có nhãn “minh họa” là con số ví dụ cho các tiêu chí bản demo chưa đo được.</div></div>'+
+    '<div class="box demoHead"><div class="dhL"><div class="small muted">Phiên live · '+E(D.plat)+' · '+D.date+' · '+D.from+'–'+D.to+' ('+D.mins+' phút)</div><h2>'+E(D.kol)+'</h2><div class="small muted">'+D.prods.map(E).join(' · ')+'</div></div>'+
+      '<div class="dhR"><div class="dScore"><b>'+avg+'</b><span>/100</span></div><span class="tag '+grade[1]+'">'+grade[0]+'</span></div></div>'+
+    '<div class="ktiles demoTiles">'+
+      [['Câu nói đã kiểm tra',D.speeches,'trong '+D.mins+' phút'],['Lỗi nghiêm trọng · cảnh báo',(D.bad+D.priceErr)+' · '+D.warn,'gồm '+D.priceErr+' lỗi sai giá'],['Bình luận đã trả lời',Math.round(D.cmtAns/D.cmtSeen*100)+'%',D.cmtAns+'/'+D.cmtSeen+' bình luận'],['Đính chính kịp thời',D.fixed+'/'+D.flagged,'lỗi được sửa trong 2 phút']]
+      .map(function(t){return '<div class="tile"><div class="small">'+t[0]+'</div><b>'+t[1]+'</b><div class="small">'+t[2]+'</div></div>'}).join('')+'</div>'+
+    '<div class="grid2" style="margin-top:16px">'+
+      '<div class="box stack"><h3>Tiêu chí đánh giá</h3><div class="bars">'+crit.map(function(c){return '<div class="bar"><div class="h"><span>'+E(c[0])+' <span class="dLbl '+(c[3]==='đo'?'m':'i')+'">'+c[3]+'</span></span><b>'+c[1]+'/100</b></div><div class="t"><i style="width:'+c[1]+'%"></i></div><div class="small muted" style="margin-top:3px">'+E(c[2])+'</div></div>'}).join('')+
+        '</div><div class="row"><span class="tag">Tổng hợp: '+avg+'/100</span></div></div>'+
+      '<div class="box stack"><h3>AI Coach</h3>'+
+        '<div><b>Điểm tốt</b><ul style="margin:4px 0 0;padding-left:18px"><li>Bám kịch bản tốt (88/100), giới thiệu đủ 3 sản phẩm.</li><li>Đính chính nhanh: cả 2 lỗi nghiêm trọng đều được sửa trong vòng 1 phút.</li></ul></div>'+
+        '<div class="find warn"><b>Nói sai giá kem chống nắng (199k thay vì 219k).</b><div class="fix">Mở Hồ sơ sản phẩm chủ trước giờ live, đọc to giá khuyến mãi còn hiệu lực của từng sản phẩm.</div></div>'+
+        '<div class="find warn"><b>Dùng lời cam kết thời gian hiệu quả (“3 ngày hết thâm”).</b><div class="fix">Dùng công thức: “hỗ trợ + khoảng thời gian trong hồ sơ + tùy cơ địa”.</div></div>'+
+        '<div class="find warn"><b>Còn 43 bình luận chưa được trả lời, chủ yếu hỏi ship/COD.</b><div class="fix">Ghim sẵn câu trả lời về phí ship và COD, dùng Trợ lý bình luận để trả lời nhanh.</div></div>'+
+        '<div class="suggest"><b>Bài tập tiếp theo</b><div>Live tập sự dạng “Khách hàng chê giá”, mục tiêu xử lý được 5/6 lần phản đối.</div></div>'+
+        '<div class="small muted">Nhận xét mẫu, viết theo cách AI Coach trình bày.</div></div>'+
+    '</div>'+
+    '<div class="box" style="margin-top:16px"><h3>Dòng thời gian cảnh báo</h3><div class="stack" style="margin-top:10px">'+
+      tl.map(function(x){return '<div class="find '+x[1]+'"><div class="row" style="justify-content:space-between"><b>'+x[0]+' · '+E(x[2])+'</b><span class="tag '+x[1]+'">'+sevName[x[1]]+'</span></div><div>'+E(x[3])+'</div>'+(x[4]?'<div class="fix"><b>Nên nói:</b> '+E(x[4])+'</div>':'')+(x[5]?'<div class="small" style="color:var(--ok);margin-top:4px">✓ '+E(x[5])+'</div>':'')+'</div>'}).join('')+
+    '</div></div>'+
+    '<div class="box" style="margin-top:16px"><h3>Khách hỏi nhiều nhất</h3><div class="bars" style="margin-top:8px">'+
+      [['Giá & khuyến mãi',62],['Ship / COD',41],['Cách dùng',37],['Xuất xứ',18],['Khác',56]].map(function(q){return '<div class="bar"><div class="h"><span>'+q[0]+'</span><b>'+q[1]+'</b></div><div class="t"><i style="width:'+Math.round(q[1]/62*100)+'%"></i></div></div>'}).join('')+
+    '</div></div>';
+  }
+  function setMode(on){
+    btn.setAttribute('aria-pressed',on);btn.textContent=on?'Thoát báo cáo mẫu':'Xem báo cáo mẫu';
+    document.querySelectorAll('#tab-report .rReal').forEach(function(el){el.hidden=on});
+    if(on)render();box.hidden=!on;
+    if(on)box.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  btn.addEventListener('click',function(){setMode(btn.getAttribute('aria-pressed')!=='true')});
 })();
 </script>
 <script src="ui-compact.js"></script>
