@@ -374,7 +374,7 @@
         </ol>
       </div>
     </div>
-    <div class="row noprint" style="margin-bottom:12px"><button class="btn" id="rPrint">In / lưu PDF báo cáo</button><button class="btn" id="rDemoBtn" aria-pressed="false">Xem báo cáo mẫu</button></div>
+    <div class="row noprint" style="margin-bottom:12px"><button class="btn" id="rPrint">In / lưu PDF báo cáo</button><button class="btn" id="rSeed4">Nạp 4 phiên live mẫu</button><button class="btn" id="rDemoBtn" aria-pressed="false">Xem báo cáo mẫu</button></div>
     <details class="box method cx-keep" id="rMethod" style="margin-bottom:10px">
       <summary>Báo cáo này được tính theo mô hình nào?</summary>
       <div class="stack" style="margin-top:12px">
@@ -5209,6 +5209,46 @@ function renderHistory(){
     if(on)box.scrollIntoView({behavior:'smooth',block:'start'});
   }
   btn.addEventListener('click',function(){setMode(btn.getAttribute('aria-pressed')!=='true')});
+})();
+</script>
+<script>
+/* ===== Nạp 4 phiên live mẫu (KOC Mai Linh, 4 tuần, tiến bộ dần) để có dữ liệu cho Báo cáo, Lịch sử và AI Coach ===== */
+(function(){
+  var b=document.getElementById('rSeed4');if(!b)return;
+  b.addEventListener('click',function(){
+    if(typeof sessions!=='function'||!UID)return;
+    var rs=20261208;var rnd=function(){rs|=0;rs=rs+0x6D2B79F5|0;var t=Math.imul(rs^rs>>>15,1|rs);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+    var ri=function(a,c){return a+Math.floor(rnd()*(c-a+1))};
+    var K=kols(),k=K.find(function(x){return x.name==='Mai Linh'});
+    if(!k){k={id:rid(),name:'Mai Linh',type:'KOL',note:'Kênh chính · mỹ phẩm',created:Date.now()-30*864e5,sample:true};saveKols(K.concat([k]))}
+    var D=[ /* ngày trước, phút, phát ngôn, nghiêm trọng, cảnh báo, sai giá, bình luận thấy, đã trả lời, vi phạm */
+      [21,52,38,3,5,2,36,22,{'Cam kết tuyệt đối':3,'So sánh tuyệt đối':2,'Tạo khan hiếm':3}],
+      [14,47,34,2,4,1,31,23,{'Nói công dụng như thuốc':2,'So sánh tuyệt đối':2,'Tạo khan hiếm':2}],
+      [7,55,41,1,3,1,42,35,{'Cam kết tuyệt đối':1,'Tạo khan hiếm':2,'So sánh tuyệt đối':1}],
+      [1,46,36,1,2,0,38,33,{'Cam kết tuyệt đối':1,'Tạo khan hiếm':2}]];
+    var S=D.map(function(d){
+      var start=new Date(Date.now()-d[0]*864e5);start.setHours(20,0,0,0);start=+start;
+      var dur=d[1]*60,r={id:rid(),type:'live',kolId:k.id,kolName:k.name,start:start,end:start+dur*1e3,dur:dur,speeches:d[2],bad:d[3],warn:d[4],priceErr:d[5],cmtSeen:d[6],cmtAns:d[7],viol:d[8],sample:true};
+      r.revenue=Math.round((14+d[7]/d[6]*12)*dur/3600*1e6/1e5)*1e5;r.orders=Math.max(3,Math.round(r.revenue/420e3));
+      r.tl=synthTl(r,rnd,ri);
+      r.tl.forEach(function(x){if(x.sev!=='ok'&&rnd()>.35){x.corrected=true;x.correctedAt=x.o+ri(20,150)}});
+      return r;
+    });
+    var all=sessions().concat(S);saveSessions(all);
+    S.forEach(function(r){r.score=sessScore(r)});saveSessions(sessions().map(function(x){var m=S.find(function(y){return y.id===x.id});return m||x}));
+    /* đưa phiên mới nhất vào báo cáo hiện tại để tiêu chí và AI Coach có số liệu */
+    var last=S[S.length-1];
+    events.length=0;
+    last.tl.forEach(function(x){var t=new Date(last.start+x.o*1e3);events.push({t:('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2)+':'+('0'+t.getSeconds()).slice(-2),kind:'speech',sev:x.sev,text:(x.sev==='ok'?'Phát ngôn ổn: ':(x.f[0]?x.f[0].title+': ':''))+'“'+x.text+'”'})});
+    events.push({t:'20:46:00',kind:'live',sev:'ok',text:'Kết thúc phiên live của '+k.name+': '+last.speeches+' phát ngôn, '+last.bad+' vi phạm nghiêm trọng, đã trả lời '+last.cmtAns+'/'+last.cmtSeen+' bình luận'});
+    Object.assign(stats,{priceErr:last.priceErr,bad:last.bad,warn:last.warn,cmtSeen:last.cmtSeen,cmtAns:last.cmtAns});
+    if(typeof updateBadge==='function')updateBadge();
+    if(typeof coachCache!=='undefined')coachCache=null;
+    renderReport();
+    var sc=S.map(function(r){return r.score}).join(' → ');
+    if(typeof toast==='function')toast('Đã nạp 4 phiên live mẫu của Mai Linh (điểm '+sc+'). Xem thêm ở tab Lịch sử và KOC/KOL.');
+    b.textContent='Đã nạp 4 phiên mẫu';b.disabled=true;
+  });
 })();
 </script>
 <script src="ui-compact.js"></script>
